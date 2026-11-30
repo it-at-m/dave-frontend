@@ -254,13 +254,15 @@ function setDefaultOptionsForMessstelle(): void {
     (date) => !isEmpty(date)
   );
   chosenOptions.value.messquerschnittIds = [];
-  messstelle.value.messquerschnitte.forEach((q) =>
-    chosenOptions.value.messquerschnittIds.push(q.mqId ?? "")
-  );
+  messstelle.value.messquerschnitte.forEach((q) => {
+    if (q.mqId) chosenOptions.value.messquerschnittIds.push(q.mqId);
+  });
   if (messstelle.value.messquerschnitte.length === 1) {
-    messstelleStore.setDirection(
-      messstelle.value.messquerschnitte[0].fahrtrichtung ?? ""
-    );
+    if (messstelle.value.messquerschnitte[0].fahrtrichtung) {
+      messstelleStore.setDirection(
+        messstelle.value.messquerschnitte[0].fahrtrichtung
+      );
+    }
   } else {
     messstelleStore.setDirection(messstelleUtils.alleRichtungen);
   }

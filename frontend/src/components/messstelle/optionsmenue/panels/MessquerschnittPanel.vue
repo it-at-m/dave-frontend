@@ -129,13 +129,14 @@ const richtungValues = computed<Array<KeyVal>>(() => {
           "Fehler bei der Bestimmung der Himmelsrichtung.";
       }
       if (
+        querschnitt.fahrtrichtung &&
         !exisitingDirection.includes(
           querschnitt.fahrtrichtung as Himmelsrichtung
         )
       ) {
         const keyVal: KeyVal = {
           title: himmelsrichtungAsText,
-          value: querschnitt.fahrtrichtung ?? "",
+          value: querschnitt.fahrtrichtung,
         };
         result.push(keyVal);
         exisitingDirection.push(querschnitt.fahrtrichtung as Himmelsrichtung);
@@ -151,12 +152,13 @@ const lageValues = computed<Array<KeyVal>>(() => {
     messstelle.value.messquerschnitte.forEach(
       (querschnitt: ReadMessquerschnittDTO) => {
         if (
-          querschnitt.fahrtrichtung === direction.value ||
-          direction.value === messstelleUtils.alleRichtungen
+          querschnitt.mqId &&
+          (querschnitt.fahrtrichtung === direction.value ||
+            direction.value === messstelleUtils.alleRichtungen)
         ) {
           result.push({
             title: `${querschnitt.mqId} - ${querschnitt.standort}`,
-            value: querschnitt.mqId ?? "",
+            value: querschnitt.mqId,
           });
         }
       }

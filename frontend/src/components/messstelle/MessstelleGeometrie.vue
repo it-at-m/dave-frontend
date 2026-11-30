@@ -49,9 +49,9 @@ onMounted(() => {
 const selectedMessquerschnitte = computed(() => {
   const messquerschnittIds =
     messstelleStore.getFilteroptions.messquerschnittIds;
-  return props.messquerschnitte.filter((value) =>
-    messquerschnittIds.includes(value.mqId ?? "")
-  );
+  return props.messquerschnitte.filter((value) => {
+    if (value.mqId) messquerschnittIds.includes(value.mqId);
+  });
 });
 
 function drawingConfig() {
