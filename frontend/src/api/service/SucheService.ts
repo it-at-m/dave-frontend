@@ -21,11 +21,11 @@ export default class SucheService {
     searchAndFilterOptions: SearchAndFilterOptionsDTO
   ): Promise<SucheComplexSuggestsDTO> {
     return handleOpenApiError(
-      this.API.suggestDatenportalRaw({
+      this.API.suggestDatenportal({
         query,
         searchAndFilterOptionsDTO:
           searchAndFilterOptions as unknown as GeneratedSearchAndFilterOptionsDTO,
-      }).then((response) => response.raw.json()),
+      }),
       "Beim Lesen der Vorschläge ist ein Fehler aufgetreten."
     );
   }
@@ -35,11 +35,11 @@ export default class SucheService {
     searchAndFilterOptions: SearchAndFilterOptionsDTO
   ): Promise<Array<ErhebungsstelleKarteDTO>> {
     return handleOpenApiError(
-      this.API.searchErhebungsstelleForMapDatenportalRaw({
+      this.API.searchErhebungsstelleForMapDatenportal({
         query,
         searchAndFilterOptionsDTO:
           searchAndFilterOptions as unknown as GeneratedSearchAndFilterOptionsDTO,
-      }).then((response) => response.raw.json()),
+      }).then((results) => Array.from(results)),
       "Beim Suchen von Zähl-/Messstellen ist ein Fehler aufgetreten."
     );
   }

@@ -18,9 +18,7 @@ export default class MessstelleAuswertungService {
 
   static getAllVisibleMessstellen(): Promise<Array<MessstelleAuswertungDTO>> {
     return handleOpenApiError(
-      this.API.getAllVisibleMessstellenRaw().then((response) =>
-        response.raw.json()
-      ),
+      this.API.getAllVisibleMessstellen(),
       "Beim Laden der Messstellen ist ein Fehler aufgetreten."
     );
   }
@@ -30,9 +28,9 @@ export default class MessstelleAuswertungService {
     const messstelleAuswertungOptionsDTO =
       MessstelleAuswertungOptionsMapper.toBackend(options);
     return handleOpenApiError(
-      this.API.getAuswertungMessstelleRaw({
+      this.API.getAuswertungMessstelle({
         messstelleAuswertungOptionsDTO,
-      }).then((response) => response.raw.json()),
+      }),
       "Beim Laden der Auswertung ist ein Fehler aufgetreten."
     );
   }
