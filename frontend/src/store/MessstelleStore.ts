@@ -30,9 +30,7 @@ export const useMessstelleStore = defineStore("messstelleStore", () => {
   const getMessstelleInfo = computed(() => messstelleInfo.value);
   const getMaxPossibleDateForMessstelle = computed(() => {
     let maxDate: Date;
-    if (
-      messstelleInfo.value.datumLetztePlausibleMessung.toDateString() != null
-    ) {
+    if (messstelleInfo.value.datumLetztePlausibleMessung != null) {
       maxDate = messstelleInfo.value.datumLetztePlausibleMessung;
     } else if (messstelleInfo.value.abbaudatum != null) {
       maxDate = messstelleInfo.value.abbaudatum;
