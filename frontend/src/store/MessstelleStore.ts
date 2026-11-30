@@ -1,5 +1,5 @@
+import type { ReadMessstelleInfoDTO } from "@/api/client";
 import type Messfaehigkeit from "@/types/messstelle/Messfaehigkeit";
-import type MessstelleInfoType from "@/types/messstelle/MessstelleInfoType";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
 
 import { cloneDeep, isNil, toArray } from "lodash";
@@ -8,13 +8,12 @@ import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 
 import { Verkehrsart } from "@/api/client";
-import { useDateUtils } from "@/util/DateUtils";
 import DefaultObjectCreator from "@/util/DefaultObjectCreator";
 
 export const useMessstelleStore = defineStore("messstelleStore", () => {
-  const dateUtils = useDateUtils();
-
-  const messstelleInfo = ref<MessstelleInfoType>({} as MessstelleInfoType);
+  const messstelleInfo = ref<ReadMessstelleInfoDTO>(
+    DefaultObjectCreator.createDefaultReadMessstelleInfoDTO()
+  );
   const activeTab = ref(0);
   const filterOptions = ref<MessstelleOptions>(
     DefaultObjectCreator.createDefaultMessstelleOptions()
@@ -32,11 +31,11 @@ export const useMessstelleStore = defineStore("messstelleStore", () => {
   const getMaxPossibleDateForMessstelle = computed(() => {
     let maxDate: Date;
     if (
-      dateUtils.isValidIsoDate(messstelleInfo.value.datumLetztePlausibleMessung)
+      messstelleInfo.value.datumLetztePlausibleMessung.toDateString() != null
     ) {
-      maxDate = new Date(messstelleInfo.value.datumLetztePlausibleMessung);
-    } else if (dateUtils.isValidIsoDate(messstelleInfo.value.abbaudatum)) {
-      maxDate = new Date(messstelleInfo.value.abbaudatum);
+      maxDate = messstelleInfo.value.datumLetztePlausibleMessung;
+    } else if (messstelleInfo.value.abbaudatum != null) {
+      maxDate = messstelleInfo.value.abbaudatum;
     } else {
       // Yesterday
       maxDate = new Date(new Date().setDate(new Date().getDate() - 1));
@@ -64,7 +63,7 @@ export const useMessstelleStore = defineStore("messstelleStore", () => {
   function setActiveTab(payload: number) {
     activeTab.value = payload;
   }
-  function setMessstelleInfo(payload: MessstelleInfoType) {
+  function setMessstelleInfo(payload: ReadMessstelleInfoDTO) {
     messstelleInfo.value = payload;
   }
   function setFilteroptions(payload: MessstelleOptions) {

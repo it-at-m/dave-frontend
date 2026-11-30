@@ -1,5 +1,8 @@
-import type { LeseZaehlstelleDTO, OptionsDTO } from "@/api/client";
-import type MessstelleInfoType from "@/types/messstelle/MessstelleInfoType";
+import type {
+  LeseZaehlstelleDTO,
+  OptionsDTO,
+  ReadMessstelleInfoDTO,
+} from "@/api/client";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
 import type LadeZaehlung from "@/types/zaehlung/LadeZaehlung";
 import type Options from "@/types/zaehlung/Options";
@@ -26,7 +29,7 @@ export function useReportTools() {
   const dateUtils = useDateUtils();
   const assetUtil = useAssetUtil();
 
-  const messstelle = computed<MessstelleInfoType>(() => {
+  const messstelle = computed<ReadMessstelleInfoDTO>(() => {
     return messstelleStore.getMessstelleInfo;
   });
   const messstelleOptions = computed<MessstelleOptions>(() => {
@@ -89,7 +92,7 @@ export function useReportTools() {
           messstelle.value.messquerschnitte
             .filter((querschnitt) =>
               messstelleOptions.value.messquerschnittIds.includes(
-                querschnitt.mqId
+                querschnitt.mqId ?? ""
               )
             )
             .forEach((querschnitt) => {

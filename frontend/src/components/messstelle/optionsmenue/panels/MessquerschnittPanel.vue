@@ -68,10 +68,12 @@
 </template>
 
 <script setup lang="ts">
-import type { Himmelsrichtung } from "@/api/client";
+import type {
+  Himmelsrichtung,
+  ReadMessquerschnittDTO,
+  ReadMessstelleInfoDTO,
+} from "@/api/client";
 import type KeyVal from "@/types/common/KeyVal";
-import type MessquerschnittInfo from "@/types/messstelle/MessquerschnittInfo";
-import type MessstelleInfoType from "@/types/messstelle/MessstelleInfoType";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
 
 import { cloneDeep } from "lodash";
@@ -92,7 +94,7 @@ const messstelleUtils = useMessstelleUtils();
 const MIND_EIN_MESSQUERSCHNITT =
   "Es muss mindestens ein Messquerschnitt ausgewählt sein.";
 
-const messstelle = computed<MessstelleInfoType>(() => {
+const messstelle = computed<ReadMessstelleInfoDTO>(() => {
   return messstelleStore.getMessstelleInfo;
 });
 
@@ -118,21 +120,25 @@ const richtungValues = computed<Array<KeyVal>>(() => {
     });
   }
   messstelle.value.messquerschnitte.forEach(
-    (querschnitt: MessquerschnittInfo) => {
+    (querschnitt: ReadMessquerschnittDTO) => {
       let himmelsrichtungAsText = himmelsRichtungenTextLong.get(
-        querschnitt.fahrtrichtung
+        querschnitt.fahrtrichtung as Himmelsrichtung
       );
       if (himmelsrichtungAsText === undefined) {
         himmelsrichtungAsText =
           "Fehler bei der Bestimmung der Himmelsrichtung.";
       }
-      if (!exisitingDirection.includes(querschnitt.fahrtrichtung)) {
+      if (
+        !exisitingDirection.includes(
+          querschnitt.fahrtrichtung as Himmelsrichtung
+        )
+      ) {
         const keyVal: KeyVal = {
           title: himmelsrichtungAsText,
-          value: querschnitt.fahrtrichtung,
+          value: querschnitt.fahrtrichtung ?? "",
         };
         result.push(keyVal);
-        exisitingDirection.push(querschnitt.fahrtrichtung);
+        exisitingDirection.push(querschnitt.fahrtrichtung as Himmelsrichtung);
       }
     }
   );
@@ -143,14 +149,14 @@ const lageValues = computed<Array<KeyVal>>(() => {
   const result: Array<KeyVal> = [];
   if (messstelle.value.messquerschnitte) {
     messstelle.value.messquerschnitte.forEach(
-      (querschnitt: MessquerschnittInfo) => {
+      (querschnitt: ReadMessquerschnittDTO) => {
         if (
           querschnitt.fahrtrichtung === direction.value ||
           direction.value === messstelleUtils.alleRichtungen
         ) {
           result.push({
             title: `${querschnitt.mqId} - ${querschnitt.standort}`,
-            value: querschnitt.mqId,
+            value: querschnitt.mqId ?? "",
           });
         }
       }
