@@ -1,11 +1,12 @@
 <template>
-  <v-text-field
-    class="bg-surface-light"
-    hide-details="auto"
-    label="Suche"
+  <v-btn
+    prepend-icon="$searchAndFilter"
+    text="Suche & Filter"
+    color="secondary"
+    variant="elevated"
     :disabled="isOpen || loadingSearchResults"
+    width="300"
     @click="openSearchDialog"
-    @focus="openSearchDialog"
   />
 
   <v-dialog
