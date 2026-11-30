@@ -255,7 +255,8 @@ function setDefaultOptionsForMessstelle(): void {
   );
   chosenOptions.value.messquerschnittIds = [];
   messstelle.value.messquerschnitte.forEach((q) => {
-    if (q.mqId) chosenOptions.value.messquerschnittIds.push(q.mqId);
+    if (!q.mqId) return false;
+    return chosenOptions.value.messquerschnittIds.push(q.mqId);
   });
   if (messstelle.value.messquerschnitte.length === 1) {
     if (messstelle.value.messquerschnitte[0].fahrtrichtung) {

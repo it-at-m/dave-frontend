@@ -50,7 +50,8 @@ const selectedMessquerschnitte = computed(() => {
   const messquerschnittIds =
     messstelleStore.getFilteroptions.messquerschnittIds;
   return props.messquerschnitte.filter((value) => {
-    if (value.mqId) messquerschnittIds.includes(value.mqId);
+    if (!value.mqId) return false;
+    return messquerschnittIds.includes(value.mqId);
   });
 });
 

@@ -91,10 +91,10 @@ export function useReportTools() {
           const titleHelper: Array<string> = [];
           messstelle.value.messquerschnitte
             .filter((querschnitt) => {
-              if (querschnitt.mqId)
-                messstelleOptions.value.messquerschnittIds.includes(
-                  querschnitt.mqId
-                );
+              if (!querschnitt.mqId) return false;
+              return messstelleOptions.value.messquerschnittIds.includes(
+                querschnitt.mqId
+              );
             })
             .forEach((querschnitt) => {
               titleHelper.push(
