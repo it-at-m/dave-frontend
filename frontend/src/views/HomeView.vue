@@ -69,6 +69,7 @@ import { useConfigurationStore } from "@/store/ConfigurationStore";
 import { usePdfReportStore } from "@/store/PdfReportStore";
 import { useSearchStore } from "@/store/SearchStore";
 import { useSnackbarStore } from "@/store/SnackbarStore";
+import { useStadtbezirkStore } from "@/store/StadtbezirkStore";
 import { messstelleStatusText } from "@/types/enum/MessstelleStatus";
 import { useAssetUtil } from "@/util/AssetUtil";
 import { useDownloadUtils } from "@/util/DownloadUtils";
@@ -83,6 +84,7 @@ const speedDialOpen = ref(false);
 const creatingPicture = ref(false);
 const printingSearchResult = ref(false);
 const assetUtil = useAssetUtil();
+const stadtbezirkStore = useStadtbezirkStore();
 
 onMounted(() => {
   window.scrollTo(0, 0);
@@ -123,11 +125,11 @@ function printSearchResult(): void {
   const searchResult: Array<ErhebungsstelleKarteDTO> = getSearchResult.value;
   const searchQuery: string = getSearchQuery.value;
 
-  const zaehlstellenResult = searchResult.filter(
+  const zaehlstellenResult = [...searchResult].filter(
     (value: ErhebungsstelleKarteDTO) => value.type === "zaehlstelle"
   ) as Array<ZaehlstelleKarteDTO>;
 
-  const messstellenResult = searchResult.filter(
+  const messstellenResult = [...searchResult].filter(
     (value: ErhebungsstelleKarteDTO) => value.type === "messstelle"
   ) as Array<MessstelleKarteDTO>;
 
@@ -166,8 +168,13 @@ function printMessstellenOfSearchResult(
     elementAsCsvString.push((tooltip as MessstelleTooltipDTO).mstId);
     elementAsCsvString.push(`${element.longitude}`);
     elementAsCsvString.push(`${element.latitude}`);
-    elementAsCsvString.push(`${tooltip.stadtbezirknummer}`);
-    elementAsCsvString.push(tooltip.stadtbezirk);
+    elementAsCsvString.push(`${tooltip.stadtbezirknummer ?? "keine Angabe"}`);
+    elementAsCsvString.push(
+      tooltip.stadtbezirknummer
+        ? (stadtbezirkStore.getStadtbezirkName(tooltip.stadtbezirknummer) ??
+            "nicht gefunden")
+        : "keine Angabe"
+    );
     elementAsCsvString.push((tooltip as MessstelleTooltipDTO).standort);
     const statusAsText = messstelleStatusText.get(element.status);
     if (statusAsText) {
@@ -214,8 +221,13 @@ function printZaehlstellenOfSearchResult(
     );
     elementAsCsvString.push(element.longitude.toString());
     elementAsCsvString.push(element.latitude.toString());
-    elementAsCsvString.push(`${tooltip.stadtbezirknummer}`);
-    elementAsCsvString.push(tooltip.stadtbezirk);
+    elementAsCsvString.push(`${tooltip.stadtbezirknummer ?? "keine Angabe"}`);
+    elementAsCsvString.push(
+      tooltip.stadtbezirknummer
+        ? (stadtbezirkStore.getStadtbezirkName(tooltip.stadtbezirknummer) ??
+            "nicht gefunden")
+        : "keine Angabe"
+    );
     elementAsCsvString.push((tooltip as ZaehlstelleTooltipDTO).kreuzungsname);
     elementAsCsvString.push(
       `${(tooltip as ZaehlstelleTooltipDTO).anzahlZaehlungen}`

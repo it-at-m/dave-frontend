@@ -1,5 +1,6 @@
 import type {
   BelastungsplanMessquerschnitteDTO,
+  GebietseinheitenDTO,
   LadeMesswerteListenausgabeDTO,
   LadeProcessedMesswerteDTO,
   MapConfigurationDTO,
@@ -82,8 +83,6 @@ export default class DefaultObjectCreator {
       createdTime: "",
       mstId: "",
       name: "",
-      stadtbezirkNummer: 0,
-      stadtbezirk: "",
       standort: "",
       latitude: "",
       longitude: "",
@@ -167,8 +166,6 @@ export default class DefaultObjectCreator {
       id: "",
       nummer: "",
       name: "",
-      stadtbezirk: "",
-      stadtbezirkNummer: 0,
       lat: 0,
       lng: 0,
       zaehlungen: [] as Array<LeseZaehlungDTO>,
@@ -183,6 +180,7 @@ export default class DefaultObjectCreator {
       id: "",
       gueltigVon: new Date(),
       gueltigBis: new Date(),
+      aktiv: false,
     };
   }
 
@@ -287,7 +285,6 @@ export default class DefaultObjectCreator {
     return {
       ladeBelastungsplanMessquerschnittDataDTOList: [],
       strassenname: "",
-      stadtbezirkNummer: 0,
       mstId: "",
       totalKfz: 0,
       totalSv: 0,
@@ -375,5 +372,12 @@ export default class DefaultObjectCreator {
       includedMeasuringDays: -1,
       tagesTyp: TagesTyp.Unspecified,
     } as LadeProcessedMesswerteDTO;
+  }
+
+  public static createDefaultGebietseinheitenDTO(): GebietseinheitenDTO {
+    return {
+      stadtbezirke: [],
+      stadtbezirksviertel: [],
+    };
   }
 }

@@ -11,11 +11,18 @@
     ><br /><br />
     <div class="text-caption text-truncate">{{ kreuzungsname }}</div>
     <span class="text-caption"
-      >Stadtbezirk {{ stadtbezirkNummer }}, {{ stadtbezirk }}</span
+      >Stadtbezirk
+      {{
+        stadtbezirkNummer
+          ? ` ${stadtbezirkNummer}, ${stadtbezirkStore.getStadtbezirkName(stadtbezirkNummer)}`
+          : ": keine Angabe"
+      }}</span
     >
   </v-sheet>
 </template>
 <script setup lang="ts">
+import { useStadtbezirkStore } from "@/store/StadtbezirkStore";
+
 /**
  * Basisinformationen zur Zählstelle
  */
@@ -24,14 +31,13 @@ interface Props {
   minheight: string;
   nummer?: string;
   kreuzungsname?: string;
-  stadtbezirkNummer?: string;
-  stadtbezirk?: string;
+  stadtbezirkNummer?: number;
 }
 
 withDefaults(defineProps<Props>(), {
   nummer: "",
   kreuzungsname: "",
-  stadtbezirkNummer: "",
-  stadtbezirk: "",
+  stadtbezirkNummer: undefined,
 });
+const stadtbezirkStore = useStadtbezirkStore();
 </script>

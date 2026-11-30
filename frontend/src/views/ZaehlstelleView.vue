@@ -14,8 +14,7 @@
             :minheight="headerHeightVh"
             :nummer="zaehlstelle.nummer"
             :kreuzungsname="kreuzungsname"
-            :stadtbezirk-nummer="`${zaehlstelle.stadtbezirkNummer}`"
-            :stadtbezirk="zaehlstelle.stadtbezirk"
+            :stadtbezirk-nummer="zaehlstelle.stadtbezirkNummer"
           />
           <!-- Information zur aktiven Zählung -->
           <zaehlung-info
