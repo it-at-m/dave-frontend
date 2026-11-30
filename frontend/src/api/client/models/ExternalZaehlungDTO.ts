@@ -93,11 +93,11 @@ export interface ExternalZaehlungDTO {
   /**
    *
    */
-  sonderzaehlung?: boolean;
+  sonderzaehlung: boolean;
   /**
    *
    */
-  kreisverkehr?: boolean;
+  kreisverkehr: boolean;
   /**
    *
    */
@@ -113,7 +113,7 @@ export interface ExternalZaehlungDTO {
   /**
    *
    */
-  zaehlIntervall?: number;
+  zaehlIntervall: number;
   /**
    *
    */
@@ -157,7 +157,7 @@ export interface ExternalZaehlungDTO {
   /**
    *
    */
-  zaehlstelleStadtbezirk?: string;
+  zaehlstelleStadtbezirkNummer?: number;
   /**
    *
    */
@@ -169,7 +169,7 @@ export interface ExternalZaehlungDTO {
   /**
    *
    */
-  unreadMessagesDienstleister?: boolean;
+  unreadMessagesDienstleister: boolean;
   /**
    *
    */
@@ -203,6 +203,17 @@ export type ExternalZaehlungDTOKategorienEnum =
 export function instanceOfExternalZaehlungDTO(
   value: object
 ): value is ExternalZaehlungDTO {
+  if (!("sonderzaehlung" in value) || value["sonderzaehlung"] === undefined)
+    return false;
+  if (!("kreisverkehr" in value) || value["kreisverkehr"] === undefined)
+    return false;
+  if (!("zaehlIntervall" in value) || value["zaehlIntervall"] === undefined)
+    return false;
+  if (
+    !("unreadMessagesDienstleister" in value) ||
+    value["unreadMessagesDienstleister"] === undefined
+  )
+    return false;
   return true;
 }
 
@@ -227,10 +238,8 @@ export function ExternalZaehlungDTOFromJSONTyped(
     projektName: json["projektName"] == null ? undefined : json["projektName"],
     kreuzungsname:
       json["kreuzungsname"] == null ? undefined : json["kreuzungsname"],
-    sonderzaehlung:
-      json["sonderzaehlung"] == null ? undefined : json["sonderzaehlung"],
-    kreisverkehr:
-      json["kreisverkehr"] == null ? undefined : json["kreisverkehr"],
+    sonderzaehlung: json["sonderzaehlung"],
+    kreisverkehr: json["kreisverkehr"],
     kategorien: json["kategorien"] == null ? undefined : json["kategorien"],
     zaehlsituation:
       json["zaehlsituation"] == null ? undefined : json["zaehlsituation"],
@@ -238,8 +247,7 @@ export function ExternalZaehlungDTOFromJSONTyped(
       json["zaehlsituationErweitert"] == null
         ? undefined
         : json["zaehlsituationErweitert"],
-    zaehlIntervall:
-      json["zaehlIntervall"] == null ? undefined : json["zaehlIntervall"],
+    zaehlIntervall: json["zaehlIntervall"],
     wetter: json["wetter"] == null ? undefined : json["wetter"],
     status: json["status"] == null ? undefined : json["status"],
     quelle: json["quelle"] == null ? undefined : json["quelle"],
@@ -269,10 +277,10 @@ export function ExternalZaehlungDTOFromJSONTyped(
           ),
     zaehlstelleNummer:
       json["zaehlstelleNummer"] == null ? undefined : json["zaehlstelleNummer"],
-    zaehlstelleStadtbezirk:
-      json["zaehlstelleStadtbezirk"] == null
+    zaehlstelleStadtbezirkNummer:
+      json["zaehlstelleStadtbezirkNummer"] == null
         ? undefined
-        : json["zaehlstelleStadtbezirk"],
+        : json["zaehlstelleStadtbezirkNummer"],
     zaehlstellePunkt:
       json["zaehlstellePunkt"] == null
         ? undefined
@@ -281,10 +289,7 @@ export function ExternalZaehlungDTOFromJSONTyped(
       json["zaehlstelleKommentar"] == null
         ? undefined
         : json["zaehlstelleKommentar"],
-    unreadMessagesDienstleister:
-      json["unreadMessagesDienstleister"] == null
-        ? undefined
-        : json["unreadMessagesDienstleister"],
+    unreadMessagesDienstleister: json["unreadMessagesDienstleister"],
     dienstleisterkennung:
       json["dienstleisterkennung"] == null
         ? undefined
@@ -347,7 +352,7 @@ export function ExternalZaehlungDTOToJSONTyped(
             ExternalVerkehrsbeziehungDTOToJSON
           ),
     zaehlstelleNummer: value["zaehlstelleNummer"],
-    zaehlstelleStadtbezirk: value["zaehlstelleStadtbezirk"],
+    zaehlstelleStadtbezirkNummer: value["zaehlstelleStadtbezirkNummer"],
     zaehlstellePunkt: GeoPointToJSON(value["zaehlstellePunkt"]),
     zaehlstelleKommentar: value["zaehlstelleKommentar"],
     unreadMessagesDienstleister: value["unreadMessagesDienstleister"],

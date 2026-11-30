@@ -117,7 +117,7 @@ export class ProfileControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/profile/unauffaelligerTags`;
+    let urlPath = `/profile/stadtbezirkEntities`;
 
     return {
       path: urlPath,
@@ -159,7 +159,7 @@ export class ProfileControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/profile/zaehlstelles`;
+    let urlPath = `/profile/stadtbezirksviertelEntities`;
 
     return {
       path: urlPath,
@@ -201,7 +201,7 @@ export class ProfileControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/profile/zeitintervalls`;
+    let urlPath = `/profile/unauffaelligerTags`;
 
     return {
       path: urlPath,
@@ -232,6 +232,90 @@ export class ProfileControllerApi extends runtime.BaseAPI {
     initOverrides?: RequestInit | runtime.InitOverrideFunction
   ): Promise<string> {
     const response = await this.descriptor12Raw(initOverrides);
+    return await response.value();
+  }
+
+  /**
+   * Creates request options for descriptor13 without sending the request
+   */
+  async descriptor13RequestOpts(): Promise<runtime.RequestOpts> {
+    const queryParameters: any = {};
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    let urlPath = `/profile/zaehlstelles`;
+
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters,
+    };
+  }
+
+  /**
+   */
+  async descriptor13Raw(
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<runtime.ApiResponse<string>> {
+    const requestOptions = await this.descriptor13RequestOpts();
+    const response = await this.request(requestOptions, initOverrides);
+
+    if (this.isJsonMime(response.headers.get("content-type"))) {
+      return new runtime.JSONApiResponse<string>(response);
+    } else {
+      return new runtime.TextApiResponse(response) as any;
+    }
+  }
+
+  /**
+   */
+  async descriptor13(
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<string> {
+    const response = await this.descriptor13Raw(initOverrides);
+    return await response.value();
+  }
+
+  /**
+   * Creates request options for descriptor14 without sending the request
+   */
+  async descriptor14RequestOpts(): Promise<runtime.RequestOpts> {
+    const queryParameters: any = {};
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    let urlPath = `/profile/zeitintervalls`;
+
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters,
+    };
+  }
+
+  /**
+   */
+  async descriptor14Raw(
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<runtime.ApiResponse<string>> {
+    const requestOptions = await this.descriptor14RequestOpts();
+    const response = await this.request(requestOptions, initOverrides);
+
+    if (this.isJsonMime(response.headers.get("content-type"))) {
+      return new runtime.JSONApiResponse<string>(response);
+    } else {
+      return new runtime.TextApiResponse(response) as any;
+    }
+  }
+
+  /**
+   */
+  async descriptor14(
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<string> {
+    const response = await this.descriptor14Raw(initOverrides);
     return await response.value();
   }
 

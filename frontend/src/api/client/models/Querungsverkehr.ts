@@ -13,6 +13,7 @@
  */
 
 import type { Himmelsrichtung } from "./Himmelsrichtung";
+import type { Hochrechnungsfaktor } from "./Hochrechnungsfaktor";
 
 import { mapValues } from "../runtime";
 import {
@@ -21,6 +22,12 @@ import {
   HimmelsrichtungToJSON,
   HimmelsrichtungToJSONTyped,
 } from "./Himmelsrichtung";
+import {
+  HochrechnungsfaktorFromJSON,
+  HochrechnungsfaktorFromJSONTyped,
+  HochrechnungsfaktorToJSON,
+  HochrechnungsfaktorToJSONTyped,
+} from "./Hochrechnungsfaktor";
 
 /**
  *
@@ -31,11 +38,19 @@ export interface Querungsverkehr {
   /**
    *
    */
-  knotenarm?: number;
+  id?: string;
   /**
    *
    */
-  richtung?: Himmelsrichtung;
+  hochrechnungsfaktor?: Hochrechnungsfaktor;
+  /**
+   *
+   */
+  knotenarm: number;
+  /**
+   *
+   */
+  richtung: Himmelsrichtung;
 }
 
 /**
@@ -44,6 +59,8 @@ export interface Querungsverkehr {
 export function instanceOfQuerungsverkehr(
   value: object
 ): value is Querungsverkehr {
+  if (!("knotenarm" in value) || value["knotenarm"] === undefined) return false;
+  if (!("richtung" in value) || value["richtung"] === undefined) return false;
   return true;
 }
 
@@ -59,11 +76,13 @@ export function QuerungsverkehrFromJSONTyped(
     return json;
   }
   return {
-    knotenarm: json["knotenarm"] == null ? undefined : json["knotenarm"],
-    richtung:
-      json["richtung"] == null
+    id: json["id"] == null ? undefined : json["id"],
+    hochrechnungsfaktor:
+      json["hochrechnungsfaktor"] == null
         ? undefined
-        : HimmelsrichtungFromJSON(json["richtung"]),
+        : HochrechnungsfaktorFromJSON(json["hochrechnungsfaktor"]),
+    knotenarm: json["knotenarm"],
+    richtung: HimmelsrichtungFromJSON(json["richtung"]),
   };
 }
 
@@ -80,6 +99,10 @@ export function QuerungsverkehrToJSONTyped(
   }
 
   return {
+    id: value["id"],
+    hochrechnungsfaktor: HochrechnungsfaktorToJSON(
+      value["hochrechnungsfaktor"]
+    ),
     knotenarm: value["knotenarm"],
     richtung: HimmelsrichtungToJSON(value["richtung"]),
   };
