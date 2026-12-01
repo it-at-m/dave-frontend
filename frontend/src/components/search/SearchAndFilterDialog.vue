@@ -150,17 +150,21 @@
               </v-row>
 
               <!-- TODO (FV-714): v-if stadtbezirke.length > 0; items, etc. -->
-              <v-select
-                v-model="searchAndFilterOptions.stadtbezirkNummern"
-                style="max-width: 350px"
-                :items="stadtbezirkeItems"
-                label="Stadtbezirke"
-                multiple
-                hide-details
-                clearable
-                chips
-                closable-chips
-              />
+              <div
+                class="overflow-y-auto"
+                style="max-width: 350px; max-height: 120px"
+              >
+                <v-select
+                  v-model="sortedStadtbezirkNummern"
+                  :items="stadtbezirkeItems"
+                  label="Stadtbezirke"
+                  multiple
+                  hide-details
+                  clearable
+                  chips
+                  closable-chips
+                />
+              </div>
             </div>
           </div>
 
@@ -427,6 +431,15 @@ const showTooltip = ref(false);
 const searchAndFilterOptions = ref(
   DefaultObjectCreator.createDefaultSearchAndFilterOptionsDTO()
 );
+const sortedStadtbezirkNummern = computed({
+  get() {
+    const nummern = searchAndFilterOptions.value.stadtbezirkNummern;
+    return nummern ? [...nummern].sort((a, b) => a - b) : nummern;
+  },
+  set(nummern) {
+    searchAndFilterOptions.value.stadtbezirkNummern = nummern;
+  },
+});
 const loadingSuggestions = ref(false);
 const loadingSearchResults = ref(false);
 
