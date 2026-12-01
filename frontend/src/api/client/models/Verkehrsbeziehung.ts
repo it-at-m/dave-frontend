@@ -13,6 +13,7 @@
  */
 
 import type { Himmelsrichtung } from "./Himmelsrichtung";
+import type { Hochrechnungsfaktor } from "./Hochrechnungsfaktor";
 
 import { mapValues } from "../runtime";
 import {
@@ -21,6 +22,12 @@ import {
   HimmelsrichtungToJSON,
   HimmelsrichtungToJSONTyped,
 } from "./Himmelsrichtung";
+import {
+  HochrechnungsfaktorFromJSON,
+  HochrechnungsfaktorFromJSONTyped,
+  HochrechnungsfaktorToJSON,
+  HochrechnungsfaktorToJSONTyped,
+} from "./Hochrechnungsfaktor";
 
 /**
  *
@@ -28,6 +35,18 @@ import {
  * @interface Verkehrsbeziehung
  */
 export interface Verkehrsbeziehung {
+  /**
+   *
+   */
+  id?: string;
+  /**
+   *
+   */
+  hochrechnungsfaktor?: Hochrechnungsfaktor;
+  /**
+   *
+   */
+  isKreuzung?: boolean;
   /**
    *
    */
@@ -39,23 +58,48 @@ export interface Verkehrsbeziehung {
   /**
    *
    */
-  fahrbewegungKreisverkehr?: VerkehrsbeziehungFahrbewegungKreisverkehrEnum;
+  knotenarm?: number;
+  /**
+   *
+   */
+  hinein?: boolean;
+  /**
+   *
+   */
+  heraus?: boolean;
+  /**
+   *
+   */
+  vorbei?: boolean;
   /**
    *
    */
   strassenseite?: Himmelsrichtung;
+  /**
+   *
+   */
+  vonknotvonstrnr?: string;
+  /**
+   *
+   */
+  nachknotvonstrnr?: string;
+  /**
+   *
+   */
+  vonStrnr?: string;
+  /**
+   *
+   */
+  vonknotennachstrnr?: string;
+  /**
+   *
+   */
+  nachknotnachstrnr?: string;
+  /**
+   *
+   */
+  nachStrnr?: string;
 }
-
-/**
- * @export
- */
-export const VerkehrsbeziehungFahrbewegungKreisverkehrEnum = {
-  Hinein: "HINEIN",
-  Heraus: "HERAUS",
-  Vorbei: "VORBEI",
-} as const;
-export type VerkehrsbeziehungFahrbewegungKreisverkehrEnum =
-  (typeof VerkehrsbeziehungFahrbewegungKreisverkehrEnum)[keyof typeof VerkehrsbeziehungFahrbewegungKreisverkehrEnum];
 
 /**
  * Check if a given object implements the Verkehrsbeziehung interface.
@@ -78,16 +122,34 @@ export function VerkehrsbeziehungFromJSONTyped(
     return json;
   }
   return {
+    id: json["id"] == null ? undefined : json["id"],
+    hochrechnungsfaktor:
+      json["hochrechnungsfaktor"] == null
+        ? undefined
+        : HochrechnungsfaktorFromJSON(json["hochrechnungsfaktor"]),
+    isKreuzung: json["isKreuzung"] == null ? undefined : json["isKreuzung"],
     von: json["von"] == null ? undefined : json["von"],
     nach: json["nach"] == null ? undefined : json["nach"],
-    fahrbewegungKreisverkehr:
-      json["fahrbewegungKreisverkehr"] == null
-        ? undefined
-        : json["fahrbewegungKreisverkehr"],
+    knotenarm: json["knotenarm"] == null ? undefined : json["knotenarm"],
+    hinein: json["hinein"] == null ? undefined : json["hinein"],
+    heraus: json["heraus"] == null ? undefined : json["heraus"],
+    vorbei: json["vorbei"] == null ? undefined : json["vorbei"],
     strassenseite:
       json["strassenseite"] == null
         ? undefined
         : HimmelsrichtungFromJSON(json["strassenseite"]),
+    vonknotvonstrnr:
+      json["vonknotvonstrnr"] == null ? undefined : json["vonknotvonstrnr"],
+    nachknotvonstrnr:
+      json["nachknotvonstrnr"] == null ? undefined : json["nachknotvonstrnr"],
+    vonStrnr: json["von_strnr"] == null ? undefined : json["von_strnr"],
+    vonknotennachstrnr:
+      json["vonknotennachstrnr"] == null
+        ? undefined
+        : json["vonknotennachstrnr"],
+    nachknotnachstrnr:
+      json["nachknotnachstrnr"] == null ? undefined : json["nachknotnachstrnr"],
+    nachStrnr: json["nach_strnr"] == null ? undefined : json["nach_strnr"],
   };
 }
 
@@ -104,9 +166,23 @@ export function VerkehrsbeziehungToJSONTyped(
   }
 
   return {
+    id: value["id"],
+    hochrechnungsfaktor: HochrechnungsfaktorToJSON(
+      value["hochrechnungsfaktor"]
+    ),
+    isKreuzung: value["isKreuzung"],
     von: value["von"],
     nach: value["nach"],
-    fahrbewegungKreisverkehr: value["fahrbewegungKreisverkehr"],
+    knotenarm: value["knotenarm"],
+    hinein: value["hinein"],
+    heraus: value["heraus"],
+    vorbei: value["vorbei"],
     strassenseite: HimmelsrichtungToJSON(value["strassenseite"]),
+    vonknotvonstrnr: value["vonknotvonstrnr"],
+    nachknotvonstrnr: value["nachknotvonstrnr"],
+    von_strnr: value["vonStrnr"],
+    vonknotennachstrnr: value["vonknotennachstrnr"],
+    nachknotnachstrnr: value["nachknotnachstrnr"],
+    nach_strnr: value["nachStrnr"],
   };
 }

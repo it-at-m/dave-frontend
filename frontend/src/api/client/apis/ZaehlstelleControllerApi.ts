@@ -96,7 +96,7 @@ export class ZaehlstelleControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/zaehlstelle/editZaehlstelle`;
+    let urlPath = `/zaehlstelle/edit-zaehlstelle`;
 
     return {
       path: urlPath,
@@ -167,7 +167,7 @@ export class ZaehlstelleControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/zaehlstelle/nextZaehlstellennummer`;
+    let urlPath = `/zaehlstelle/next-zaehlstellennummer`;
 
     return {
       path: urlPath,
@@ -226,7 +226,7 @@ export class ZaehlstelleControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/zaehlstelle/byId`;
+    let urlPath = `/zaehlstelle/by-id`;
 
     return {
       path: urlPath,

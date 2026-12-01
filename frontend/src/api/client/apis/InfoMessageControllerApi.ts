@@ -38,7 +38,7 @@ export class InfoMessageControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/infomessage/active`;
+    let urlPath = `/info-message/active`;
 
     return {
       path: urlPath,
@@ -78,7 +78,7 @@ export class InfoMessageControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/infomessage/all`;
+    let urlPath = `/info-message/all`;
 
     return {
       path: urlPath,
@@ -129,7 +129,7 @@ export class InfoMessageControllerApi extends runtime.BaseAPI {
 
     headerParameters["Content-Type"] = "application/json";
 
-    let urlPath = `/infomessage/save`;
+    let urlPath = `/info-message/save`;
 
     return {
       path: urlPath,
@@ -176,7 +176,7 @@ export class InfoMessageControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/infomessage/set-all-inactive`;
+    let urlPath = `/info-message/set-all-inactive`;
 
     return {
       path: urlPath,
@@ -190,19 +190,18 @@ export class InfoMessageControllerApi extends runtime.BaseAPI {
    */
   async setAllInfoMessagesInactiveRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<object>> {
+  ): Promise<runtime.ApiResponse<void>> {
     const requestOptions = await this.setAllInfoMessagesInactiveRequestOpts();
     const response = await this.request(requestOptions, initOverrides);
 
-    return new runtime.JSONApiResponse<any>(response);
+    return new runtime.VoidApiResponse(response);
   }
 
   /**
    */
   async setAllInfoMessagesInactive(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<object> {
-    const response = await this.setAllInfoMessagesInactiveRaw(initOverrides);
-    return await response.value();
+  ): Promise<void> {
+    await this.setAllInfoMessagesInactiveRaw(initOverrides);
   }
 }
