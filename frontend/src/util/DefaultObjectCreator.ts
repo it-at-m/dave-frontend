@@ -179,6 +179,7 @@ export default class DefaultObjectCreator {
       id: "",
       gueltigVon: new Date(),
       gueltigBis: new Date(),
+      aktiv: false,
     };
   }
 
