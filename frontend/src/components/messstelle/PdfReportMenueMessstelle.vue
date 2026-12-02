@@ -156,10 +156,7 @@ function createMessstelleInfo(): void {
 
   const messquerschnittIds = options.value.messquerschnittIds;
   const messquerschnittInfoDTOS = messstelle.value.messquerschnitte.filter(
-    (value) => {
-      if (!value.mqId) return false;
-      return messquerschnittIds.includes(value.mqId);
-    }
+    (value) => value.mqId && messquerschnittIds.includes(value.mqId)
   );
   if (messquerschnittInfoDTOS.length > 0) {
     let text = "Messquerschnitt(e):<br/>";
