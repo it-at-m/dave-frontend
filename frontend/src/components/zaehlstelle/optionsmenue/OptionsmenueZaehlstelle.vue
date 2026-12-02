@@ -84,7 +84,7 @@ import { isEmpty, isNil } from "lodash";
 import { computed, ref, watch } from "vue";
 import { useDisplay } from "vuetify";
 
-import { Zaehldauer, Zeitblock } from "@/api/client";
+import { Fahrzeug, Zaehldauer, Zeitblock } from "@/api/client";
 import DarstellungsoptionenPanel from "@/components/zaehlstelle/optionsmenue/panels/DarstellungsoptionenPanel.vue";
 import FahrzeugPanel from "@/components/zaehlstelle/optionsmenue/panels/FahrzeugPanel.vue";
 import VerkehrsbeziehungenPanel from "@/components/zaehlstelle/optionsmenue/panels/VerkehrsbeziehungenPanel.vue";
@@ -92,7 +92,6 @@ import ZaehlungsvergleichPanel from "@/components/zaehlstelle/optionsmenue/panel
 import ZeitauswahlPanel from "@/components/zaehlstelle/optionsmenue/panels/ZeitauswahlPanel.vue";
 import { useSnackbarStore } from "@/store/SnackbarStore";
 import { useZaehlstelleStore } from "@/store/ZaehlstelleStore";
-import Fahrzeug from "@/types/enum/Fahrzeug";
 import Zaehlart from "@/types/enum/Zaehlart";
 import Zeitauswahl from "@/types/enum/Zeitauswahl";
 import { zeitblockOrder } from "@/types/enum/ZeitblockText";
@@ -138,7 +137,7 @@ const activeZaehlung = computed<LadeZaehlung>(() => {
 const isTeilzaehlungFussverkehr = computed(() => {
   return (
     activeZaehlung.value.kategorien.length === 1 &&
-    activeZaehlung.value.kategorien[0] === Fahrzeug.FUSS &&
+    activeZaehlung.value.kategorien[0] === Fahrzeug.Fuss &&
     activeZaehlung.value.zaehldauer !== Zaehldauer.Dauer24Stunden
   );
 });
@@ -149,7 +148,7 @@ const isTeilzaehlungFussverkehr = computed(() => {
 const isOnlyVerkehrsartFuss = computed(() => {
   return (
     activeZaehlung.value.kategorien.length === 1 &&
-    activeZaehlung.value.kategorien.includes(Fahrzeug.FUSS)
+    activeZaehlung.value.kategorien.includes(Fahrzeug.Fuss)
   );
 });
 
@@ -159,8 +158,8 @@ const isOnlyVerkehrsartFuss = computed(() => {
 const isOnlyVerkehrsartRad = computed(() => {
   return (
     activeZaehlung.value.kategorien.length === 2 &&
-    activeZaehlung.value.kategorien.includes(Fahrzeug.RAD) &&
-    activeZaehlung.value.kategorien.includes(Fahrzeug.PKW_EINHEIT)
+    activeZaehlung.value.kategorien.includes(Fahrzeug.Rad) &&
+    activeZaehlung.value.kategorien.includes(Fahrzeug.PkwEinheit)
   );
 });
 
@@ -170,9 +169,9 @@ const isOnlyVerkehrsartRad = computed(() => {
 const areOnlyVerkehrsartenRadAndFuss = computed(() => {
   return (
     activeZaehlung.value.kategorien.length === 3 &&
-    activeZaehlung.value.kategorien.includes(Fahrzeug.RAD) &&
-    activeZaehlung.value.kategorien.includes(Fahrzeug.PKW_EINHEIT) &&
-    activeZaehlung.value.kategorien.includes(Fahrzeug.FUSS)
+    activeZaehlung.value.kategorien.includes(Fahrzeug.Rad) &&
+    activeZaehlung.value.kategorien.includes(Fahrzeug.PkwEinheit) &&
+    activeZaehlung.value.kategorien.includes(Fahrzeug.Fuss)
   );
 });
 
@@ -273,25 +272,25 @@ function setDefaultOptionsForZaehlung() {
   activeZaehlung.value.kategorien.forEach((fahr) => {
     switch (fahr) {
       // Verkehrsarten
-      case Fahrzeug.KFZ:
+      case Fahrzeug.Kfz:
         optionsCopy.kraftfahrzeugverkehr = true;
         break;
-      case Fahrzeug.SV:
+      case Fahrzeug.Sv:
         optionsCopy.schwerverkehr = true;
         break;
-      case Fahrzeug.SV_P:
+      case Fahrzeug.SvP:
         optionsCopy.schwerverkehrsanteilProzent = true;
         break;
-      case Fahrzeug.GV:
+      case Fahrzeug.Gv:
         optionsCopy.gueterverkehr = true;
         break;
-      case Fahrzeug.GV_P:
+      case Fahrzeug.GvP:
         optionsCopy.gueterverkehrsanteilProzent = true;
         break;
-      case Fahrzeug.RAD:
+      case Fahrzeug.Rad:
         optionsCopy.radverkehr = isRadPreselected.value;
         break;
-      case Fahrzeug.FUSS:
+      case Fahrzeug.Fuss:
         optionsCopy.fussverkehr = isFussPreselected.value;
         break;
     }

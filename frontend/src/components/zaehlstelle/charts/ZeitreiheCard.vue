@@ -27,10 +27,10 @@ import type { ResizeOpts } from "echarts/core";
 
 import { computed, onMounted, ref, watch } from "vue";
 
+import { Fahrzeug } from "@/api/client";
 import ZeitreiheChart from "@/components/zaehlstelle/charts/ZeitreiheChart.vue";
 import { useSnackbarStore } from "@/store/SnackbarStore";
 import { useZaehlstelleStore } from "@/store/ZaehlstelleStore";
-import Fahrzeug from "@/types/enum/Fahrzeug";
 import Zeitauswahl from "@/types/enum/Zeitauswahl";
 
 interface Props {
@@ -112,7 +112,7 @@ watch(
       filterOptions.value.fussverkehr &&
       filterOptions.value.zeitauswahl == Zeitauswahl.TAGESWERT &&
       zaehldatenZeitreihe.tageswertNichtVorhanden.some((missingTageswerte) =>
-        missingTageswerte.includes(Fahrzeug.FUSS)
+        missingTageswerte.includes(Fahrzeug.Fuss)
       ) &&
       !missingValueMessageContainsVerkehrsbeziehungNotPresent
     ) {

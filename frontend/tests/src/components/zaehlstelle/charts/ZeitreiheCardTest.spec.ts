@@ -6,10 +6,10 @@ import { describe, expect, it, vi } from "vitest";
 import { nextTick } from "vue";
 import { routeLocationKey } from "vue-router";
 
+import { Fahrzeug } from "@/api/client";
 import ZeitreiheCard from "@/components/zaehlstelle/charts/ZeitreiheCard.vue";
 import { useSnackbarStore } from "@/store/SnackbarStore";
 import { useZaehlstelleStore } from "@/store/ZaehlstelleStore";
-import Fahrzeug from "@/types/enum/Fahrzeug";
 import Zeitauswahl from "@/types/enum/Zeitauswahl";
 
 const spitzenstunden = [
@@ -116,7 +116,7 @@ describe("ZeitreiheCard.vue", () => {
     await wrapper.setProps({
       zaehldatenZeitreihe: {
         ...zaehldatenZeitreihe,
-        tageswertNichtVorhanden: [[Fahrzeug.FUSS]],
+        tageswertNichtVorhanden: [[Fahrzeug.Fuss]],
       },
     });
 

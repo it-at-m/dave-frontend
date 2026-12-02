@@ -72,12 +72,12 @@ import type MessstelleAuswertungOptions from "@/types/messstelle/auswertung/Mess
 import { head, isEmpty, toArray } from "lodash";
 import { computed, ref, watch } from "vue";
 
+import { Fahrzeug } from "@/api/client";
 import FahrzeugeStepContent from "@/components/messstelle/gesamtauswertung/stepper/FahrzeugeStepContent.vue";
 import JahreStepContent from "@/components/messstelle/gesamtauswertung/stepper/JahreStepContent.vue";
 import OrtStepContent from "@/components/messstelle/gesamtauswertung/stepper/OrtStepContent.vue";
 import TagesTypStepContent from "@/components/messstelle/gesamtauswertung/stepper/TagesTypStepContent.vue";
 import ZeitintervallStepContent from "@/components/messstelle/gesamtauswertung/stepper/ZeitintervallStepContent.vue";
-import Fahrzeug from "@/types/enum/Fahrzeug";
 import { tagesTypText } from "@/types/enum/TagesTypText";
 import { useGesamtauswertungUtils } from "@/util/GesamtauswertungUtils";
 
@@ -217,15 +217,15 @@ const selectedFahrzeugAsSummary = computed(() => {
 watch(
   () => auswertungOptions.value.verfuegbareVerkehrsarten,
   (newVerkehrsarten, oldVerkehrsarten) => {
-    const rad = newVerkehrsarten.includes(Fahrzeug.RAD);
+    const rad = newVerkehrsarten.includes(Fahrzeug.Rad);
     const removeRad =
-      oldVerkehrsarten.includes(Fahrzeug.RAD) &&
-      !newVerkehrsarten.includes(Fahrzeug.RAD);
+      oldVerkehrsarten.includes(Fahrzeug.Rad) &&
+      !newVerkehrsarten.includes(Fahrzeug.Rad);
 
-    const kfz = newVerkehrsarten.includes(Fahrzeug.KFZ);
+    const kfz = newVerkehrsarten.includes(Fahrzeug.Kfz);
     const removeKfz =
-      oldVerkehrsarten.includes(Fahrzeug.KFZ) &&
-      !newVerkehrsarten.includes(Fahrzeug.KFZ);
+      oldVerkehrsarten.includes(Fahrzeug.Kfz) &&
+      !newVerkehrsarten.includes(Fahrzeug.Kfz);
 
     if (removeKfz || (rad && kfz)) {
       resetFahrzeuge();
