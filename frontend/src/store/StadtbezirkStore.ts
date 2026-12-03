@@ -17,7 +17,7 @@ export const useStadtbezirkStore = defineStore("stadtbezirkStore", () => {
   );
 
   function getStadtbezirkName(nummer: number | undefined): string | undefined {
-    if (nummer === undefined) return undefined;
+    if (!nummer) return undefined;
 
     return gebietseinheiten.value.stadtbezirke.find(
       (stadtbezirk) => stadtbezirk.nummer.toString() === nummer.toString()

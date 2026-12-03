@@ -216,7 +216,6 @@
             style="stroke-width: 28.2205; stroke-dasharray: none"
           >
             <text
-              v-if="zaehlstelleStore.getZaehlstelleHeader.stadtbezirkNummer"
               id="zaehlstelle2-multirow"
               xml:space="preserve"
               :style="`
@@ -250,7 +249,10 @@
                 y="84.662277"
               >
                 Stadtbezirk
-                {{ zaehlstelleStore.getZaehlstelleHeader.stadtbezirkNummer }}
+                {{
+                  zaehlstelleStore.getZaehlstelleHeader.stadtbezirkNummer ??
+                  "keine Angabe"
+                }}
               </tspan>
               <tspan
                 id="tspan22"
