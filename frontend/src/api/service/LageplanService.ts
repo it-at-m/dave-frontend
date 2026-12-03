@@ -13,9 +13,7 @@ export default class LageplanService {
 
   static loadLageplan(messstelleId: string): Promise<DocumentDto> {
     return handleOpenApiError(
-      this.API.loadLageplanRaw({ mstId: messstelleId }).then((response) =>
-        response.raw.json()
-      ),
+      this.API.loadLageplan({ mstId: messstelleId }),
       "Beim Laden des Lageplans ist ein Fehler aufgetreten."
     );
   }

@@ -11,7 +11,7 @@ export default class {
     createBackendApiConfiguration(this.ENDPOINT)
   );
 
-  public static async ladeZaehldatenProcessed(
+  public static ladeZaehldatenProcessed(
     zaehlungId: string,
     options: OptionsDTO
   ): Promise<LadeProcessedZaehldatenDTO> {

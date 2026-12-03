@@ -57,7 +57,11 @@
                     class="mb-1 mr-1"
                     :icon="aufbauIcon.iconPath"
                   />
-                  {{ dateUtils.formatDate(messstelle.realisierungsdatum) }}
+                  {{
+                    dateUtils.getShortVersionOfDate(
+                      messstelle.realisierungsdatum
+                    )
+                  }}
                 </span>
 
                 <span
@@ -71,7 +75,7 @@
                     class="mb-1 mx-1"
                     :icon="abbauIcon.iconPath"
                   />
-                  {{ dateUtils.formatDate(messstelle.abbaudatum) }}
+                  {{ dateUtils.getShortVersionOfDate(messstelle.abbaudatum) }}
                 </span>
               </span>
             </v-row>
@@ -96,7 +100,7 @@
 </template>
 
 <script setup lang="ts">
-import type MessstelleInfoType from "@/types/messstelle/MessstelleInfoType";
+import type { ReadMessstelleInfoDTO } from "@/api/client";
 
 import { computed } from "vue";
 
@@ -109,7 +113,7 @@ import IconTooltip from "@/types/util/IconTooltip";
 import { useDateUtils } from "@/util/DateUtils";
 
 interface Props {
-  messstelle: MessstelleInfoType;
+  messstelle: ReadMessstelleInfoDTO;
 }
 
 const props = defineProps<Props>();
@@ -120,7 +124,9 @@ const aufbauIcon = new IconTooltip("mdi-elevator-up", "Aufbaudatum");
 const abbauIcon = new IconTooltip("mdi-elevator-down", "Abbaudatum");
 
 const datumLetztePlausibleMessung = computed(() => {
-  return dateUtils.formatDate(props.messstelle.datumLetztePlausibleMessung);
+  return dateUtils.getShortVersionOfDate(
+    props.messstelle.datumLetztePlausibleMessung
+  );
 });
 
 const fahrzeugklasse = computed(() => {

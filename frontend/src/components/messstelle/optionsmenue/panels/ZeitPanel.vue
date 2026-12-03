@@ -46,8 +46,7 @@
 </template>
 
 <script setup lang="ts">
-import type { AuffaelligeTageDTO } from "@/api/client";
-import type MessstelleInfoType from "@/types/messstelle/MessstelleInfoType";
+import type { AuffaelligeTageDTO, ReadMessstelleInfoDTO } from "@/api/client";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
 
 import { computed, onMounted, ref, watch } from "vue";
@@ -95,7 +94,7 @@ onMounted(() => {
   );
 });
 
-const messstelleInfo = computed<MessstelleInfoType>(() => {
+const messstelleInfo = computed<ReadMessstelleInfoDTO>(() => {
   return messstelleStore.getMessstelleInfo;
 });
 
@@ -123,11 +122,9 @@ watch(
   () => [messstelleInfo.value.realisierungsdatum],
   () => {
     const startdatum = new Date("2006-01-01");
-    const realisierungsdatum = new Date(
-      messstelleInfo.value.realisierungsdatum
-    );
+    const realisierungsdatum = messstelleInfo.value.realisierungsdatum;
     if (
-      dateUtils.isValidIsoDate(messstelleInfo.value.realisierungsdatum) &&
+      messstelleInfo.value.realisierungsdatum != null &&
       realisierungsdatum >= startdatum
     ) {
       minDateDescription.value = "Realisierungsdatum";
@@ -150,16 +147,12 @@ watch(
     messstelleInfo.value.abbaudatum,
   ],
   () => {
-    if (
-      dateUtils.isValidIsoDate(messstelleInfo.value.datumLetztePlausibleMessung)
-    ) {
+    if (messstelleInfo.value.datumLetztePlausibleMessung != null) {
       maxDateDescription.value = "Datum der letzten plausiblen Messung";
-      maxDate.value = new Date(
-        messstelleInfo.value.datumLetztePlausibleMessung
-      );
-    } else if (dateUtils.isValidIsoDate(messstelleInfo.value.abbaudatum)) {
+      maxDate.value = messstelleInfo.value.datumLetztePlausibleMessung;
+    } else if (messstelleInfo.value.abbaudatum != null) {
       maxDateDescription.value = "Abbaudatum";
-      maxDate.value = new Date(messstelleInfo.value.abbaudatum);
+      maxDate.value = messstelleInfo.value.abbaudatum;
     } else {
       // Yesterday
       maxDateDescription.value = "gestrigen Datum";

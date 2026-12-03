@@ -253,9 +253,9 @@ import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
 import { isEmpty } from "lodash";
 import { computed, onMounted, ref, watch } from "vue";
 
+import { Fahrzeug } from "@/api/client";
 import PanelHeader from "@/components/common/PanelHeader.vue";
 import { useOptionsmenueSettingsStore } from "@/store/OptionsmenueSettingsStore";
-import Fahrzeug from "@/types/enum/Fahrzeug";
 import { useGlobalInfoMessage } from "@/util/GlobalInfoMessage";
 import { useMessstelleUtils } from "@/util/MessstelleUtils";
 
@@ -531,25 +531,25 @@ function getCheckboxColor(type: string): string {
   // KFZ, SV udn GV sind immer primary, wenn aktiv
   let color = "primary";
   switch (type) {
-    case Fahrzeug.SV_P: {
+    case Fahrzeug.SvP: {
       if (!isSvpInBelastungsPlan.value) {
         color = "quaternary";
       }
       break;
     }
-    case Fahrzeug.GV_P: {
+    case Fahrzeug.GvP: {
       if (!isGvpInBelastungsPlan.value) {
         color = "quaternary";
       }
       break;
     }
-    case Fahrzeug.RAD: {
+    case Fahrzeug.Rad: {
       if (!isRadInBelastungsplan.value) {
         color = "quaternary";
       }
       break;
     }
-    case Fahrzeug.FUSS: {
+    case Fahrzeug.Fuss: {
       if (
         chosenOptionsCopyFahrzeuge.value.fussverkehr &&
         actualNumberOfSelectedVerkehrsarten.value > 1
@@ -570,46 +570,46 @@ function getCheckboxColor(type: string): string {
 function getIcon(type: string): string {
   let icon = "";
   switch (type) {
-    case Fahrzeug.KFZ: {
+    case Fahrzeug.Kfz: {
       if (chosenOptionsCopyFahrzeuge.value.kraftfahrzeugverkehr) {
         icon = `mdi-arrow-decision`;
       }
       break;
     }
-    case Fahrzeug.SV: {
+    case Fahrzeug.Sv: {
       if (chosenOptionsCopyFahrzeuge.value.schwerverkehr) {
         icon = `mdi-arrow-decision`;
       }
       break;
     }
-    case Fahrzeug.GV: {
+    case Fahrzeug.Gv: {
       if (chosenOptionsCopyFahrzeuge.value.gueterverkehr) {
         icon = `mdi-arrow-decision`;
       }
       break;
     }
-    case Fahrzeug.SV_P: {
+    case Fahrzeug.SvP: {
       // Angezeigt, wenn (KFZ || SV || GV) && KFZ + SV + GV < 3
       if (isSvpInBelastungsPlan.value) {
         icon = `mdi-arrow-decision`;
       }
       break;
     }
-    case Fahrzeug.GV_P: {
+    case Fahrzeug.GvP: {
       // Angezeigt, wenn (KFZ || SV || GV) && KFZ + SV + GV + SV% < 3
       if (isGvpInBelastungsPlan.value) {
         icon = `mdi-arrow-decision`;
       }
       break;
     }
-    case Fahrzeug.RAD: {
+    case Fahrzeug.Rad: {
       // Angezeigt, wenn Rad oder Rad && FUSS
       if (isRadInBelastungsplan.value) {
         icon = `mdi-arrow-decision`;
       }
       break;
     }
-    case Fahrzeug.FUSS: {
+    case Fahrzeug.Fuss: {
       // Angezeigt, wenn FUSS
       if (
         chosenOptionsCopyFahrzeuge.value.fussverkehr &&
