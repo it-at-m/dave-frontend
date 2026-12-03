@@ -181,10 +181,9 @@ const isFussPreselected = computed(() => {
   // FUSS soll nur bei Zählarten FjS, Qu, QjS aktiviert sein oder bei
   // anderen Zählarten, wenn als einzige Verkehrsart NUR FUSS oder NUR Rad
   // UND FUSS beauftragt wurde
+  const fussZaehlarten: Zaehlart[] = [Zaehlart.Fjs, Zaehlart.Qu, Zaehlart.Qjs];
   return (
-    [Zaehlart.Fjs, Zaehlart.Qu, Zaehlart.Qjs].includes(
-      activeZaehlung.value.zaehlart as Zaehlart
-    ) ||
+    fussZaehlarten.includes(activeZaehlung.value.zaehlart as Zaehlart) ||
     isOnlyVerkehrsartFuss.value ||
     areOnlyVerkehrsartenRadAndFuss.value
   );
@@ -197,10 +196,15 @@ const isRadPreselected = computed(() => {
   // Rad soll nur bei bestimmten Zählarten aktiviert sein oder bei anderen
   // Zählarten, wenn als einzige Verkehrsart NUR Rad oder NUR Rad UND FUSS
   // beauftragt wurde
+  const radZaehlarten: Zaehlart[] = [
+    Zaehlart.R,
+    Zaehlart.Qr,
+    Zaehlart.Fjs,
+    Zaehlart.Qu,
+    Zaehlart.Qjs,
+  ];
   return (
-    [Zaehlart.R, Zaehlart.Qr, Zaehlart.Fjs, Zaehlart.Qu, Zaehlart.Qjs].includes(
-      activeZaehlung.value.zaehlart as Zaehlart
-    ) ||
+    radZaehlarten.includes(activeZaehlung.value.zaehlart as Zaehlart) ||
     isOnlyVerkehrsartRad.value ||
     areOnlyVerkehrsartenRadAndFuss.value
   );
