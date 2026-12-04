@@ -179,8 +179,7 @@ const helpTextDifferenzdatenBelastungsplan = computed(() => {
   }
   if (hoverSelectVergleichsdatumZeitreihe.value) {
     const part: string =
-      "Der Tageswert kann immer verglichen werden, ansonsten muss in den Vergleichszählungen der gewählte Zeitblock bzw. die gewählte Stunde vorhanden sein. " +
-      "Vergleichszählungen mit demselben Zähldatum wie die Ausgangszählung werden nicht dargestellt. ";
+      "Der Tageswert kann immer verglichen werden, ansonsten muss in den Vergleichszählungen der gewählte Zeitblock bzw. die gewählte Stunde vorhanden sein. ";
     if (isQjsOrFjsOrQu.value) {
       return (
         "Es können nur Zählungen gleicher Zählart und mit gleichen Verkehrsbeziehungen verglichen werden. " +
