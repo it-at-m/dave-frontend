@@ -12,7 +12,6 @@
  * Do not edit the class manually.
  */
 
-import type { Fahrzeug } from "./Fahrzeug";
 import type { Knotenarm } from "./Knotenarm";
 import type { Laengsverkehr } from "./Laengsverkehr";
 import type { PkwEinheit } from "./PkwEinheit";
@@ -27,12 +26,6 @@ import {
   serializeDate,
   serializeDateTime,
 } from "../runtime";
-import {
-  FahrzeugFromJSON,
-  FahrzeugFromJSONTyped,
-  FahrzeugToJSON,
-  FahrzeugToJSONTyped,
-} from "./Fahrzeug";
 import {
   KnotenarmFromJSON,
   KnotenarmFromJSONTyped,
@@ -175,7 +168,7 @@ export interface LeseZaehlungDTO {
   /**
    *
    */
-  kategorien?: Array<Fahrzeug>;
+  kategorien?: Array<LeseZaehlungDTOKategorienEnum>;
   /**
    *
    */
@@ -209,6 +202,27 @@ export interface LeseZaehlungDTO {
    */
   dienstleisterkennung?: string;
 }
+
+/**
+ * @export
+ */
+export const LeseZaehlungDTOKategorienEnum = {
+  Kfz: "KFZ",
+  Sv: "SV",
+  Gv: "GV",
+  SvP: "SV_P",
+  GvP: "GV_P",
+  Pkw: "PKW",
+  Lkw: "LKW",
+  Lz: "LZ",
+  Bus: "BUS",
+  Krad: "KRAD",
+  Rad: "RAD",
+  Fuss: "FUSS",
+  PkwEinheit: "PKW_EINHEIT",
+} as const;
+export type LeseZaehlungDTOKategorienEnum =
+  (typeof LeseZaehlungDTOKategorienEnum)[keyof typeof LeseZaehlungDTOKategorienEnum];
 
 /**
  * Check if a given object implements the LeseZaehlungDTO interface.
@@ -269,10 +283,7 @@ export function LeseZaehlungDTOFromJSONTyped(
       json["pkwEinheit"] == null
         ? undefined
         : PkwEinheitFromJSON(json["pkwEinheit"]),
-    kategorien:
-      json["kategorien"] == null
-        ? undefined
-        : (json["kategorien"] as Array<any>).map(FahrzeugFromJSON),
+    kategorien: json["kategorien"] == null ? undefined : json["kategorien"],
     knotenarme:
       json["knotenarme"] == null
         ? undefined
@@ -350,10 +361,7 @@ export function LeseZaehlungDTOToJSONTyped(
     kommentar: value["kommentar"],
     schulZeiten: value["schulZeiten"],
     pkwEinheit: PkwEinheitToJSON(value["pkwEinheit"]),
-    kategorien:
-      value["kategorien"] == null
-        ? undefined
-        : (value["kategorien"] as Array<any>).map(FahrzeugToJSON),
+    kategorien: value["kategorien"],
     knotenarme:
       value["knotenarme"] == null
         ? undefined

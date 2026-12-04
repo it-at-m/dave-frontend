@@ -337,7 +337,7 @@ export default class DefaultObjectCreator {
       zaehldatumVon: null as Date | null,
       zaehldatumBis: null as Date | null,
       zaehlJahreszeiten: null as Array<string> | null,
-      zaehlMonate: null as Array<number> | null,
+      zaehlMonate: null as Array<string> | null,
       tagesTypen: null as Array<TagesTyp> | null,
       wetter: null as Array<Wetter> | null,
       verkehrsarten: null as Array<Verkehrsart> | null,

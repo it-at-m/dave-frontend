@@ -12,31 +12,26 @@
  * Do not edit the class manually.
  */
 import type { GenerateMessstellePdfRequest } from "../models/GenerateMessstellePdfRequest";
-import type { GeneratePdfReportRequestAssetsInner } from "../models/GeneratePdfReportRequestAssetsInner";
+import type { GeneratePdfAuswertungRequest } from "../models/GeneratePdfAuswertungRequest";
+import type { GeneratePdfReportRequest } from "../models/GeneratePdfReportRequest";
 import type { GenerateZaehlungPdfRequest } from "../models/GenerateZaehlungPdfRequest";
-import type { LadeZaehldatenSteplineDTO } from "../models/LadeZaehldatenSteplineDTO";
-import type { MessstelleAuswertungOptionsDTO } from "../models/MessstelleAuswertungOptionsDTO";
 
 import {
   GenerateMessstellePdfRequestFromJSON,
   GenerateMessstellePdfRequestToJSON,
 } from "../models/GenerateMessstellePdfRequest";
 import {
-  GeneratePdfReportRequestAssetsInnerFromJSON,
-  GeneratePdfReportRequestAssetsInnerToJSON,
-} from "../models/GeneratePdfReportRequestAssetsInner";
+  GeneratePdfAuswertungRequestFromJSON,
+  GeneratePdfAuswertungRequestToJSON,
+} from "../models/GeneratePdfAuswertungRequest";
+import {
+  GeneratePdfReportRequestFromJSON,
+  GeneratePdfReportRequestToJSON,
+} from "../models/GeneratePdfReportRequest";
 import {
   GenerateZaehlungPdfRequestFromJSON,
   GenerateZaehlungPdfRequestToJSON,
 } from "../models/GenerateZaehlungPdfRequest";
-import {
-  LadeZaehldatenSteplineDTOFromJSON,
-  LadeZaehldatenSteplineDTOToJSON,
-} from "../models/LadeZaehldatenSteplineDTO";
-import {
-  MessstelleAuswertungOptionsDTOFromJSON,
-  MessstelleAuswertungOptionsDTOToJSON,
-} from "../models/MessstelleAuswertungOptionsDTO";
 import * as runtime from "../runtime";
 
 export interface GenerateMessstellePdfOperationRequest {
@@ -54,34 +49,18 @@ export interface GenerateMessstellePdfOperationRequest {
   generateMessstellePdfRequest: GenerateMessstellePdfRequest;
 }
 
-export interface GeneratePdfAuswertungRequest {
+export interface GeneratePdfAuswertungOperationRequest {
   /**
    *
    */
-  department: string;
-  /**
-   *
-   */
-  options: MessstelleAuswertungOptionsDTO;
-  /**
-   *
-   */
-  auswertung: LadeZaehldatenSteplineDTO;
-  /**
-   *
-   */
-  chartAsBase64Png?: string;
+  generatePdfAuswertungRequest: GeneratePdfAuswertungRequest;
 }
 
-export interface GeneratePdfReportRequest {
+export interface GeneratePdfReportOperationRequest {
   /**
    *
    */
-  assets: Array<GeneratePdfReportRequestAssetsInner>;
-  /**
-   *
-   */
-  department: string;
+  generatePdfReportRequest: GeneratePdfReportRequest;
 }
 
 export interface GenerateZaehlungPdfOperationRequest {
@@ -191,26 +170,12 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
    * Creates request options for generatePdfAuswertung without sending the request
    */
   async generatePdfAuswertungRequestOpts(
-    requestParameters: GeneratePdfAuswertungRequest
+    requestParameters: GeneratePdfAuswertungOperationRequest
   ): Promise<runtime.RequestOpts> {
-    if (requestParameters["department"] == null) {
+    if (requestParameters["generatePdfAuswertungRequest"] == null) {
       throw new runtime.RequiredError(
-        "department",
-        'Required parameter "department" was null or undefined when calling generatePdfAuswertung().'
-      );
-    }
-
-    if (requestParameters["options"] == null) {
-      throw new runtime.RequiredError(
-        "options",
-        'Required parameter "options" was null or undefined when calling generatePdfAuswertung().'
-      );
-    }
-
-    if (requestParameters["auswertung"] == null) {
-      throw new runtime.RequiredError(
-        "auswertung",
-        'Required parameter "auswertung" was null or undefined when calling generatePdfAuswertung().'
+        "generatePdfAuswertungRequest",
+        'Required parameter "generatePdfAuswertungRequest" was null or undefined when calling generatePdfAuswertung().'
       );
     }
 
@@ -218,58 +183,7 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    const consumes: runtime.Consume[] = [
-      { contentType: "multipart/form-data" },
-    ];
-    // @ts-ignore: canConsumeForm may be unused
-    const canConsumeForm = runtime.canConsumeForm(consumes);
-
-    let formParams: { append(param: string, value: any): any };
-    let useForm = false;
-    if (useForm) {
-      formParams = new FormData();
-    } else {
-      formParams = new URLSearchParams();
-    }
-
-    if (requestParameters["department"] != null) {
-      formParams.append("department", requestParameters["department"] as any);
-    }
-
-    if (requestParameters["options"] != null) {
-      formParams.append(
-        "options",
-        new Blob(
-          [
-            JSON.stringify(
-              MessstelleAuswertungOptionsDTOToJSON(requestParameters["options"])
-            ),
-          ],
-          { type: "application/json" }
-        )
-      );
-    }
-
-    if (requestParameters["auswertung"] != null) {
-      formParams.append(
-        "auswertung",
-        new Blob(
-          [
-            JSON.stringify(
-              LadeZaehldatenSteplineDTOToJSON(requestParameters["auswertung"])
-            ),
-          ],
-          { type: "application/json" }
-        )
-      );
-    }
-
-    if (requestParameters["chartAsBase64Png"] != null) {
-      formParams.append(
-        "chartAsBase64Png",
-        requestParameters["chartAsBase64Png"] as any
-      );
-    }
+    headerParameters["Content-Type"] = "application/json";
 
     let urlPath = `/generate-pdf/auswertung`;
 
@@ -278,14 +192,16 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
       method: "POST",
       headers: headerParameters,
       query: queryParameters,
-      body: formParams,
+      body: GeneratePdfAuswertungRequestToJSON(
+        requestParameters["generatePdfAuswertungRequest"]
+      ),
     };
   }
 
   /**
    */
   async generatePdfAuswertungRaw(
-    requestParameters: GeneratePdfAuswertungRequest,
+    requestParameters: GeneratePdfAuswertungOperationRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
   ): Promise<runtime.ApiResponse<string>> {
     const requestOptions =
@@ -302,7 +218,7 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
   /**
    */
   async generatePdfAuswertung(
-    requestParameters: GeneratePdfAuswertungRequest,
+    requestParameters: GeneratePdfAuswertungOperationRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
   ): Promise<string> {
     const response = await this.generatePdfAuswertungRaw(
@@ -316,19 +232,12 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
    * Creates request options for generatePdfReport without sending the request
    */
   async generatePdfReportRequestOpts(
-    requestParameters: GeneratePdfReportRequest
+    requestParameters: GeneratePdfReportOperationRequest
   ): Promise<runtime.RequestOpts> {
-    if (requestParameters["assets"] == null) {
+    if (requestParameters["generatePdfReportRequest"] == null) {
       throw new runtime.RequiredError(
-        "assets",
-        'Required parameter "assets" was null or undefined when calling generatePdfReport().'
-      );
-    }
-
-    if (requestParameters["department"] == null) {
-      throw new runtime.RequiredError(
-        "department",
-        'Required parameter "department" was null or undefined when calling generatePdfReport().'
+        "generatePdfReportRequest",
+        'Required parameter "generatePdfReportRequest" was null or undefined when calling generatePdfReport().'
       );
     }
 
@@ -336,30 +245,7 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    const consumes: runtime.Consume[] = [
-      { contentType: "multipart/form-data" },
-    ];
-    // @ts-ignore: canConsumeForm may be unused
-    const canConsumeForm = runtime.canConsumeForm(consumes);
-
-    let formParams: { append(param: string, value: any): any };
-    let useForm = false;
-    if (useForm) {
-      formParams = new FormData();
-    } else {
-      formParams = new URLSearchParams();
-    }
-
-    if (requestParameters["assets"] != null) {
-      formParams.append(
-        "assets",
-        requestParameters["assets"]!.join(runtime.COLLECTION_FORMATS["csv"])
-      );
-    }
-
-    if (requestParameters["department"] != null) {
-      formParams.append("department", requestParameters["department"] as any);
-    }
+    headerParameters["Content-Type"] = "application/json";
 
     let urlPath = `/generate-pdf/report`;
 
@@ -368,14 +254,16 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
       method: "POST",
       headers: headerParameters,
       query: queryParameters,
-      body: formParams,
+      body: GeneratePdfReportRequestToJSON(
+        requestParameters["generatePdfReportRequest"]
+      ),
     };
   }
 
   /**
    */
   async generatePdfReportRaw(
-    requestParameters: GeneratePdfReportRequest,
+    requestParameters: GeneratePdfReportOperationRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
   ): Promise<runtime.ApiResponse<string>> {
     const requestOptions =
@@ -392,7 +280,7 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
   /**
    */
   async generatePdfReport(
-    requestParameters: GeneratePdfReportRequest,
+    requestParameters: GeneratePdfReportOperationRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
   ): Promise<string> {
     const response = await this.generatePdfReportRaw(

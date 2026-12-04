@@ -80,12 +80,12 @@ export class DienstleisterControllerApi extends runtime.BaseAPI {
   async deleteDienstleisterRaw(
     requestParameters: DeleteDienstleisterRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<void>> {
+  ): Promise<runtime.ApiResponse<object>> {
     const requestOptions =
       await this.deleteDienstleisterRequestOpts(requestParameters);
     const response = await this.request(requestOptions, initOverrides);
 
-    return new runtime.VoidApiResponse(response);
+    return new runtime.JSONApiResponse<any>(response);
   }
 
   /**
@@ -93,8 +93,12 @@ export class DienstleisterControllerApi extends runtime.BaseAPI {
   async deleteDienstleister(
     requestParameters: DeleteDienstleisterRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<void> {
-    await this.deleteDienstleisterRaw(requestParameters, initOverrides);
+  ): Promise<object> {
+    const response = await this.deleteDienstleisterRaw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
   }
 
   /**
