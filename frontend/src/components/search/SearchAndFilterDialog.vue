@@ -348,7 +348,6 @@
                       :items="tagesTypItems"
                       label="Tagestypen"
                       :disabled="!searchAndFilterOptions.searchInMessstellen"
-                      multiple
                       hide-details
                       clearable
                       chips
@@ -395,19 +394,17 @@ import type {
   SucheZaehlstelleSuggestDTO,
   SucheZaehlungSuggestDTO,
 } from "@/api/client";
-import type KeyVal from "@/types/common/KeyVal";
 
 import { cloneDeep, isEqual, isNil } from "lodash";
 import { computed, ref, useTemplateRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useDisplay } from "vuetify";
 
-import { Fahrzeugklasse, TagesTyp, Verkehrsart } from "@/api/client";
+import { Fahrzeugklasse, Verkehrsart } from "@/api/client";
 import SucheService from "@/api/service/SucheService";
 import { useMapOptionsStore } from "@/store/MapOptionsStore";
 import { useSearchStore } from "@/store/SearchStore";
 import { useSnackbarStore } from "@/store/SnackbarStore";
-import tagesTypText from "@/types/enum/TagesTypText";
 import { wetterDropDown } from "@/types/enum/WetterText";
 import { zaehlartenDropDown } from "@/types/enum/ZaehlartText";
 import { zaehldauerDropDown } from "@/types/enum/ZaehldauerText";
@@ -544,18 +541,7 @@ const formattedRange = computed(() => {
   return start === end ? start : `${start} – ${end}`;
 });
 
-const tagesTypItems = computed(() => {
-  const tagestypen: Array<KeyVal> = [];
-  tagesTypText.forEach((value, key) => {
-    if (key !== TagesTyp.Unspecified) {
-      tagestypen.push({
-        title: value,
-        value: key,
-      });
-    }
-  });
-  return tagestypen;
-});
+const tagesTypItems = ["Werktag", "Wochenende"];
 
 let searchDebounceTimer: ReturnType<typeof setTimeout> | null = null;
 const DEBOUNCE_MS = 500;

@@ -13,7 +13,6 @@
  */
 
 import type { Fahrzeugklasse } from "./Fahrzeugklasse";
-import type { TagesTyp } from "./TagesTyp";
 import type { Verkehrsart } from "./Verkehrsart";
 import type { Zaehldauer } from "./Zaehldauer";
 
@@ -30,12 +29,6 @@ import {
   FahrzeugklasseToJSON,
   FahrzeugklasseToJSONTyped,
 } from "./Fahrzeugklasse";
-import {
-  TagesTypFromJSON,
-  TagesTypFromJSONTyped,
-  TagesTypToJSON,
-  TagesTypToJSONTyped,
-} from "./TagesTyp";
 import {
   VerkehrsartFromJSON,
   VerkehrsartFromJSONTyped,
@@ -102,7 +95,7 @@ export interface SearchAndFilterOptionsDTO {
   /**
    *
    */
-  tagesTypen?: Array<TagesTyp>;
+  tagesTyp?: string;
   /**
    *
    */
@@ -227,10 +220,7 @@ export function SearchAndFilterOptionsDTOFromJSONTyped(
         ? undefined
         : json["stadtbezirkNummern"],
     zaehlMonate: json["zaehlMonate"] == null ? undefined : json["zaehlMonate"],
-    tagesTypen:
-      json["tagesTypen"] == null
-        ? undefined
-        : (json["tagesTypen"] as Array<any>).map(TagesTypFromJSON),
+    tagesTyp: json["tagesTyp"] == null ? undefined : json["tagesTyp"],
     wetter: json["wetter"] == null ? undefined : json["wetter"],
     verkehrsarten:
       json["verkehrsarten"] == null
@@ -281,10 +271,7 @@ export function SearchAndFilterOptionsDTOToJSONTyped(
     zaehlJahreszeiten: value["zaehlJahreszeiten"],
     stadtbezirkNummern: value["stadtbezirkNummern"],
     zaehlMonate: value["zaehlMonate"],
-    tagesTypen:
-      value["tagesTypen"] == null
-        ? undefined
-        : (value["tagesTypen"] as Array<any>).map(TagesTypToJSON),
+    tagesTyp: value["tagesTyp"],
     wetter: value["wetter"],
     verkehrsarten:
       value["verkehrsarten"] == null
