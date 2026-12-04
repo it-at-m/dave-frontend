@@ -95,6 +95,7 @@ import PdfReportMenueListItem from "@/components/zaehlstelle/PdfReportMenueListI
 import { useGesamtauswertungStore } from "@/store/GesamtauswertungStore";
 import { usePdfReportStore } from "@/store/PdfReportStore";
 import { useSnackbarStore } from "@/store/SnackbarStore";
+import { useStadtbezirkStore } from "@/store/StadtbezirkStore";
 import { tagesTypText } from "@/types/enum/TagesTypText";
 import { useAssetUtil } from "@/util/AssetUtil";
 import { useGesamtauswertungUtils } from "@/util/GesamtauswertungUtils";
@@ -106,6 +107,7 @@ const snackbarStore = useSnackbarStore();
 const gesamtauswertungStore = useGesamtauswertungStore();
 const gesamtauswertungUtils = useGesamtauswertungUtils();
 const assetUtil = useAssetUtil();
+const stadtbezirkStore = useStadtbezirkStore();
 
 const messstelleninfo = ref(false);
 const messinfo = ref(false);
@@ -210,7 +212,9 @@ function createMessstelleInfo(
       assets.push(assetUtil.createTextAsset(text));
     }
     const stadtbezirk = assetUtil.createTextAsset(
-      `Stadtbezirk: ${selectedMessstelle.value.stadtbezirk} (${selectedMessstelle.value.stadtbezirkNummer})`
+      selectedMessstelle.value.stadtbezirkNummer
+        ? `Stadtbezirk: ${stadtbezirkStore.getStadtbezirkName(selectedMessstelle.value.stadtbezirkNummer)} (${selectedMessstelle.value.stadtbezirkNummer})`
+        : "Stadtbezirk: keine Angabe"
     );
     assets.push(stadtbezirk);
     const kommentar = assetUtil.createTextAsset(

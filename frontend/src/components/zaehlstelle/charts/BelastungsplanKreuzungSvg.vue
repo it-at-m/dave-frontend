@@ -351,7 +351,11 @@ function legendeZaehlstellenInfo() {
       add.tspan(`Zählstelle ${zaehlstelle.value.nummer}`).font({
         weight: "bold",
       });
-      add.tspan(`Stadtbezirk ${zaehlstelle.value.stadtbezirkNummer}`).newLine();
+      add
+        .tspan(
+          `Stadtbezirk ${zaehlstelle.value.stadtbezirkNummer ?? "keine Angabe"}`
+        )
+        .newLine();
       add
         .tspan(
           `Zähldatum: ${dateUtils.getShortVersionOfDate(

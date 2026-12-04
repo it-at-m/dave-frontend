@@ -89,6 +89,7 @@ import { BaseAssetTypeEnum } from "@/api/client";
 import PdfReportMenueListItem from "@/components/zaehlstelle/PdfReportMenueListItem.vue";
 import { usePdfReportStore } from "@/store/PdfReportStore";
 import { useSnackbarStore } from "@/store/SnackbarStore";
+import { useStadtbezirkStore } from "@/store/StadtbezirkStore";
 import { useZaehlstelleStore } from "@/store/ZaehlstelleStore";
 import { quelleText } from "@/types/enum/Quelle";
 import { wetterText } from "@/types/enum/WetterText";
@@ -104,6 +105,7 @@ const snackbarStore = useSnackbarStore();
 const zaehlstelleStore = useZaehlstelleStore();
 const dateUtils = useDateUtils();
 const assetUtil = useAssetUtil();
+const stadtbezirkStore = useStadtbezirkStore();
 
 const zaehlstelleinfo = ref(false);
 const zaehlungsinfo = ref(false);
@@ -166,7 +168,9 @@ function createZaehlstelleInfo() {
     `Knoten-/Platzname: ${zl.kreuzungsname}`
   );
   const stadtbezirk = assetUtil.createTextAsset(
-    `Stadtbezirk: ${zs.stadtbezirk} (${zs.stadtbezirkNummer})`
+    zs.stadtbezirkNummer
+      ? `Stadtbezirk: ${stadtbezirkStore.getStadtbezirkName(zs.stadtbezirkNummer)} (${zs.stadtbezirkNummer})`
+      : "Stadtbezirk: keine Angabe"
   );
   const kommentar = assetUtil.createTextAsset(
     `Zählstellenkommentar: ${checkForNull(zs.kommentar)}`

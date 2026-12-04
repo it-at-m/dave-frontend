@@ -34,23 +34,21 @@
     <br />
     <span class="text-caption">{{ standort }} </span>
     <br />
-    <span class="text-caption"
-      >Stadtbezirk {{ stadtbezirkNummer }}, {{ stadtbezirk }}
-    </span>
+    <span class="text-caption">Stadtbezirk{{ stadtbezirkInfo }}</span>
   </v-sheet>
 </template>
 <script setup lang="ts">
 import type { DocumentDto } from "@/api/client";
 
-import { ref } from "vue";
+import { computed, ref } from "vue";
 
 import LageplanService from "@/api/service/LageplanService";
 import { useSnackbarStore } from "@/store/SnackbarStore";
+import { useStadtbezirkStore } from "@/store/StadtbezirkStore";
 
 interface Props {
   mstId: string;
-  stadtbezirkNummer: number;
-  stadtbezirk: string;
+  stadtbezirkNummer?: number;
   standort?: string;
   height: string;
   minheight: string;
@@ -59,7 +57,17 @@ interface Props {
 
 const properties = defineProps<Props>();
 const snackbarStore = useSnackbarStore();
+const stadtbezirkStore = useStadtbezirkStore();
 const lageplanLoading = ref(false);
+
+const stadtbezirkInfo = computed(() => {
+  const stadtbezirkName = stadtbezirkStore.getStadtbezirkName(
+    properties.stadtbezirkNummer
+  );
+  return properties.stadtbezirkNummer
+    ? ` ${properties.stadtbezirkNummer} ${stadtbezirkName ?? ""}`
+    : ": keine Angabe";
+});
 
 function loadLageplan() {
   lageplanLoading.value = true;

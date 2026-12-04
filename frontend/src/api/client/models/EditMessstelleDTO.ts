@@ -72,10 +72,6 @@ export interface EditMessstelleDTO {
   /**
    *
    */
-  stadtbezirk?: string;
-  /**
-   *
-   */
   stadtbezirkNummer?: number;
   /**
    *
@@ -171,7 +167,6 @@ export function EditMessstelleDTOFromJSONTyped(
     name: json["name"] == null ? undefined : json["name"],
     status: json["status"],
     bemerkung: json["bemerkung"] == null ? undefined : json["bemerkung"],
-    stadtbezirk: json["stadtbezirk"] == null ? undefined : json["stadtbezirk"],
     stadtbezirkNummer:
       json["stadtbezirkNummer"] == null ? undefined : json["stadtbezirkNummer"],
     realisierungsdatum:
@@ -238,7 +233,6 @@ export function EditMessstelleDTOToJSONTyped(
     name: value["name"],
     status: value["status"],
     bemerkung: value["bemerkung"],
-    stadtbezirk: value["stadtbezirk"],
     stadtbezirkNummer: value["stadtbezirkNummer"],
     realisierungsdatum: value["realisierungsdatum"],
     abbaudatum: value["abbaudatum"],

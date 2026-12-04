@@ -199,7 +199,7 @@ export interface ExternalZaehlungDTO {
   /**
    *
    */
-  zaehlstelleStadtbezirk?: string;
+  zaehlstelleStadtbezirkNummer?: number;
   /**
    *
    */
@@ -305,10 +305,10 @@ export function ExternalZaehlungDTOFromJSONTyped(
           ),
     zaehlstelleNummer:
       json["zaehlstelleNummer"] == null ? undefined : json["zaehlstelleNummer"],
-    zaehlstelleStadtbezirk:
-      json["zaehlstelleStadtbezirk"] == null
+    zaehlstelleStadtbezirkNummer:
+      json["zaehlstelleStadtbezirkNummer"] == null
         ? undefined
-        : json["zaehlstelleStadtbezirk"],
+        : json["zaehlstelleStadtbezirkNummer"],
     zaehlstellePunkt:
       json["zaehlstellePunkt"] == null
         ? undefined
@@ -383,7 +383,7 @@ export function ExternalZaehlungDTOToJSONTyped(
             ExternalVerkehrsbeziehungDTOToJSON
           ),
     zaehlstelleNummer: value["zaehlstelleNummer"],
-    zaehlstelleStadtbezirk: value["zaehlstelleStadtbezirk"],
+    zaehlstelleStadtbezirkNummer: value["zaehlstelleStadtbezirkNummer"],
     zaehlstellePunkt: GeoPointToJSON(value["zaehlstellePunkt"]),
     zaehlstelleKommentar: value["zaehlstelleKommentar"],
     unreadMessagesDienstleister: value["unreadMessagesDienstleister"],

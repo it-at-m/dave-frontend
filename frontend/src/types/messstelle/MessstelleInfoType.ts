@@ -7,8 +7,7 @@ export default interface MessstelleInfoType extends BaseEntity {
   mstId: string;
   standort: string;
   name: string;
-  stadtbezirkNummer: number;
-  stadtbezirk: string;
+  stadtbezirkNummer?: number;
   latitude: string;
   longitude: string;
   kommentar: string;
