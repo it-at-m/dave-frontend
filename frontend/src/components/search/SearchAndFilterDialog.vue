@@ -486,18 +486,18 @@ const fahrzeugklassenItems = [
 const jahreszeitItems = ["Frühling", "Sommer", "Herbst", "Winter"];
 
 const monatItems = [
-  { title: "Jan", value: 1 },
-  { title: "Feb", value: 2 },
-  { title: "Mär", value: 3 },
-  { title: "Apr", value: 4 },
-  { title: "Mai", value: 5 },
-  { title: "Jun", value: 6 },
-  { title: "Jul", value: 7 },
-  { title: "Aug", value: 8 },
-  { title: "Sep", value: 9 },
-  { title: "Okt", value: 10 },
-  { title: "Nov", value: 11 },
-  { title: "Dez", value: 12 },
+  { title: "Jan", value: "Januar" },
+  { title: "Feb", value: "Februar" },
+  { title: "Mär", value: "März" },
+  { title: "Apr", value: "April" },
+  { title: "Mai", value: "Mai" },
+  { title: "Jun", value: "Juni" },
+  { title: "Jul", value: "Juli" },
+  { title: "Aug", value: "August" },
+  { title: "Sep", value: "September" },
+  { title: "Okt", value: "Oktober" },
+  { title: "Nov", value: "November" },
+  { title: "Dez", value: "Dezember" },
 ];
 
 // TODO (FV-714): create dynamically

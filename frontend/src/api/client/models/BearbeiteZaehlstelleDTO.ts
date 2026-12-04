@@ -13,7 +13,7 @@
  */
 
 import type { BearbeiteZaehlungDTO } from "./BearbeiteZaehlungDTO";
-import type { GeoPoint } from "./GeoPoint";
+import type { GeoPointDTOAdapter } from "./GeoPointDTOAdapter";
 
 import { mapValues } from "../runtime";
 import {
@@ -23,11 +23,11 @@ import {
   BearbeiteZaehlungDTOToJSONTyped,
 } from "./BearbeiteZaehlungDTO";
 import {
-  GeoPointFromJSON,
-  GeoPointFromJSONTyped,
-  GeoPointToJSON,
-  GeoPointToJSONTyped,
-} from "./GeoPoint";
+  GeoPointDTOAdapterFromJSON,
+  GeoPointDTOAdapterFromJSONTyped,
+  GeoPointDTOAdapterToJSON,
+  GeoPointDTOAdapterToJSONTyped,
+} from "./GeoPointDTOAdapter";
 
 /**
  *
@@ -54,7 +54,7 @@ export interface BearbeiteZaehlstelleDTO {
   /**
    *
    */
-  punkt: GeoPoint;
+  punkt?: GeoPointDTOAdapter;
   /**
    *
    */
@@ -92,7 +92,6 @@ export function instanceOfBearbeiteZaehlstelleDTO(
     value["stadtbezirkNummer"] === undefined
   )
     return false;
-  if (!("punkt" in value) || value["punkt"] === undefined) return false;
   if (!("lat" in value) || value["lat"] === undefined) return false;
   if (!("lng" in value) || value["lng"] === undefined) return false;
   return true;
@@ -116,7 +115,10 @@ export function BearbeiteZaehlstelleDTOFromJSONTyped(
     nummer: json["nummer"] == null ? undefined : json["nummer"],
     stadtbezirkNummer: json["stadtbezirkNummer"],
     stadtbezirk: json["stadtbezirk"] == null ? undefined : json["stadtbezirk"],
-    punkt: GeoPointFromJSON(json["punkt"]),
+    punkt:
+      json["punkt"] == null
+        ? undefined
+        : GeoPointDTOAdapterFromJSON(json["punkt"]),
     lat: json["lat"],
     lng: json["lng"],
     customSuchwoerter:
@@ -152,7 +154,7 @@ export function BearbeiteZaehlstelleDTOToJSONTyped(
     nummer: value["nummer"],
     stadtbezirkNummer: value["stadtbezirkNummer"],
     stadtbezirk: value["stadtbezirk"],
-    punkt: GeoPointToJSON(value["punkt"]),
+    punkt: GeoPointDTOAdapterToJSON(value["punkt"]),
     lat: value["lat"],
     lng: value["lng"],
     customSuchwoerter: value["customSuchwoerter"],
