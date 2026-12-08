@@ -49,31 +49,50 @@ export interface ExecuteSearchZaehlstelleentityGet1Request {
   /**
    *
    */
-  jahr?: string;
+  status?: Array<ExecuteSearchZaehlstelleentityGet1StatusEnum>;
+  /**
+   * Zero-based page index (0..N)
+   */
+  page?: number;
+  /**
+   * The size of the page to be returned
+   */
+  size?: number;
+  /**
+   * Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+   */
+  sort?: Array<string>;
 }
 
 export interface ExecuteSearchZaehlstelleentityGet2Request {
   /**
    *
    */
-  status?: ExecuteSearchZaehlstelleentityGet2StatusEnum;
+  jahr?: string;
 }
 
-export interface ExecuteSearchZaehlstelleentityGet5Request {
+export interface ExecuteSearchZaehlstelleentityGet3Request {
   /**
    *
    */
-  nummer?: string;
+  status?: ExecuteSearchZaehlstelleentityGet3StatusEnum;
 }
 
 export interface ExecuteSearchZaehlstelleentityGet6Request {
   /**
    *
    */
-  id?: string;
+  nummer?: string;
 }
 
 export interface ExecuteSearchZaehlstelleentityGet7Request {
+  /**
+   *
+   */
+  id?: string;
+}
+
+export interface ExecuteSearchZaehlstelleentityGet8Request {
   /**
    *
    */
@@ -167,13 +186,25 @@ export class ZaehlstelleEntitySearchControllerApi extends runtime.BaseAPI {
   ): Promise<runtime.RequestOpts> {
     const queryParameters: any = {};
 
-    if (requestParameters["jahr"] != null) {
-      queryParameters["jahr"] = requestParameters["jahr"];
+    if (requestParameters["status"] != null) {
+      queryParameters["status"] = requestParameters["status"];
+    }
+
+    if (requestParameters["page"] != null) {
+      queryParameters["page"] = requestParameters["page"];
+    }
+
+    if (requestParameters["size"] != null) {
+      queryParameters["size"] = requestParameters["size"];
+    }
+
+    if (requestParameters["sort"] != null) {
+      queryParameters["sort"] = requestParameters["sort"];
     }
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/zaehlstelleEntities/search/findAllByZaehlungenJahr`;
+    let urlPath = `/zaehlstelleEntities/search/findAllByStatusIn`;
 
     return {
       path: urlPath,
@@ -188,7 +219,7 @@ export class ZaehlstelleEntitySearchControllerApi extends runtime.BaseAPI {
   async executeSearchZaehlstelleentityGet1Raw(
     requestParameters: ExecuteSearchZaehlstelleentityGet1Request,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<CollectionModelEntityModelZaehlstelleEntity>> {
+  ): Promise<runtime.ApiResponse<PagedModelEntityModelZaehlstelleEntity>> {
     const requestOptions =
       await this.executeSearchZaehlstelleentityGet1RequestOpts(
         requestParameters
@@ -196,7 +227,7 @@ export class ZaehlstelleEntitySearchControllerApi extends runtime.BaseAPI {
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      CollectionModelEntityModelZaehlstelleEntityFromJSON(jsonValue)
+      PagedModelEntityModelZaehlstelleEntityFromJSON(jsonValue)
     );
   }
 
@@ -205,7 +236,7 @@ export class ZaehlstelleEntitySearchControllerApi extends runtime.BaseAPI {
   async executeSearchZaehlstelleentityGet1(
     requestParameters: ExecuteSearchZaehlstelleentityGet1Request = {},
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<CollectionModelEntityModelZaehlstelleEntity> {
+  ): Promise<PagedModelEntityModelZaehlstelleEntity> {
     const response = await this.executeSearchZaehlstelleentityGet1Raw(
       requestParameters,
       initOverrides
@@ -221,13 +252,13 @@ export class ZaehlstelleEntitySearchControllerApi extends runtime.BaseAPI {
   ): Promise<runtime.RequestOpts> {
     const queryParameters: any = {};
 
-    if (requestParameters["status"] != null) {
-      queryParameters["status"] = requestParameters["status"];
+    if (requestParameters["jahr"] != null) {
+      queryParameters["jahr"] = requestParameters["jahr"];
     }
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/zaehlstelleEntities/search/findAllByZaehlungenStatus`;
+    let urlPath = `/zaehlstelleEntities/search/findAllByZaehlungenJahr`;
 
     return {
       path: urlPath,
@@ -270,12 +301,18 @@ export class ZaehlstelleEntitySearchControllerApi extends runtime.BaseAPI {
   /**
    * Creates request options for executeSearchZaehlstelleentityGet3 without sending the request
    */
-  async executeSearchZaehlstelleentityGet3RequestOpts(): Promise<runtime.RequestOpts> {
+  async executeSearchZaehlstelleentityGet3RequestOpts(
+    requestParameters: ExecuteSearchZaehlstelleentityGet3Request
+  ): Promise<runtime.RequestOpts> {
     const queryParameters: any = {};
+
+    if (requestParameters["status"] != null) {
+      queryParameters["status"] = requestParameters["status"];
+    }
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/zaehlstelleEntities/search/findAllByZaehlungenUnreadMessagesDienstleisterTrue`;
+    let urlPath = `/zaehlstelleEntities/search/findAllByZaehlungenStatus`;
 
     return {
       path: urlPath,
@@ -288,10 +325,13 @@ export class ZaehlstelleEntitySearchControllerApi extends runtime.BaseAPI {
   /**
    */
   async executeSearchZaehlstelleentityGet3Raw(
+    requestParameters: ExecuteSearchZaehlstelleentityGet3Request,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
   ): Promise<runtime.ApiResponse<CollectionModelEntityModelZaehlstelleEntity>> {
     const requestOptions =
-      await this.executeSearchZaehlstelleentityGet3RequestOpts();
+      await this.executeSearchZaehlstelleentityGet3RequestOpts(
+        requestParameters
+      );
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
@@ -302,10 +342,13 @@ export class ZaehlstelleEntitySearchControllerApi extends runtime.BaseAPI {
   /**
    */
   async executeSearchZaehlstelleentityGet3(
+    requestParameters: ExecuteSearchZaehlstelleentityGet3Request = {},
     initOverrides?: RequestInit | runtime.InitOverrideFunction
   ): Promise<CollectionModelEntityModelZaehlstelleEntity> {
-    const response =
-      await this.executeSearchZaehlstelleentityGet3Raw(initOverrides);
+    const response = await this.executeSearchZaehlstelleentityGet3Raw(
+      requestParameters,
+      initOverrides
+    );
     return await response.value();
   }
 
@@ -317,7 +360,7 @@ export class ZaehlstelleEntitySearchControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/zaehlstelleEntities/search/findAllByZaehlungenUnreadMessagesMobilitaetsreferatTrue`;
+    let urlPath = `/zaehlstelleEntities/search/findAllByZaehlungenUnreadMessagesDienstleisterTrue`;
 
     return {
       path: urlPath,
@@ -354,18 +397,12 @@ export class ZaehlstelleEntitySearchControllerApi extends runtime.BaseAPI {
   /**
    * Creates request options for executeSearchZaehlstelleentityGet5 without sending the request
    */
-  async executeSearchZaehlstelleentityGet5RequestOpts(
-    requestParameters: ExecuteSearchZaehlstelleentityGet5Request
-  ): Promise<runtime.RequestOpts> {
+  async executeSearchZaehlstelleentityGet5RequestOpts(): Promise<runtime.RequestOpts> {
     const queryParameters: any = {};
-
-    if (requestParameters["nummer"] != null) {
-      queryParameters["nummer"] = requestParameters["nummer"];
-    }
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/zaehlstelleEntities/search/findByNummer`;
+    let urlPath = `/zaehlstelleEntities/search/findAllByZaehlungenUnreadMessagesMobilitaetsreferatTrue`;
 
     return {
       path: urlPath,
@@ -378,30 +415,24 @@ export class ZaehlstelleEntitySearchControllerApi extends runtime.BaseAPI {
   /**
    */
   async executeSearchZaehlstelleentityGet5Raw(
-    requestParameters: ExecuteSearchZaehlstelleentityGet5Request,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<EntityModelZaehlstelleEntity>> {
+  ): Promise<runtime.ApiResponse<CollectionModelEntityModelZaehlstelleEntity>> {
     const requestOptions =
-      await this.executeSearchZaehlstelleentityGet5RequestOpts(
-        requestParameters
-      );
+      await this.executeSearchZaehlstelleentityGet5RequestOpts();
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      EntityModelZaehlstelleEntityFromJSON(jsonValue)
+      CollectionModelEntityModelZaehlstelleEntityFromJSON(jsonValue)
     );
   }
 
   /**
    */
   async executeSearchZaehlstelleentityGet5(
-    requestParameters: ExecuteSearchZaehlstelleentityGet5Request = {},
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<EntityModelZaehlstelleEntity> {
-    const response = await this.executeSearchZaehlstelleentityGet5Raw(
-      requestParameters,
-      initOverrides
-    );
+  ): Promise<CollectionModelEntityModelZaehlstelleEntity> {
+    const response =
+      await this.executeSearchZaehlstelleentityGet5Raw(initOverrides);
     return await response.value();
   }
 
@@ -413,13 +444,13 @@ export class ZaehlstelleEntitySearchControllerApi extends runtime.BaseAPI {
   ): Promise<runtime.RequestOpts> {
     const queryParameters: any = {};
 
-    if (requestParameters["id"] != null) {
-      queryParameters["id"] = requestParameters["id"];
+    if (requestParameters["nummer"] != null) {
+      queryParameters["nummer"] = requestParameters["nummer"];
     }
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/zaehlstelleEntities/search/findByZaehlungenId`;
+    let urlPath = `/zaehlstelleEntities/search/findByNummer`;
 
     return {
       path: urlPath,
@@ -467,6 +498,60 @@ export class ZaehlstelleEntitySearchControllerApi extends runtime.BaseAPI {
   ): Promise<runtime.RequestOpts> {
     const queryParameters: any = {};
 
+    if (requestParameters["id"] != null) {
+      queryParameters["id"] = requestParameters["id"];
+    }
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    let urlPath = `/zaehlstelleEntities/search/findByZaehlungenId`;
+
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters,
+    };
+  }
+
+  /**
+   */
+  async executeSearchZaehlstelleentityGet7Raw(
+    requestParameters: ExecuteSearchZaehlstelleentityGet7Request,
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<runtime.ApiResponse<EntityModelZaehlstelleEntity>> {
+    const requestOptions =
+      await this.executeSearchZaehlstelleentityGet7RequestOpts(
+        requestParameters
+      );
+    const response = await this.request(requestOptions, initOverrides);
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      EntityModelZaehlstelleEntityFromJSON(jsonValue)
+    );
+  }
+
+  /**
+   */
+  async executeSearchZaehlstelleentityGet7(
+    requestParameters: ExecuteSearchZaehlstelleentityGet7Request = {},
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<EntityModelZaehlstelleEntity> {
+    const response = await this.executeSearchZaehlstelleentityGet7Raw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
+  }
+
+  /**
+   * Creates request options for executeSearchZaehlstelleentityGet8 without sending the request
+   */
+  async executeSearchZaehlstelleentityGet8RequestOpts(
+    requestParameters: ExecuteSearchZaehlstelleentityGet8Request
+  ): Promise<runtime.RequestOpts> {
+    const queryParameters: any = {};
+
     if (requestParameters["query"] != null) {
       queryParameters["query"] = requestParameters["query"];
     }
@@ -502,12 +587,12 @@ export class ZaehlstelleEntitySearchControllerApi extends runtime.BaseAPI {
 
   /**
    */
-  async executeSearchZaehlstelleentityGet7Raw(
-    requestParameters: ExecuteSearchZaehlstelleentityGet7Request,
+  async executeSearchZaehlstelleentityGet8Raw(
+    requestParameters: ExecuteSearchZaehlstelleentityGet8Request,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
   ): Promise<runtime.ApiResponse<PagedModelEntityModelZaehlstelleEntity>> {
     const requestOptions =
-      await this.executeSearchZaehlstelleentityGet7RequestOpts(
+      await this.executeSearchZaehlstelleentityGet8RequestOpts(
         requestParameters
       );
     const response = await this.request(requestOptions, initOverrides);
@@ -519,11 +604,11 @@ export class ZaehlstelleEntitySearchControllerApi extends runtime.BaseAPI {
 
   /**
    */
-  async executeSearchZaehlstelleentityGet7(
-    requestParameters: ExecuteSearchZaehlstelleentityGet7Request = {},
+  async executeSearchZaehlstelleentityGet8(
+    requestParameters: ExecuteSearchZaehlstelleentityGet8Request = {},
     initOverrides?: RequestInit | runtime.InitOverrideFunction
   ): Promise<PagedModelEntityModelZaehlstelleEntity> {
-    const response = await this.executeSearchZaehlstelleentityGet7Raw(
+    const response = await this.executeSearchZaehlstelleentityGet8Raw(
       requestParameters,
       initOverrides
     );
@@ -534,7 +619,7 @@ export class ZaehlstelleEntitySearchControllerApi extends runtime.BaseAPI {
 /**
  * @export
  */
-export const ExecuteSearchZaehlstelleentityGet2StatusEnum = {
+export const ExecuteSearchZaehlstelleentityGet1StatusEnum = {
   Created: "CREATED",
   Instructed: "INSTRUCTED",
   Counting: "COUNTING",
@@ -543,5 +628,19 @@ export const ExecuteSearchZaehlstelleentityGet2StatusEnum = {
   Active: "ACTIVE",
   Inactive: "INACTIVE",
 } as const;
-export type ExecuteSearchZaehlstelleentityGet2StatusEnum =
-  (typeof ExecuteSearchZaehlstelleentityGet2StatusEnum)[keyof typeof ExecuteSearchZaehlstelleentityGet2StatusEnum];
+export type ExecuteSearchZaehlstelleentityGet1StatusEnum =
+  (typeof ExecuteSearchZaehlstelleentityGet1StatusEnum)[keyof typeof ExecuteSearchZaehlstelleentityGet1StatusEnum];
+/**
+ * @export
+ */
+export const ExecuteSearchZaehlstelleentityGet3StatusEnum = {
+  Created: "CREATED",
+  Instructed: "INSTRUCTED",
+  Counting: "COUNTING",
+  Accomplished: "ACCOMPLISHED",
+  Correction: "CORRECTION",
+  Active: "ACTIVE",
+  Inactive: "INACTIVE",
+} as const;
+export type ExecuteSearchZaehlstelleentityGet3StatusEnum =
+  (typeof ExecuteSearchZaehlstelleentityGet3StatusEnum)[keyof typeof ExecuteSearchZaehlstelleentityGet3StatusEnum];

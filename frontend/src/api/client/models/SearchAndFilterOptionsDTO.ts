@@ -14,6 +14,8 @@
 
 import type { Fahrzeugklasse } from "./Fahrzeugklasse";
 import type { Verkehrsart } from "./Verkehrsart";
+import type { Wetter } from "./Wetter";
+import type { Zaehlart } from "./Zaehlart";
 import type { Zaehldauer } from "./Zaehldauer";
 
 import {
@@ -35,6 +37,18 @@ import {
   VerkehrsartToJSON,
   VerkehrsartToJSONTyped,
 } from "./Verkehrsart";
+import {
+  WetterFromJSON,
+  WetterFromJSONTyped,
+  WetterToJSON,
+  WetterToJSONTyped,
+} from "./Wetter";
+import {
+  ZaehlartFromJSON,
+  ZaehlartFromJSONTyped,
+  ZaehlartToJSON,
+  ZaehlartToJSONTyped,
+} from "./Zaehlart";
 import {
   ZaehldauerFromJSON,
   ZaehldauerFromJSONTyped,
@@ -67,7 +81,7 @@ export interface SearchAndFilterOptionsDTO {
   /**
    *
    */
-  zaehlarten?: Array<SearchAndFilterOptionsDTOZaehlartenEnum>;
+  zaehlarten?: Array<Zaehlart>;
   /**
    *
    */
@@ -99,7 +113,7 @@ export interface SearchAndFilterOptionsDTO {
   /**
    *
    */
-  wetter?: Array<SearchAndFilterOptionsDTOWetterEnum>;
+  wetter?: Array<Wetter>;
   /**
    *
    */
@@ -113,46 +127,6 @@ export interface SearchAndFilterOptionsDTO {
    */
   messstelleVerkehrsart: Array<Verkehrsart>;
 }
-
-/**
- * @export
- */
-export const SearchAndFilterOptionsDTOZaehlartenEnum = {
-  N: "N",
-  H: "H",
-  Q: "Q",
-  Q2: "Q_",
-  Qb: "QB",
-  Qh: "QH",
-  Qi: "QI",
-  Qs: "QS",
-  Qt: "QT",
-  Qr: "QR",
-  R: "R",
-  Qjs: "QJS",
-  Fjs: "FJS",
-  Qu: "QU",
-  T: "T",
-  Tk: "TK",
-} as const;
-export type SearchAndFilterOptionsDTOZaehlartenEnum =
-  (typeof SearchAndFilterOptionsDTOZaehlartenEnum)[keyof typeof SearchAndFilterOptionsDTOZaehlartenEnum];
-
-/**
- * @export
- */
-export const SearchAndFilterOptionsDTOWetterEnum = {
-  Sunny: "SUNNY",
-  SunnyCold: "SUNNY_COLD",
-  Cloudy: "CLOUDY",
-  Rainy: "RAINY",
-  ContinuousRainy: "CONTINUOUS_RAINY",
-  Foggy: "FOGGY",
-  Snowy: "SNOWY",
-  NoInformation: "NO_INFORMATION",
-} as const;
-export type SearchAndFilterOptionsDTOWetterEnum =
-  (typeof SearchAndFilterOptionsDTOWetterEnum)[keyof typeof SearchAndFilterOptionsDTOWetterEnum];
 
 /**
  * Check if a given object implements the SearchAndFilterOptionsDTO interface.
@@ -200,7 +174,10 @@ export function SearchAndFilterOptionsDTOFromJSONTyped(
     searchInZaehlstellen: json["searchInZaehlstellen"],
     kreisverkehr: json["kreisverkehr"],
     sonderzaehlung: json["sonderzaehlung"],
-    zaehlarten: json["zaehlarten"] == null ? undefined : json["zaehlarten"],
+    zaehlarten:
+      json["zaehlarten"] == null
+        ? undefined
+        : (json["zaehlarten"] as Array<any>).map(ZaehlartFromJSON),
     zaehldauern:
       json["zaehldauern"] == null
         ? undefined
@@ -221,7 +198,10 @@ export function SearchAndFilterOptionsDTOFromJSONTyped(
         : json["stadtbezirkNummern"],
     zaehlMonate: json["zaehlMonate"] == null ? undefined : json["zaehlMonate"],
     tagesTyp: json["tagesTyp"] == null ? undefined : json["tagesTyp"],
-    wetter: json["wetter"] == null ? undefined : json["wetter"],
+    wetter:
+      json["wetter"] == null
+        ? undefined
+        : (json["wetter"] as Array<any>).map(WetterFromJSON),
     verkehrsarten:
       json["verkehrsarten"] == null
         ? undefined
@@ -255,7 +235,10 @@ export function SearchAndFilterOptionsDTOToJSONTyped(
     searchInZaehlstellen: value["searchInZaehlstellen"],
     kreisverkehr: value["kreisverkehr"],
     sonderzaehlung: value["sonderzaehlung"],
-    zaehlarten: value["zaehlarten"],
+    zaehlarten:
+      value["zaehlarten"] == null
+        ? undefined
+        : (value["zaehlarten"] as Array<any>).map(ZaehlartToJSON),
     zaehldauern:
       value["zaehldauern"] == null
         ? undefined
@@ -272,7 +255,10 @@ export function SearchAndFilterOptionsDTOToJSONTyped(
     stadtbezirkNummern: value["stadtbezirkNummern"],
     zaehlMonate: value["zaehlMonate"],
     tagesTyp: value["tagesTyp"],
-    wetter: value["wetter"],
+    wetter:
+      value["wetter"] == null
+        ? undefined
+        : (value["wetter"] as Array<any>).map(WetterToJSON),
     verkehrsarten:
       value["verkehrsarten"] == null
         ? undefined

@@ -13,6 +13,8 @@
  */
 import type { CollectionModelEntityModelMessstelleEntity } from "../models/CollectionModelEntityModelMessstelleEntity";
 import type { EntityModelMessstelleEntity } from "../models/EntityModelMessstelleEntity";
+import type { PagedModelEntityModelMessstelleEntity } from "../models/PagedModelEntityModelMessstelleEntity";
+import type { SearchAndFilterOptionsDTO } from "../models/SearchAndFilterOptionsDTO";
 
 import {
   CollectionModelEntityModelMessstelleEntityFromJSON,
@@ -22,6 +24,14 @@ import {
   EntityModelMessstelleEntityFromJSON,
   EntityModelMessstelleEntityToJSON,
 } from "../models/EntityModelMessstelleEntity";
+import {
+  PagedModelEntityModelMessstelleEntityFromJSON,
+  PagedModelEntityModelMessstelleEntityToJSON,
+} from "../models/PagedModelEntityModelMessstelleEntity";
+import {
+  SearchAndFilterOptionsDTOFromJSON,
+  SearchAndFilterOptionsDTOToJSON,
+} from "../models/SearchAndFilterOptionsDTO";
 import * as runtime from "../runtime";
 
 export interface ExecuteSearchMessstelleentityGet1Request {
@@ -29,6 +39,29 @@ export interface ExecuteSearchMessstelleentityGet1Request {
    *
    */
   mstId?: string;
+}
+
+export interface ExecuteSearchMessstelleentityGet2Request {
+  /**
+   *
+   */
+  query?: string;
+  /**
+   *
+   */
+  searchAndFilterOptions?: SearchAndFilterOptionsDTO;
+  /**
+   * Zero-based page index (0..N)
+   */
+  page?: number;
+  /**
+   * The size of the page to be returned
+   */
+  size?: number;
+  /**
+   * Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+   */
+  sort?: Array<string>;
 }
 
 /**
@@ -125,6 +158,77 @@ export class MessstelleEntitySearchControllerApi extends runtime.BaseAPI {
     initOverrides?: RequestInit | runtime.InitOverrideFunction
   ): Promise<EntityModelMessstelleEntity> {
     const response = await this.executeSearchMessstelleentityGet1Raw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
+  }
+
+  /**
+   * Creates request options for executeSearchMessstelleentityGet2 without sending the request
+   */
+  async executeSearchMessstelleentityGet2RequestOpts(
+    requestParameters: ExecuteSearchMessstelleentityGet2Request
+  ): Promise<runtime.RequestOpts> {
+    const queryParameters: any = {};
+
+    if (requestParameters["query"] != null) {
+      queryParameters["query"] = requestParameters["query"];
+    }
+
+    if (requestParameters["searchAndFilterOptions"] != null) {
+      queryParameters["searchAndFilterOptions"] =
+        requestParameters["searchAndFilterOptions"];
+    }
+
+    if (requestParameters["page"] != null) {
+      queryParameters["page"] = requestParameters["page"];
+    }
+
+    if (requestParameters["size"] != null) {
+      queryParameters["size"] = requestParameters["size"];
+    }
+
+    if (requestParameters["sort"] != null) {
+      queryParameters["sort"] = requestParameters["sort"];
+    }
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    let urlPath = `/messstelleEntities/search/suggestSearch`;
+
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters,
+    };
+  }
+
+  /**
+   */
+  async executeSearchMessstelleentityGet2Raw(
+    requestParameters: ExecuteSearchMessstelleentityGet2Request,
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<runtime.ApiResponse<PagedModelEntityModelMessstelleEntity>> {
+    const requestOptions =
+      await this.executeSearchMessstelleentityGet2RequestOpts(
+        requestParameters
+      );
+    const response = await this.request(requestOptions, initOverrides);
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      PagedModelEntityModelMessstelleEntityFromJSON(jsonValue)
+    );
+  }
+
+  /**
+   */
+  async executeSearchMessstelleentityGet2(
+    requestParameters: ExecuteSearchMessstelleentityGet2Request = {},
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<PagedModelEntityModelMessstelleEntity> {
+    const response = await this.executeSearchMessstelleentityGet2Raw(
       requestParameters,
       initOverrides
     );

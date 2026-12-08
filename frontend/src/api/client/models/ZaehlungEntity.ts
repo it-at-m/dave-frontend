@@ -16,6 +16,8 @@ import type { KnotenarmEntity } from "./KnotenarmEntity";
 import type { LaengsverkehrEntity } from "./LaengsverkehrEntity";
 import type { QuerungsverkehrEntity } from "./QuerungsverkehrEntity";
 import type { VerkehrsbeziehungEntity } from "./VerkehrsbeziehungEntity";
+import type { Wetter } from "./Wetter";
+import type { Zaehlart } from "./Zaehlart";
 import type { Zaehldauer } from "./Zaehldauer";
 
 import {
@@ -49,6 +51,18 @@ import {
   VerkehrsbeziehungEntityToJSON,
   VerkehrsbeziehungEntityToJSONTyped,
 } from "./VerkehrsbeziehungEntity";
+import {
+  WetterFromJSON,
+  WetterFromJSONTyped,
+  WetterToJSON,
+  WetterToJSONTyped,
+} from "./Wetter";
+import {
+  ZaehlartFromJSON,
+  ZaehlartFromJSONTyped,
+  ZaehlartToJSON,
+  ZaehlartToJSONTyped,
+} from "./Zaehlart";
 import {
   ZaehldauerFromJSON,
   ZaehldauerFromJSONTyped,
@@ -93,7 +107,7 @@ export interface ZaehlungEntity {
   /**
    *
    */
-  zaehlart?: ZaehlungEntityZaehlartEnum;
+  zaehlart?: Zaehlart;
   /**
    *
    */
@@ -145,7 +159,7 @@ export interface ZaehlungEntity {
   /**
    *
    */
-  wetter?: ZaehlungEntityWetterEnum;
+  wetter?: Wetter;
   /**
    *
    */
@@ -197,7 +211,7 @@ export interface ZaehlungEntity {
   /**
    *
    */
-  kategorien?: Set<string>;
+  kategorien?: Set<ZaehlungEntityKategorienEnum>;
   /**
    *
    */
@@ -223,30 +237,6 @@ export interface ZaehlungEntity {
 /**
  * @export
  */
-export const ZaehlungEntityZaehlartEnum = {
-  N: "N",
-  H: "H",
-  Q: "Q",
-  Q2: "Q_",
-  Qb: "QB",
-  Qh: "QH",
-  Qi: "QI",
-  Qs: "QS",
-  Qt: "QT",
-  Qr: "QR",
-  R: "R",
-  Qjs: "QJS",
-  Fjs: "FJS",
-  Qu: "QU",
-  T: "T",
-  Tk: "TK",
-} as const;
-export type ZaehlungEntityZaehlartEnum =
-  (typeof ZaehlungEntityZaehlartEnum)[keyof typeof ZaehlungEntityZaehlartEnum];
-
-/**
- * @export
- */
 export const ZaehlungEntityStatusEnum = {
   Created: "CREATED",
   Instructed: "INSTRUCTED",
@@ -262,22 +252,6 @@ export type ZaehlungEntityStatusEnum =
 /**
  * @export
  */
-export const ZaehlungEntityWetterEnum = {
-  Sunny: "SUNNY",
-  SunnyCold: "SUNNY_COLD",
-  Cloudy: "CLOUDY",
-  Rainy: "RAINY",
-  ContinuousRainy: "CONTINUOUS_RAINY",
-  Foggy: "FOGGY",
-  Snowy: "SNOWY",
-  NoInformation: "NO_INFORMATION",
-} as const;
-export type ZaehlungEntityWetterEnum =
-  (typeof ZaehlungEntityWetterEnum)[keyof typeof ZaehlungEntityWetterEnum];
-
-/**
- * @export
- */
 export const ZaehlungEntityQuelleEnum = {
   Manually: "MANUALLY",
   Detector: "DETECTOR",
@@ -286,6 +260,27 @@ export const ZaehlungEntityQuelleEnum = {
 } as const;
 export type ZaehlungEntityQuelleEnum =
   (typeof ZaehlungEntityQuelleEnum)[keyof typeof ZaehlungEntityQuelleEnum];
+
+/**
+ * @export
+ */
+export const ZaehlungEntityKategorienEnum = {
+  Kfz: "KFZ",
+  Sv: "SV",
+  Gv: "GV",
+  SvP: "SV_P",
+  GvP: "GV_P",
+  Pkw: "PKW",
+  Lkw: "LKW",
+  Lz: "LZ",
+  Bus: "BUS",
+  Krad: "KRAD",
+  Rad: "RAD",
+  Fuss: "FUSS",
+  PkwEinheit: "PKW_EINHEIT",
+} as const;
+export type ZaehlungEntityKategorienEnum =
+  (typeof ZaehlungEntityKategorienEnum)[keyof typeof ZaehlungEntityKategorienEnum];
 
 /**
  * Check if a given object implements the ZaehlungEntity interface.
@@ -318,7 +313,8 @@ export function ZaehlungEntityFromJSONTyped(
     jahr: json["jahr"] == null ? undefined : json["jahr"],
     monat: json["monat"] == null ? undefined : json["monat"],
     jahreszeit: json["jahreszeit"] == null ? undefined : json["jahreszeit"],
-    zaehlart: json["zaehlart"] == null ? undefined : json["zaehlart"],
+    zaehlart:
+      json["zaehlart"] == null ? undefined : ZaehlartFromJSON(json["zaehlart"]),
     latitude: json["latitude"] == null ? undefined : json["latitude"],
     longitude: json["longitude"] == null ? undefined : json["longitude"],
     tagesTyp: json["tagesTyp"] == null ? undefined : json["tagesTyp"],
@@ -340,7 +336,7 @@ export function ZaehlungEntityFromJSONTyped(
         : json["zaehlsituationErweitert"],
     zaehlIntervall:
       json["zaehlIntervall"] == null ? undefined : json["zaehlIntervall"],
-    wetter: json["wetter"] == null ? undefined : json["wetter"],
+    wetter: json["wetter"] == null ? undefined : WetterFromJSON(json["wetter"]),
     zaehldauer:
       json["zaehldauer"] == null
         ? undefined
@@ -423,7 +419,7 @@ export function ZaehlungEntityToJSONTyped(
     jahr: value["jahr"],
     monat: value["monat"],
     jahreszeit: value["jahreszeit"],
-    zaehlart: value["zaehlart"],
+    zaehlart: ZaehlartToJSON(value["zaehlart"]),
     latitude: value["latitude"],
     longitude: value["longitude"],
     tagesTyp: value["tagesTyp"],
@@ -436,7 +432,7 @@ export function ZaehlungEntityToJSONTyped(
     zaehlsituation: value["zaehlsituation"],
     zaehlsituationErweitert: value["zaehlsituationErweitert"],
     zaehlIntervall: value["zaehlIntervall"],
-    wetter: value["wetter"],
+    wetter: WetterToJSON(value["wetter"]),
     zaehldauer: ZaehldauerToJSON(value["zaehldauer"]),
     quelle: value["quelle"],
     kommentar: value["kommentar"],

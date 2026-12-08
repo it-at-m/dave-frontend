@@ -86,6 +86,7 @@ models/CollectionModelEntityModelZaehlstelleEntity.ts
 models/CollectionModelEntityModelZeitintervall.ts
 models/CollectionModelObject.ts
 models/CollectionModelObjectEmbedded.ts
+models/Completion.ts
 models/ConfigurationDTO.ts
 models/CsvDTO.ts
 models/CustomSuggestRequestBody.ts
@@ -280,6 +281,8 @@ models/VerkehrsbeziehungEntity.ts
 models/VerkehrsbeziehungEntityResponse.ts
 models/VerkehrsbeziehungValue.ts
 models/VerkehrsbeziehungVisumDTO.ts
+models/Wetter.ts
+models/Zaehlart.ts
 models/ZaehlartenKarteDTO.ts
 models/ZaehldatenIntervall.ts
 models/Zaehldauer.ts
