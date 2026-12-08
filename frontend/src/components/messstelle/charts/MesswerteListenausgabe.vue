@@ -9,7 +9,14 @@
     fixed-header
     :height="height"
     :row-props="(item: any) => rowClasses(item.item)"
-  />
+  >
+    <template #[`item.anteilSchwerverkehrAnKfzProzent`]="{ value }">
+      {{ formatProzent(value) }}
+    </template>
+    <template #[`item.anteilGueterverkehrAnKfzProzent`]="{ value }">
+      {{ formatProzent(value) }}
+    </template>
+  </v-data-table>
 </template>
 
 <script setup lang="ts">
@@ -49,25 +56,18 @@ watch(
     listenausgabeData.forEach((zaehldatum) => {
       zaehldatum.endeUhrzeit =
         DataManipulatorUtil.manipulateEndeUhrzeitForMesswerte(zaehldatum);
-      // Muss gemacht werden, damit immer eine Nachkommastelle existiert, auch bei 1.0
-      const anteilGueterverkehrAnKfzProzent =
-        zaehldatum.anteilGueterverkehrAnKfzProzent;
-      zaehldatum.anteilGueterverkehrAnKfzProzent = Number.isFinite(
-        anteilGueterverkehrAnKfzProzent
-      )
-        ? parseFloat(anteilGueterverkehrAnKfzProzent.toFixed(1))
-        : 0;
-      const anteilSchwerverkehrAnKfzProzent =
-        zaehldatum.anteilSchwerverkehrAnKfzProzent;
-      zaehldatum.anteilSchwerverkehrAnKfzProzent = Number.isFinite(
-        anteilSchwerverkehrAnKfzProzent
-      )
-        ? parseFloat(anteilSchwerverkehrAnKfzProzent.toFixed(1))
-        : 0;
     });
   },
   { immediate: true }
 );
+
+/**
+ * Formatierung der Prozentwerte, damit immer eine Nachkommastelle existiert, auch bei 1.0
+ * @param value
+ */
+function formatProzent(value: number): string {
+  return Number.isFinite(value) ? value.toFixed(1) : "0.0";
+}
 
 /**
  * Liefert die Anzahl der ausgewaehlten Fahrzeugtypen zurueck.

@@ -391,7 +391,7 @@ function legendeSpalten() {
     formeln.set("GV%", "kein GV% beim Vergleich");
     formeln.set("RAD", "Rad = Rad (Basis) - Rad (Vergleich)");
     formeln.set(
-      "Rad (KI-Hochrechnung)",
+      "RAD (KI-Hochrechnung)",
       "Rad-KI = Rad-KI (Basis) - Rad-KI (Vergleich)"
     );
     formeln.set("FUSS", "FUSS = KFZ (Basis) - FUSS (Vergleich)");
@@ -402,7 +402,7 @@ function legendeSpalten() {
     formeln.set("SV%", "SV-Anteil = SV : KFZ x 100(%)");
     formeln.set("GV%", "GV-Anteil = GV : KFZ x 100(%)");
     formeln.set("RAD", "");
-    formeln.set("Rad (KI-Hochrechnung)", "");
+    formeln.set("RAD (KI-Hochrechnung)", "");
     formeln.set("FUSS", "");
   }
 
