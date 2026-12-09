@@ -14,8 +14,8 @@
 import type { GenerateMessstellePdfRequest } from "../models/GenerateMessstellePdfRequest";
 import type { GeneratePdfReportRequestAssetsInner } from "../models/GeneratePdfReportRequestAssetsInner";
 import type { GenerateZaehlungPdfRequest } from "../models/GenerateZaehlungPdfRequest";
-import type { LadeZaehldatenSteplineDTO } from "../models/LadeZaehldatenSteplineDTO";
-import type { MessstelleAuswertungOptionsDTO } from "../models/MessstelleAuswertungOptionsDTO";
+import type { LadeZaehldatenStepLineDto } from "../models/LadeZaehldatenStepLineDto";
+import type { MessstelleAuswertungOptionsDto } from "../models/MessstelleAuswertungOptionsDto";
 
 import {
   GenerateMessstellePdfRequestFromJSON,
@@ -30,13 +30,13 @@ import {
   GenerateZaehlungPdfRequestToJSON,
 } from "../models/GenerateZaehlungPdfRequest";
 import {
-  LadeZaehldatenSteplineDTOFromJSON,
-  LadeZaehldatenSteplineDTOToJSON,
-} from "../models/LadeZaehldatenSteplineDTO";
+  LadeZaehldatenStepLineDtoFromJSON,
+  LadeZaehldatenStepLineDtoToJSON,
+} from "../models/LadeZaehldatenStepLineDto";
 import {
-  MessstelleAuswertungOptionsDTOFromJSON,
-  MessstelleAuswertungOptionsDTOToJSON,
-} from "../models/MessstelleAuswertungOptionsDTO";
+  MessstelleAuswertungOptionsDtoFromJSON,
+  MessstelleAuswertungOptionsDtoToJSON,
+} from "../models/MessstelleAuswertungOptionsDto";
 import * as runtime from "../runtime";
 
 export interface GenerateMessstellePdfOperationRequest {
@@ -62,11 +62,11 @@ export interface GeneratePdfAuswertungRequest {
   /**
    *
    */
-  options: MessstelleAuswertungOptionsDTO;
+  options: MessstelleAuswertungOptionsDto;
   /**
    *
    */
-  auswertung: LadeZaehldatenSteplineDTO;
+  auswertung: LadeZaehldatenStepLineDto;
   /**
    *
    */
@@ -242,7 +242,7 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
         new Blob(
           [
             JSON.stringify(
-              MessstelleAuswertungOptionsDTOToJSON(requestParameters["options"])
+              MessstelleAuswertungOptionsDtoToJSON(requestParameters["options"])
             ),
           ],
           { type: "application/json" }
@@ -256,7 +256,7 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
         new Blob(
           [
             JSON.stringify(
-              LadeZaehldatenSteplineDTOToJSON(requestParameters["auswertung"])
+              LadeZaehldatenStepLineDtoToJSON(requestParameters["auswertung"])
             ),
           ],
           { type: "application/json" }

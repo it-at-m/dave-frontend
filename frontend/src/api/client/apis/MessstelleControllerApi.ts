@@ -11,27 +11,27 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { BackendIdDTO } from "../models/BackendIdDTO";
-import type { EditMessstelleDTO } from "../models/EditMessstelleDTO";
-import type { MessstelleOverviewDTO } from "../models/MessstelleOverviewDTO";
-import type { ReadMessstelleInfoDTO } from "../models/ReadMessstelleInfoDTO";
+import type { BackendIdDto } from "../models/BackendIdDto";
+import type { EditMessstelleDto } from "../models/EditMessstelleDto";
+import type { MessstelleOverviewDto } from "../models/MessstelleOverviewDto";
+import type { ReadMessstelleInfoDto } from "../models/ReadMessstelleInfoDto";
 
 import {
-  BackendIdDTOFromJSON,
-  BackendIdDTOToJSON,
-} from "../models/BackendIdDTO";
+  BackendIdDtoFromJSON,
+  BackendIdDtoToJSON,
+} from "../models/BackendIdDto";
 import {
-  EditMessstelleDTOFromJSON,
-  EditMessstelleDTOToJSON,
-} from "../models/EditMessstelleDTO";
+  EditMessstelleDtoFromJSON,
+  EditMessstelleDtoToJSON,
+} from "../models/EditMessstelleDto";
 import {
-  MessstelleOverviewDTOFromJSON,
-  MessstelleOverviewDTOToJSON,
-} from "../models/MessstelleOverviewDTO";
+  MessstelleOverviewDtoFromJSON,
+  MessstelleOverviewDtoToJSON,
+} from "../models/MessstelleOverviewDto";
 import {
-  ReadMessstelleInfoDTOFromJSON,
-  ReadMessstelleInfoDTOToJSON,
-} from "../models/ReadMessstelleInfoDTO";
+  ReadMessstelleInfoDtoFromJSON,
+  ReadMessstelleInfoDtoToJSON,
+} from "../models/ReadMessstelleInfoDto";
 import * as runtime from "../runtime";
 
 export interface GetBearbeiteMessstelleRequest {
@@ -59,7 +59,7 @@ export interface UpdateMessstelleRequest {
   /**
    *
    */
-  editMessstelleDTO: EditMessstelleDTO;
+  editMessstelleDto: EditMessstelleDto;
 }
 
 /**
@@ -88,12 +88,12 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
    */
   async getAllMessstellenForOverviewRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<Array<MessstelleOverviewDTO>>> {
+  ): Promise<runtime.ApiResponse<Array<MessstelleOverviewDto>>> {
     const requestOptions = await this.getAllMessstellenForOverviewRequestOpts();
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      jsonValue.map(MessstelleOverviewDTOFromJSON)
+      jsonValue.map(MessstelleOverviewDtoFromJSON)
     );
   }
 
@@ -101,7 +101,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
    */
   async getAllMessstellenForOverview(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<Array<MessstelleOverviewDTO>> {
+  ): Promise<Array<MessstelleOverviewDto>> {
     const response = await this.getAllMessstellenForOverviewRaw(initOverrides);
     return await response.value();
   }
@@ -142,13 +142,13 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
   async getBearbeiteMessstelleRaw(
     requestParameters: GetBearbeiteMessstelleRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<EditMessstelleDTO>> {
+  ): Promise<runtime.ApiResponse<EditMessstelleDto>> {
     const requestOptions =
       await this.getBearbeiteMessstelleRequestOpts(requestParameters);
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      EditMessstelleDTOFromJSON(jsonValue)
+      EditMessstelleDtoFromJSON(jsonValue)
     );
   }
 
@@ -157,7 +157,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
   async getBearbeiteMessstelle(
     requestParameters: GetBearbeiteMessstelleRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<EditMessstelleDTO> {
+  ): Promise<EditMessstelleDto> {
     const response = await this.getBearbeiteMessstelleRaw(
       requestParameters,
       initOverrides
@@ -201,13 +201,13 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
   async readMessstelleInfoByIdRaw(
     requestParameters: ReadMessstelleInfoByIdRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<ReadMessstelleInfoDTO>> {
+  ): Promise<runtime.ApiResponse<ReadMessstelleInfoDto>> {
     const requestOptions =
       await this.readMessstelleInfoByIdRequestOpts(requestParameters);
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      ReadMessstelleInfoDTOFromJSON(jsonValue)
+      ReadMessstelleInfoDtoFromJSON(jsonValue)
     );
   }
 
@@ -216,7 +216,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
   async readMessstelleInfoById(
     requestParameters: ReadMessstelleInfoByIdRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<ReadMessstelleInfoDTO> {
+  ): Promise<ReadMessstelleInfoDto> {
     const response = await this.readMessstelleInfoByIdRaw(
       requestParameters,
       initOverrides
@@ -260,13 +260,13 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
   async readMessstelleInfoByMstIdRaw(
     requestParameters: ReadMessstelleInfoByMstIdRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<ReadMessstelleInfoDTO>> {
+  ): Promise<runtime.ApiResponse<ReadMessstelleInfoDto>> {
     const requestOptions =
       await this.readMessstelleInfoByMstIdRequestOpts(requestParameters);
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      ReadMessstelleInfoDTOFromJSON(jsonValue)
+      ReadMessstelleInfoDtoFromJSON(jsonValue)
     );
   }
 
@@ -275,7 +275,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
   async readMessstelleInfoByMstId(
     requestParameters: ReadMessstelleInfoByMstIdRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<ReadMessstelleInfoDTO> {
+  ): Promise<ReadMessstelleInfoDto> {
     const response = await this.readMessstelleInfoByMstIdRaw(
       requestParameters,
       initOverrides
@@ -289,10 +289,10 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
   async updateMessstelleRequestOpts(
     requestParameters: UpdateMessstelleRequest
   ): Promise<runtime.RequestOpts> {
-    if (requestParameters["editMessstelleDTO"] == null) {
+    if (requestParameters["editMessstelleDto"] == null) {
       throw new runtime.RequiredError(
-        "editMessstelleDTO",
-        'Required parameter "editMessstelleDTO" was null or undefined when calling updateMessstelle().'
+        "editMessstelleDto",
+        'Required parameter "editMessstelleDto" was null or undefined when calling updateMessstelle().'
       );
     }
 
@@ -309,7 +309,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
       method: "PATCH",
       headers: headerParameters,
       query: queryParameters,
-      body: EditMessstelleDTOToJSON(requestParameters["editMessstelleDTO"]),
+      body: EditMessstelleDtoToJSON(requestParameters["editMessstelleDto"]),
     };
   }
 
@@ -318,13 +318,13 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
   async updateMessstelleRaw(
     requestParameters: UpdateMessstelleRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<BackendIdDTO>> {
+  ): Promise<runtime.ApiResponse<BackendIdDto>> {
     const requestOptions =
       await this.updateMessstelleRequestOpts(requestParameters);
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      BackendIdDTOFromJSON(jsonValue)
+      BackendIdDtoFromJSON(jsonValue)
     );
   }
 
@@ -333,7 +333,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
   async updateMessstelle(
     requestParameters: UpdateMessstelleRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<BackendIdDTO> {
+  ): Promise<BackendIdDto> {
     const response = await this.updateMessstelleRaw(
       requestParameters,
       initOverrides

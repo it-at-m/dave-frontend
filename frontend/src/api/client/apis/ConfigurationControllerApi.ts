@@ -11,12 +11,12 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { ConfigurationDTO } from "../models/ConfigurationDTO";
+import type { ConfigurationDto } from "../models/ConfigurationDto";
 
 import {
-  ConfigurationDTOFromJSON,
-  ConfigurationDTOToJSON,
-} from "../models/ConfigurationDTO";
+  ConfigurationDtoFromJSON,
+  ConfigurationDtoToJSON,
+} from "../models/ConfigurationDto";
 import * as runtime from "../runtime";
 
 /**
@@ -45,12 +45,12 @@ export class ConfigurationControllerApi extends runtime.BaseAPI {
    */
   async getConfigurationRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<ConfigurationDTO>> {
+  ): Promise<runtime.ApiResponse<ConfigurationDto>> {
     const requestOptions = await this.getConfigurationRequestOpts();
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      ConfigurationDTOFromJSON(jsonValue)
+      ConfigurationDtoFromJSON(jsonValue)
     );
   }
 
@@ -58,7 +58,7 @@ export class ConfigurationControllerApi extends runtime.BaseAPI {
    */
   async getConfiguration(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<ConfigurationDTO> {
+  ): Promise<ConfigurationDto> {
     const response = await this.getConfigurationRaw(initOverrides);
     return await response.value();
   }

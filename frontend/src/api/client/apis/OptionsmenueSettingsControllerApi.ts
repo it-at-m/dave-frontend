@@ -11,12 +11,12 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { OptionsmenueSettingsDTO } from "../models/OptionsmenueSettingsDTO";
+import type { OptionsmenueSettingsDto } from "../models/OptionsmenueSettingsDto";
 
 import {
-  OptionsmenueSettingsDTOFromJSON,
-  OptionsmenueSettingsDTOToJSON,
-} from "../models/OptionsmenueSettingsDTO";
+  OptionsmenueSettingsDtoFromJSON,
+  OptionsmenueSettingsDtoToJSON,
+} from "../models/OptionsmenueSettingsDto";
 import * as runtime from "../runtime";
 
 /**
@@ -45,13 +45,13 @@ export class OptionsmenueSettingsControllerApi extends runtime.BaseAPI {
    */
   async getAllOptionsmenueSettingsForMessstellenRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<Array<OptionsmenueSettingsDTO>>> {
+  ): Promise<runtime.ApiResponse<Array<OptionsmenueSettingsDto>>> {
     const requestOptions =
       await this.getAllOptionsmenueSettingsForMessstellenRequestOpts();
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      jsonValue.map(OptionsmenueSettingsDTOFromJSON)
+      jsonValue.map(OptionsmenueSettingsDtoFromJSON)
     );
   }
 
@@ -59,7 +59,7 @@ export class OptionsmenueSettingsControllerApi extends runtime.BaseAPI {
    */
   async getAllOptionsmenueSettingsForMessstellen(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<Array<OptionsmenueSettingsDTO>> {
+  ): Promise<Array<OptionsmenueSettingsDto>> {
     const response =
       await this.getAllOptionsmenueSettingsForMessstellenRaw(initOverrides);
     return await response.value();

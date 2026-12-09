@@ -11,14 +11,14 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { LadeProcessedZaehldatenDTO } from "../models/LadeProcessedZaehldatenDTO";
-import type { OptionsDTO } from "../models/OptionsDTO";
+import type { LadeProcessedZaehldatenDto } from "../models/LadeProcessedZaehldatenDto";
+import type { OptionsDto } from "../models/OptionsDto";
 
 import {
-  LadeProcessedZaehldatenDTOFromJSON,
-  LadeProcessedZaehldatenDTOToJSON,
-} from "../models/LadeProcessedZaehldatenDTO";
-import { OptionsDTOFromJSON, OptionsDTOToJSON } from "../models/OptionsDTO";
+  LadeProcessedZaehldatenDtoFromJSON,
+  LadeProcessedZaehldatenDtoToJSON,
+} from "../models/LadeProcessedZaehldatenDto";
+import { OptionsDtoFromJSON, OptionsDtoToJSON } from "../models/OptionsDto";
 import * as runtime from "../runtime";
 
 export interface LadeZaehldatenProcessedRequest {
@@ -29,7 +29,7 @@ export interface LadeZaehldatenProcessedRequest {
   /**
    *
    */
-  optionsDTO: OptionsDTO;
+  optionsDto: OptionsDto;
 }
 
 /**
@@ -49,10 +49,10 @@ export class LadeZaehldatenControllerApi extends runtime.BaseAPI {
       );
     }
 
-    if (requestParameters["optionsDTO"] == null) {
+    if (requestParameters["optionsDto"] == null) {
       throw new runtime.RequiredError(
-        "optionsDTO",
-        'Required parameter "optionsDTO" was null or undefined when calling ladeZaehldatenProcessed().'
+        "optionsDto",
+        'Required parameter "optionsDto" was null or undefined when calling ladeZaehldatenProcessed().'
       );
     }
 
@@ -73,7 +73,7 @@ export class LadeZaehldatenControllerApi extends runtime.BaseAPI {
       method: "POST",
       headers: headerParameters,
       query: queryParameters,
-      body: OptionsDTOToJSON(requestParameters["optionsDTO"]),
+      body: OptionsDtoToJSON(requestParameters["optionsDto"]),
     };
   }
 
@@ -82,13 +82,13 @@ export class LadeZaehldatenControllerApi extends runtime.BaseAPI {
   async ladeZaehldatenProcessedRaw(
     requestParameters: LadeZaehldatenProcessedRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<LadeProcessedZaehldatenDTO>> {
+  ): Promise<runtime.ApiResponse<LadeProcessedZaehldatenDto>> {
     const requestOptions =
       await this.ladeZaehldatenProcessedRequestOpts(requestParameters);
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      LadeProcessedZaehldatenDTOFromJSON(jsonValue)
+      LadeProcessedZaehldatenDtoFromJSON(jsonValue)
     );
   }
 
@@ -97,7 +97,7 @@ export class LadeZaehldatenControllerApi extends runtime.BaseAPI {
   async ladeZaehldatenProcessed(
     requestParameters: LadeZaehldatenProcessedRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<LadeProcessedZaehldatenDTO> {
+  ): Promise<LadeProcessedZaehldatenDto> {
     const response = await this.ladeZaehldatenProcessedRaw(
       requestParameters,
       initOverrides

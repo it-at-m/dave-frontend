@@ -11,29 +11,29 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { AuswertungMessstelleWithFileDTO } from "../models/AuswertungMessstelleWithFileDTO";
-import type { MessstelleAuswertungDTO } from "../models/MessstelleAuswertungDTO";
-import type { MessstelleAuswertungOptionsDTO } from "../models/MessstelleAuswertungOptionsDTO";
+import type { AuswertungMessstelleWithFileDto } from "../models/AuswertungMessstelleWithFileDto";
+import type { MessstelleAuswertungDto } from "../models/MessstelleAuswertungDto";
+import type { MessstelleAuswertungOptionsDto } from "../models/MessstelleAuswertungOptionsDto";
 
 import {
-  AuswertungMessstelleWithFileDTOFromJSON,
-  AuswertungMessstelleWithFileDTOToJSON,
-} from "../models/AuswertungMessstelleWithFileDTO";
+  AuswertungMessstelleWithFileDtoFromJSON,
+  AuswertungMessstelleWithFileDtoToJSON,
+} from "../models/AuswertungMessstelleWithFileDto";
 import {
-  MessstelleAuswertungDTOFromJSON,
-  MessstelleAuswertungDTOToJSON,
-} from "../models/MessstelleAuswertungDTO";
+  MessstelleAuswertungDtoFromJSON,
+  MessstelleAuswertungDtoToJSON,
+} from "../models/MessstelleAuswertungDto";
 import {
-  MessstelleAuswertungOptionsDTOFromJSON,
-  MessstelleAuswertungOptionsDTOToJSON,
-} from "../models/MessstelleAuswertungOptionsDTO";
+  MessstelleAuswertungOptionsDtoFromJSON,
+  MessstelleAuswertungOptionsDtoToJSON,
+} from "../models/MessstelleAuswertungOptionsDto";
 import * as runtime from "../runtime";
 
 export interface GetAuswertungMessstelleRequest {
   /**
    *
    */
-  messstelleAuswertungOptionsDTO: MessstelleAuswertungOptionsDTO;
+  messstelleAuswertungOptionsDto: MessstelleAuswertungOptionsDto;
 }
 
 /**
@@ -62,12 +62,12 @@ export class AuswertungControllerApi extends runtime.BaseAPI {
    */
   async getAllVisibleMessstellenRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<Array<MessstelleAuswertungDTO>>> {
+  ): Promise<runtime.ApiResponse<Array<MessstelleAuswertungDto>>> {
     const requestOptions = await this.getAllVisibleMessstellenRequestOpts();
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      jsonValue.map(MessstelleAuswertungDTOFromJSON)
+      jsonValue.map(MessstelleAuswertungDtoFromJSON)
     );
   }
 
@@ -75,7 +75,7 @@ export class AuswertungControllerApi extends runtime.BaseAPI {
    */
   async getAllVisibleMessstellen(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<Array<MessstelleAuswertungDTO>> {
+  ): Promise<Array<MessstelleAuswertungDto>> {
     const response = await this.getAllVisibleMessstellenRaw(initOverrides);
     return await response.value();
   }
@@ -86,10 +86,10 @@ export class AuswertungControllerApi extends runtime.BaseAPI {
   async getAuswertungMessstelleRequestOpts(
     requestParameters: GetAuswertungMessstelleRequest
   ): Promise<runtime.RequestOpts> {
-    if (requestParameters["messstelleAuswertungOptionsDTO"] == null) {
+    if (requestParameters["messstelleAuswertungOptionsDto"] == null) {
       throw new runtime.RequiredError(
-        "messstelleAuswertungOptionsDTO",
-        'Required parameter "messstelleAuswertungOptionsDTO" was null or undefined when calling getAuswertungMessstelle().'
+        "messstelleAuswertungOptionsDto",
+        'Required parameter "messstelleAuswertungOptionsDto" was null or undefined when calling getAuswertungMessstelle().'
       );
     }
 
@@ -106,8 +106,8 @@ export class AuswertungControllerApi extends runtime.BaseAPI {
       method: "POST",
       headers: headerParameters,
       query: queryParameters,
-      body: MessstelleAuswertungOptionsDTOToJSON(
-        requestParameters["messstelleAuswertungOptionsDTO"]
+      body: MessstelleAuswertungOptionsDtoToJSON(
+        requestParameters["messstelleAuswertungOptionsDto"]
       ),
     };
   }
@@ -117,13 +117,13 @@ export class AuswertungControllerApi extends runtime.BaseAPI {
   async getAuswertungMessstelleRaw(
     requestParameters: GetAuswertungMessstelleRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<AuswertungMessstelleWithFileDTO>> {
+  ): Promise<runtime.ApiResponse<AuswertungMessstelleWithFileDto>> {
     const requestOptions =
       await this.getAuswertungMessstelleRequestOpts(requestParameters);
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      AuswertungMessstelleWithFileDTOFromJSON(jsonValue)
+      AuswertungMessstelleWithFileDtoFromJSON(jsonValue)
     );
   }
 
@@ -132,7 +132,7 @@ export class AuswertungControllerApi extends runtime.BaseAPI {
   async getAuswertungMessstelle(
     requestParameters: GetAuswertungMessstelleRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<AuswertungMessstelleWithFileDTO> {
+  ): Promise<AuswertungMessstelleWithFileDto> {
     const response = await this.getAuswertungMessstelleRaw(
       requestParameters,
       initOverrides

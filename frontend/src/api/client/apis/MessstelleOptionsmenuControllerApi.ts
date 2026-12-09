@@ -11,22 +11,22 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { AuffaelligeTageDTO } from "../models/AuffaelligeTageDTO";
-import type { ValidatedZeitraumAndTagestypDTO } from "../models/ValidatedZeitraumAndTagestypDTO";
-import type { ValidateZeitraumAndTagestypForMessstelleDTO } from "../models/ValidateZeitraumAndTagestypForMessstelleDTO";
+import type { AuffaelligeTageDto } from "../models/AuffaelligeTageDto";
+import type { ValidatedZeitraumAndTagestypDto } from "../models/ValidatedZeitraumAndTagestypDto";
+import type { ValidateZeitraumAndTagestypForMessstelleDto } from "../models/ValidateZeitraumAndTagestypForMessstelleDto";
 
 import {
-  AuffaelligeTageDTOFromJSON,
-  AuffaelligeTageDTOToJSON,
-} from "../models/AuffaelligeTageDTO";
+  AuffaelligeTageDtoFromJSON,
+  AuffaelligeTageDtoToJSON,
+} from "../models/AuffaelligeTageDto";
 import {
-  ValidatedZeitraumAndTagestypDTOFromJSON,
-  ValidatedZeitraumAndTagestypDTOToJSON,
-} from "../models/ValidatedZeitraumAndTagestypDTO";
+  ValidatedZeitraumAndTagestypDtoFromJSON,
+  ValidatedZeitraumAndTagestypDtoToJSON,
+} from "../models/ValidatedZeitraumAndTagestypDto";
 import {
-  ValidateZeitraumAndTagestypForMessstelleDTOFromJSON,
-  ValidateZeitraumAndTagestypForMessstelleDTOToJSON,
-} from "../models/ValidateZeitraumAndTagestypForMessstelleDTO";
+  ValidateZeitraumAndTagestypForMessstelleDtoFromJSON,
+  ValidateZeitraumAndTagestypForMessstelleDtoToJSON,
+} from "../models/ValidateZeitraumAndTagestypForMessstelleDto";
 import * as runtime from "../runtime";
 
 export interface GetAuffaelligeTageRequest {
@@ -40,7 +40,7 @@ export interface ValidateZeitraumAndTagestypRequest {
   /**
    *
    */
-  validateZeitraumAndTagestypForMessstelleDTO: ValidateZeitraumAndTagestypForMessstelleDTO;
+  validateZeitraumAndTagestypForMessstelleDto: ValidateZeitraumAndTagestypForMessstelleDto;
 }
 
 /**
@@ -83,13 +83,13 @@ export class MessstelleOptionsmenuControllerApi extends runtime.BaseAPI {
   async getAuffaelligeTageRaw(
     requestParameters: GetAuffaelligeTageRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<AuffaelligeTageDTO>> {
+  ): Promise<runtime.ApiResponse<AuffaelligeTageDto>> {
     const requestOptions =
       await this.getAuffaelligeTageRequestOpts(requestParameters);
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      AuffaelligeTageDTOFromJSON(jsonValue)
+      AuffaelligeTageDtoFromJSON(jsonValue)
     );
   }
 
@@ -98,7 +98,7 @@ export class MessstelleOptionsmenuControllerApi extends runtime.BaseAPI {
   async getAuffaelligeTage(
     requestParameters: GetAuffaelligeTageRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<AuffaelligeTageDTO> {
+  ): Promise<AuffaelligeTageDto> {
     const response = await this.getAuffaelligeTageRaw(
       requestParameters,
       initOverrides
@@ -113,11 +113,11 @@ export class MessstelleOptionsmenuControllerApi extends runtime.BaseAPI {
     requestParameters: ValidateZeitraumAndTagestypRequest
   ): Promise<runtime.RequestOpts> {
     if (
-      requestParameters["validateZeitraumAndTagestypForMessstelleDTO"] == null
+      requestParameters["validateZeitraumAndTagestypForMessstelleDto"] == null
     ) {
       throw new runtime.RequiredError(
-        "validateZeitraumAndTagestypForMessstelleDTO",
-        'Required parameter "validateZeitraumAndTagestypForMessstelleDTO" was null or undefined when calling validateZeitraumAndTagestyp().'
+        "validateZeitraumAndTagestypForMessstelleDto",
+        'Required parameter "validateZeitraumAndTagestypForMessstelleDto" was null or undefined when calling validateZeitraumAndTagestyp().'
       );
     }
 
@@ -134,8 +134,8 @@ export class MessstelleOptionsmenuControllerApi extends runtime.BaseAPI {
       method: "POST",
       headers: headerParameters,
       query: queryParameters,
-      body: ValidateZeitraumAndTagestypForMessstelleDTOToJSON(
-        requestParameters["validateZeitraumAndTagestypForMessstelleDTO"]
+      body: ValidateZeitraumAndTagestypForMessstelleDtoToJSON(
+        requestParameters["validateZeitraumAndTagestypForMessstelleDto"]
       ),
     };
   }
@@ -145,13 +145,13 @@ export class MessstelleOptionsmenuControllerApi extends runtime.BaseAPI {
   async validateZeitraumAndTagestypRaw(
     requestParameters: ValidateZeitraumAndTagestypRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<ValidatedZeitraumAndTagestypDTO>> {
+  ): Promise<runtime.ApiResponse<ValidatedZeitraumAndTagestypDto>> {
     const requestOptions =
       await this.validateZeitraumAndTagestypRequestOpts(requestParameters);
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      ValidatedZeitraumAndTagestypDTOFromJSON(jsonValue)
+      ValidatedZeitraumAndTagestypDtoFromJSON(jsonValue)
     );
   }
 
@@ -160,7 +160,7 @@ export class MessstelleOptionsmenuControllerApi extends runtime.BaseAPI {
   async validateZeitraumAndTagestyp(
     requestParameters: ValidateZeitraumAndTagestypRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<ValidatedZeitraumAndTagestypDTO> {
+  ): Promise<ValidatedZeitraumAndTagestypDto> {
     const response = await this.validateZeitraumAndTagestypRaw(
       requestParameters,
       initOverrides
