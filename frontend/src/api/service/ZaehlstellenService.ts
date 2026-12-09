@@ -1,4 +1,4 @@
-import type { LeseZaehlstelleDTO } from "@/api/client";
+import type { LeseZaehlstelleDto } from "@/api/client";
 
 import { ZaehlstelleControllerApi } from "@/api/client/apis";
 import createBackendApiConfiguration from "@/api/util/BackendApiConfiguration";
@@ -11,7 +11,7 @@ export default class ZaehlstellenService {
     createBackendApiConfiguration(this.ENDPOINT)
   );
 
-  static getById(id: string): Promise<LeseZaehlstelleDTO> {
+  static getById(id: string): Promise<LeseZaehlstelleDto> {
     return handleOpenApiError(
       this.API.getZaehlstelleHeaderRaw({ id }).then((response) =>
         response.raw.json()

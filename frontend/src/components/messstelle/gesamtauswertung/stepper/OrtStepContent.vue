@@ -57,9 +57,9 @@
 
 <script setup lang="ts">
 import type {
-  MessquerschnittAuswertungDTO,
-  MessstelleAuswertungDTO,
-  MessstelleAuswertungIdDTO,
+  MessquerschnittAuswertungDto,
+  MessstelleAuswertungDto,
+  MessstelleAuswertungIdDto,
 } from "@/api/client";
 import type KeyVal from "@/types/common/KeyVal";
 import type KeyValObject from "@/types/common/KeyValObject";
@@ -76,7 +76,7 @@ const auswertungOptions = defineModel<MessstelleAuswertungOptions>({
 });
 
 interface Props {
-  allVisibleMessstellen: Array<MessstelleAuswertungDTO>;
+  allVisibleMessstellen: Array<MessstelleAuswertungDto>;
 }
 
 const props = defineProps<Props>();
@@ -85,8 +85,8 @@ const messstelleUtils = useMessstelleUtils();
 
 const direction = ref("");
 
-const selectedMessstellen = ref<Array<MessstelleAuswertungDTO>>([]);
-const selectedMessquerschnitte = ref<Array<MessquerschnittAuswertungDTO>>([]);
+const selectedMessstellen = ref<Array<MessstelleAuswertungDto>>([]);
+const selectedMessquerschnitte = ref<Array<MessquerschnittAuswertungDto>>([]);
 
 onMounted(() => {
   const selectedMessstellenIds =
@@ -95,11 +95,11 @@ onMounted(() => {
     messstellen.value.forEach((messstelle) => {
       if (
         selectedMessstellenIds.includes(
-          (messstelle.value as MessstelleAuswertungDTO).mstId
+          (messstelle.value as MessstelleAuswertungDto).mstId
         )
       ) {
         selectedMessstellen.value.push(
-          messstelle.value as MessstelleAuswertungDTO
+          messstelle.value as MessstelleAuswertungDto
         );
       }
     });
@@ -147,7 +147,7 @@ function selectMessstellen() {
         mqIds: new Set(
           toArray(messstelleAuswertungId.messquerschnitte).map((mq) => mq.mqId)
         ),
-      } as MessstelleAuswertungIdDTO;
+      } as MessstelleAuswertungIdDto;
       auswertungOptions.value.messstelleAuswertungIds.push(item);
     });
     setVerfuegbareVerkehrsarten();
@@ -160,7 +160,7 @@ function saveSelectedMqIdsOfSelectedMst() {
     mqIds: new Set(
       toArray(selectedMessquerschnitte.value).map((mq) => mq.mqId)
     ),
-  } as MessstelleAuswertungIdDTO;
+  } as MessstelleAuswertungIdDto;
   auswertungOptions.value.messstelleAuswertungIds = [item];
 }
 
@@ -186,7 +186,7 @@ const richtungValues = computed<Array<KeyVal>>(() => {
       });
     }
     selectedMessstellen.value[0].messquerschnitte.forEach(
-      (querschnitt: MessquerschnittAuswertungDTO) => {
+      (querschnitt: MessquerschnittAuswertungDto) => {
         const keyVal: KeyVal = {
           title:
             himmelsRichtungenTextLong.get(querschnitt.fahrtrichtung ?? "") ??
@@ -210,7 +210,7 @@ const lageValues = computed<Array<KeyValObject>>(() => {
   const result: Array<KeyValObject> = [];
   if (selectedMessstellen.value.length === 1) {
     selectedMessstellen.value[0].messquerschnitte.forEach(
-      (querschnitt: MessquerschnittAuswertungDTO) => {
+      (querschnitt: MessquerschnittAuswertungDto) => {
         if (
           (querschnitt.fahrtrichtung ?? "") === direction.value ||
           direction.value === messstelleUtils.alleRichtungen
@@ -305,7 +305,7 @@ function existsMstIdInAuswertungIds(mstId: string) {
 
 function preassignMqIdsInOptions() {
   selectedMessquerschnitte.value = toArray(
-    lageValues.value.map((value) => value.value as MessquerschnittAuswertungDTO)
+    lageValues.value.map((value) => value.value as MessquerschnittAuswertungDto)
   );
   saveSelectedMqIdsOfSelectedMst();
 }

@@ -20,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-import type { LadeZaehldatumDTO } from "@/api/client";
+import type { LadeZaehldatumDto } from "@/api/client";
 import type Options from "@/types/zaehlung/Options";
 
 import { computed, watch } from "vue";
@@ -41,7 +41,7 @@ const TYPE_SP_STD_BLOCK = "SpStdBlock";
 const TYPE_SP_STD_TAG = "SpStdTag";
 
 interface Props {
-  listenausgabeData: Array<LadeZaehldatumDTO>;
+  listenausgabeData: Array<LadeZaehldatumDto>;
   height?: string;
 }
 
@@ -403,7 +403,7 @@ const headers = computed(() => {
   return headers;
 });
 
-function rowClasses(ladeZaehldatum: LadeZaehldatumDTO) {
+function rowClasses(ladeZaehldatum: LadeZaehldatumDto) {
   let color = "bg-white";
   if (ladeZaehldatum.type === TYPE_STUNDE) {
     color = "bg-blue-grey-lighten-4 font-weight-bold";
@@ -434,7 +434,7 @@ function calculateColumnWidth(
 
 watch(
   () => props.listenausgabeData,
-  (listenausgabeData: Array<LadeZaehldatumDTO>) => {
+  (listenausgabeData: Array<LadeZaehldatumDto>) => {
     listenausgabeData.forEach((zaehldatum) => {
       zaehldatum.endeUhrzeit =
         DataManipulatorUtil.manipulateEndeUhrzeit(zaehldatum);

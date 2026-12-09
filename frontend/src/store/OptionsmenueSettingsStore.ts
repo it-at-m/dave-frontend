@@ -1,7 +1,7 @@
 import type {
   Fahrzeugklasse,
-  FahrzeugOptionsDTO,
-  OptionsmenueSettingsDTO,
+  FahrzeugOptionsDto,
+  OptionsmenueSettingsDto,
 } from "@/api/client";
 import type Messfaehigkeit from "@/types/messstelle/Messfaehigkeit";
 
@@ -17,10 +17,10 @@ export const useOptionsmenueSettingsStore = defineStore(
     const DEFAULT_KEY: string = "default";
 
     const optionsmenueSettingsByIntervallAndFahrzeugklasse = ref<
-      Map<string, OptionsmenueSettingsDTO>
-    >(new Map<string, OptionsmenueSettingsDTO>());
+      Map<string, OptionsmenueSettingsDto>
+    >(new Map<string, OptionsmenueSettingsDto>());
 
-    const optionsmenueSettingsByMessfaehigkeiten = ref<OptionsmenueSettingsDTO>(
+    const optionsmenueSettingsByMessfaehigkeiten = ref<OptionsmenueSettingsDto>(
       getOptionsmenueSettingsWithAllOptions()
     );
 
@@ -29,11 +29,11 @@ export const useOptionsmenueSettingsStore = defineStore(
     );
 
     function setOptionsmenueSettingsByIntervallAndFahrzeugklasse(
-      payload: Array<OptionsmenueSettingsDTO> | undefined
+      payload: Array<OptionsmenueSettingsDto> | undefined
     ): void {
       optionsmenueSettingsByIntervallAndFahrzeugklasse.value = new Map<
         string,
-        OptionsmenueSettingsDTO
+        OptionsmenueSettingsDto
       >();
       toArray(payload).forEach((optionsmenueSettings) => {
         const key = getMapKeyOfIntervallAndFahrzeugklasse(
@@ -50,7 +50,7 @@ export const useOptionsmenueSettingsStore = defineStore(
     function getOptionsmenueSettingsByIntervallAndFahrzeugklasse(
       fahrzeugklasse: Fahrzeugklasse | undefined,
       intervall: ZaehldatenIntervall | undefined
-    ): OptionsmenueSettingsDTO | undefined {
+    ): OptionsmenueSettingsDto | undefined {
       const key = getMapKeyOfIntervallAndFahrzeugklasse(
         fahrzeugklasse,
         intervall
@@ -122,13 +122,13 @@ export const useOptionsmenueSettingsStore = defineStore(
      *  @param optionsmenueSettings
      */
     function getSmallestCommonDenominatorOfIntervallsForEachFahrzeugkategorieAndFahrzeugart(
-      optionsmenueSettings: Array<OptionsmenueSettingsDTO> | undefined
-    ): OptionsmenueSettingsDTO {
+      optionsmenueSettings: Array<OptionsmenueSettingsDto> | undefined
+    ): OptionsmenueSettingsDto {
       const initialSettings = getOptionsmenueSettingsWithAllOptions();
       return toArray(optionsmenueSettings).reduce(
         (
-          previousSettings: OptionsmenueSettingsDTO,
-          currentSettings: OptionsmenueSettingsDTO
+          previousSettings: OptionsmenueSettingsDto,
+          currentSettings: OptionsmenueSettingsDto
         ) => {
           currentSettings.fahrzeugklasse = previousSettings.fahrzeugklasse;
           currentSettings.intervall = previousSettings.intervall;
@@ -201,8 +201,8 @@ export const useOptionsmenueSettingsStore = defineStore(
     }
 
     function getSmallestCommonDenominatorOfIntervallForChosenFahrzeugOptions(
-      optionsmenueSettings: OptionsmenueSettingsDTO,
-      fahrzeugOptions: FahrzeugOptionsDTO
+      optionsmenueSettings: OptionsmenueSettingsDto,
+      fahrzeugOptions: FahrzeugOptionsDto
     ): Array<ZaehldatenIntervall> {
       const defaultIntervals = [
         ZaehldatenIntervall.StundeViertel,
@@ -256,7 +256,7 @@ export const useOptionsmenueSettingsStore = defineStore(
       );
     }
 
-    function getOptionsmenueSettingsWithAllOptions(): OptionsmenueSettingsDTO {
+    function getOptionsmenueSettingsWithAllOptions(): OptionsmenueSettingsDto {
       const defaultIntervals = [
         ZaehldatenIntervall.StundeViertel,
         ZaehldatenIntervall.StundeHalb,
@@ -278,7 +278,7 @@ export const useOptionsmenueSettingsStore = defineStore(
         kraftraederChoosableIntervals: defaultIntervals,
         personenkraftwagenChoosableIntervals: defaultIntervals,
         lieferwagenChoosableIntervals: defaultIntervals,
-      } as OptionsmenueSettingsDTO;
+      } as OptionsmenueSettingsDto;
     }
 
     return {

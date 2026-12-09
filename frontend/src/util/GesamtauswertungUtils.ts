@@ -1,4 +1,4 @@
-import type { FahrzeugOptionsDTO } from "@/api/client";
+import type { FahrzeugOptionsDto } from "@/api/client";
 import type KeyValSortable from "@/types/common/KeyValSortable";
 
 import {
@@ -7,7 +7,7 @@ import {
 } from "@/types/enum/AuswertungCategories";
 
 export function useGesamtauswertungUtils() {
-  function getFahrzeugOptionsAsText(fahrzeuge: FahrzeugOptionsDTO) {
+  function getFahrzeugOptionsAsText(fahrzeuge: FahrzeugOptionsDto) {
     const selectedValues: Array<string> = [];
     if (fahrzeuge.kraftfahrzeugverkehr) {
       selectedValues.push(`KFZ`);

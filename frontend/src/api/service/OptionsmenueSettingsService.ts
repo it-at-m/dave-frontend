@@ -1,4 +1,4 @@
-import type { OptionsmenueSettingsDTO } from "@/api/client";
+import type { OptionsmenueSettingsDto } from "@/api/client";
 
 import { OptionsmenueSettingsControllerApi } from "@/api/client/apis";
 import createBackendApiConfiguration from "@/api/util/BackendApiConfiguration";
@@ -12,7 +12,7 @@ export default class OptionsmenueSettingsService {
   );
 
   static getAllOptionsmenueSettingsForMessstellen(): Promise<
-    Array<OptionsmenueSettingsDTO>
+    Array<OptionsmenueSettingsDto>
   > {
     return handleOpenApiError(
       this.API.getAllOptionsmenueSettingsForMessstellenRaw().then((response) =>

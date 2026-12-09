@@ -81,7 +81,7 @@
 </template>
 
 <script setup lang="ts">
-import type { BaseAsset, MessstelleAuswertungIdDTO } from "@/api/client";
+import type { BaseAsset, MessstelleAuswertungIdDto } from "@/api/client";
 import type MessstelleAuswertungOptions from "@/types/messstelle/auswertung/MessstelleAuswertungOptions";
 import type MessstelleInfoType from "@/types/messstelle/MessstelleInfoType";
 
@@ -172,7 +172,7 @@ function saveItems(): void {
 }
 
 function loadMessstelleInfo(
-  selectedAuswertungId: MessstelleAuswertungIdDTO
+  selectedAuswertungId: MessstelleAuswertungIdDto
 ): void {
   MessstelleService.getMessstelleByMstId(selectedAuswertungId.mstId)
     .then((messstelle) => {
@@ -184,7 +184,7 @@ function loadMessstelleInfo(
 }
 
 function createMessstelleInfo(
-  selectedAuswertungId: MessstelleAuswertungIdDTO
+  selectedAuswertungId: MessstelleAuswertungIdDto
 ): void {
   if (selectedMessstelle.value) {
     const assets: Array<BaseAsset> = [];

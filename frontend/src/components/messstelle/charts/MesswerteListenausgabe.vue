@@ -20,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-import type { LadeMesswerteDTO, LadeZaehldatumDTO } from "@/api/client";
+import type { LadeMesswerteDto, LadeZaehldatumDto } from "@/api/client";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
 
 import { computed, watch } from "vue";
@@ -38,7 +38,7 @@ const TYPE_SP_STD_BLOCK = "SpStdBlock";
 const TYPE_SP_STD_TAG = "SpStdTag";
 
 interface Props {
-  listenausgabeData: Array<LadeMesswerteDTO>;
+  listenausgabeData: Array<LadeMesswerteDto>;
   height?: string;
 }
 
@@ -52,7 +52,7 @@ const optionen = computed<MessstelleOptions>(() => {
 
 watch(
   () => props.listenausgabeData,
-  (listenausgabeData: Array<LadeMesswerteDTO>) => {
+  (listenausgabeData: Array<LadeMesswerteDto>) => {
     listenausgabeData.forEach((zaehldatum) => {
       zaehldatum.endeUhrzeit =
         DataManipulatorUtil.manipulateEndeUhrzeitForMesswerte(zaehldatum);
@@ -422,7 +422,7 @@ function calculateColumnWidth(
 ): string {
   return `${activeElements > 0 ? maxWidth / activeElements : 0}%`;
 }
-function rowClasses(ladeZaehldatum: LadeZaehldatumDTO) {
+function rowClasses(ladeZaehldatum: LadeZaehldatumDto) {
   let color = "bg-white";
   if (ladeZaehldatum.type === TYPE_STUNDE) {
     color = "bg-blue-grey-lighten-4 font-weight-bold";

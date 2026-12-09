@@ -70,8 +70,8 @@
 </template>
 <script setup lang="ts">
 import type {
-  ValidatedZeitraumAndTagestypDTO,
-  ValidateZeitraumAndTagestypForMessstelleDTO,
+  ValidatedZeitraumAndTagestypDto,
+  ValidateZeitraumAndTagestypForMessstelleDto,
 } from "@/api/client";
 import type MessstelleInfoType from "@/types/messstelle/MessstelleInfoType";
 
@@ -374,10 +374,10 @@ watch(
         tagesTyp: instanceOfTagesTyp(chosenOptions.value.tagesTyp)
           ? (chosenOptions.value.tagesTyp as TagesTyp)
           : TagesTyp.Unspecified,
-      } as ValidateZeitraumAndTagestypForMessstelleDTO;
+      } as ValidateZeitraumAndTagestypForMessstelleDto;
 
       MessstelleOptionsmenuService.validateZeitraumAndTagestyp(request)
-        .then((response: ValidatedZeitraumAndTagestypDTO) => {
+        .then((response: ValidatedZeitraumAndTagestypDto) => {
           isZeitraumAndTagestypValid.value = response.isValid;
         })
         .catch((error) => useSnackbarStore().showApiError(error));

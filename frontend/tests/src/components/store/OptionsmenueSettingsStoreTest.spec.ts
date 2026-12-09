@@ -1,4 +1,4 @@
-import type { FahrzeugOptionsDTO, OptionsmenueSettingsDTO } from "@/api/client";
+import type { FahrzeugOptionsDto, OptionsmenueSettingsDto } from "@/api/client";
 import type Messfaehigkeit from "@/types/messstelle/Messfaehigkeit";
 
 import { createPinia, setActivePinia } from "pinia";
@@ -33,7 +33,7 @@ describe("OptionsmenueSettingsStore.ts", () => {
       kraftraederChoosableIntervals: undefined,
       personenkraftwagenChoosableIntervals: undefined,
       lieferwagenChoosableIntervals: undefined,
-    } as OptionsmenueSettingsDTO;
+    } as OptionsmenueSettingsDto;
     const settings2 = {
       intervall: ZaehldatenIntervall.StundeKomplett,
       fahrzeugklasse: Fahrzeugklasse.AchtPlusEins,
@@ -53,7 +53,7 @@ describe("OptionsmenueSettingsStore.ts", () => {
       kraftraederChoosableIntervals: undefined,
       personenkraftwagenChoosableIntervals: undefined,
       lieferwagenChoosableIntervals: undefined,
-    } as OptionsmenueSettingsDTO;
+    } as OptionsmenueSettingsDto;
     const settings3 = {
       intervall: ZaehldatenIntervall.StundeHalb,
       fahrzeugklasse: Fahrzeugklasse.AchtPlusEins,
@@ -74,7 +74,7 @@ describe("OptionsmenueSettingsStore.ts", () => {
       kraftraederChoosableIntervals: undefined,
       personenkraftwagenChoosableIntervals: undefined,
       lieferwagenChoosableIntervals: undefined,
-    } as OptionsmenueSettingsDTO;
+    } as OptionsmenueSettingsDto;
 
     optionsmenueSettingsStore.setOptionsmenueSettingsByIntervallAndFahrzeugklasse(
       [settings1, settings2, settings3]
@@ -119,7 +119,7 @@ describe("OptionsmenueSettingsStore.ts", () => {
       kraftraederChoosableIntervals: [],
       personenkraftwagenChoosableIntervals: [],
       lieferwagenChoosableIntervals: [],
-    } as OptionsmenueSettingsDTO;
+    } as OptionsmenueSettingsDto;
 
     expect(result).toStrictEqual(expected);
   });
@@ -145,7 +145,7 @@ describe("OptionsmenueSettingsStore.ts", () => {
       kraftraederChoosableIntervals: [],
       personenkraftwagenChoosableIntervals: [],
       lieferwagenChoosableIntervals: [],
-    } as OptionsmenueSettingsDTO;
+    } as OptionsmenueSettingsDto;
 
     optionsmenueSettingsStore.setOptionsmenueSettingsByIntervallAndFahrzeugklasse(
       [settings1]
@@ -218,7 +218,7 @@ describe("OptionsmenueSettingsStore.ts", () => {
       kraftraederChoosableIntervals: defaultIntervals,
       personenkraftwagenChoosableIntervals: defaultIntervals,
       lieferwagenChoosableIntervals: defaultIntervals,
-    } as OptionsmenueSettingsDTO;
+    } as OptionsmenueSettingsDto;
 
     expect(expected).toStrictEqual(result);
   });
@@ -240,7 +240,7 @@ describe("OptionsmenueSettingsStore.ts", () => {
       kraftraeder: true,
       personenkraftwagen: true,
       lieferwagen: true,
-    } as FahrzeugOptionsDTO;
+    } as FahrzeugOptionsDto;
 
     const defaultIntervals = [
       ZaehldatenIntervall.StundeViertel,
@@ -264,7 +264,7 @@ describe("OptionsmenueSettingsStore.ts", () => {
       kraftraederChoosableIntervals: defaultIntervals,
       personenkraftwagenChoosableIntervals: defaultIntervals,
       lieferwagenChoosableIntervals: defaultIntervals,
-    } as OptionsmenueSettingsDTO;
+    } as OptionsmenueSettingsDto;
 
     const result =
       optionsmenueSettingsStore.getSmallestCommonDenominatorOfIntervallForChosenFahrzeugOptions(
@@ -298,7 +298,7 @@ describe("OptionsmenueSettingsStore.ts", () => {
       kraftraeder: true,
       personenkraftwagen: true,
       lieferwagen: true,
-    } as FahrzeugOptionsDTO;
+    } as FahrzeugOptionsDto;
 
     const defaultIntervals = [
       ZaehldatenIntervall.StundeViertel,
@@ -328,7 +328,7 @@ describe("OptionsmenueSettingsStore.ts", () => {
       ],
       personenkraftwagenChoosableIntervals: defaultIntervals,
       lieferwagenChoosableIntervals: defaultIntervals,
-    } as OptionsmenueSettingsDTO;
+    } as OptionsmenueSettingsDto;
 
     const result =
       optionsmenueSettingsStore.getSmallestCommonDenominatorOfIntervallForChosenFahrzeugOptions(
@@ -360,7 +360,7 @@ describe("OptionsmenueSettingsStore.ts", () => {
       kraftraeder: true,
       personenkraftwagen: false,
       lieferwagen: false,
-    } as FahrzeugOptionsDTO;
+    } as FahrzeugOptionsDto;
 
     const optionsmenueSettings = {
       intervall: undefined,
@@ -389,7 +389,7 @@ describe("OptionsmenueSettingsStore.ts", () => {
       ],
       personenkraftwagenChoosableIntervals: undefined,
       lieferwagenChoosableIntervals: undefined,
-    } as OptionsmenueSettingsDTO;
+    } as OptionsmenueSettingsDto;
 
     const result =
       optionsmenueSettingsStore.getSmallestCommonDenominatorOfIntervallForChosenFahrzeugOptions(
@@ -432,7 +432,7 @@ describe("OptionsmenueSettingsStore.ts", () => {
       kraftraederChoosableIntervals: defaultIntervals,
       personenkraftwagenChoosableIntervals: defaultIntervals,
       lieferwagenChoosableIntervals: defaultIntervals,
-    } as OptionsmenueSettingsDTO;
+    } as OptionsmenueSettingsDto;
 
     expect(result).toStrictEqual(expected);
   });
@@ -461,7 +461,7 @@ describe("OptionsmenueSettingsStore.ts", () => {
       kraftraederChoosableIntervals: defaultIntervals,
       personenkraftwagenChoosableIntervals: defaultIntervals,
       lieferwagenChoosableIntervals: defaultIntervals,
-    } as OptionsmenueSettingsDTO;
+    } as OptionsmenueSettingsDto;
 
     const settings2 = {
       intervall: ZaehldatenIntervall.StundeViertel,
@@ -497,7 +497,7 @@ describe("OptionsmenueSettingsStore.ts", () => {
       kraftraederChoosableIntervals: undefined,
       personenkraftwagenChoosableIntervals: undefined,
       lieferwagenChoosableIntervals: [ZaehldatenIntervall.StundeViertel],
-    } as OptionsmenueSettingsDTO;
+    } as OptionsmenueSettingsDto;
 
     const result =
       optionsmenueSettingsStore.getSmallestCommonDenominatorOfIntervallsForEachFahrzeugkategorieAndFahrzeugart(
@@ -538,7 +538,7 @@ describe("OptionsmenueSettingsStore.ts", () => {
       kraftraederChoosableIntervals: [],
       personenkraftwagenChoosableIntervals: [],
       lieferwagenChoosableIntervals: [ZaehldatenIntervall.StundeViertel],
-    } as OptionsmenueSettingsDTO;
+    } as OptionsmenueSettingsDto;
 
     expect(result).toStrictEqual(expected);
   });
@@ -564,7 +564,7 @@ describe("OptionsmenueSettingsStore.ts", () => {
       kraftraederChoosableIntervals: undefined,
       personenkraftwagenChoosableIntervals: undefined,
       lieferwagenChoosableIntervals: undefined,
-    } as OptionsmenueSettingsDTO;
+    } as OptionsmenueSettingsDto;
     const settings2 = {
       intervall: ZaehldatenIntervall.StundeKomplett,
       fahrzeugklasse: Fahrzeugklasse.AchtPlusEins,
@@ -581,7 +581,7 @@ describe("OptionsmenueSettingsStore.ts", () => {
       kraftraederChoosableIntervals: undefined,
       personenkraftwagenChoosableIntervals: undefined,
       lieferwagenChoosableIntervals: undefined,
-    } as OptionsmenueSettingsDTO;
+    } as OptionsmenueSettingsDto;
 
     optionsmenueSettingsStore.setOptionsmenueSettingsByIntervallAndFahrzeugklasse(
       [settings1, settings2]

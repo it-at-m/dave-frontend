@@ -1,6 +1,6 @@
 // Hilfsfunktion für die Darstellung von Fjs-Zählungen
 
-import type { BearbeiteKnotenarmDTO, Bewegungsrichtung } from "@/api/client";
+import type { BearbeiteKnotenarmDto, Bewegungsrichtung } from "@/api/client";
 import type LadeZaehlung from "@/types/zaehlung/LadeZaehlung";
 import type Laengsverkehr from "@/types/zaehlung/Laengsverkehr";
 
@@ -10,7 +10,7 @@ import KnotenarmComparator from "./KnotenarmComparator";
 export function useFjs() {
   function computeAvailableKnotenarme(
     activeZaehlung: LadeZaehlung
-  ): BearbeiteKnotenarmDTO[] {
+  ): BearbeiteKnotenarmDto[] {
     const knotenarmeByNumber = new Map(
       activeZaehlung.knotenarme.map((kn) => [kn.nummer, kn] as const)
     );

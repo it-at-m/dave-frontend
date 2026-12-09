@@ -1,6 +1,6 @@
 import type {
-  AuswertungMessstelleWithFileDTO,
-  MessstelleAuswertungDTO,
+  AuswertungMessstelleWithFileDto,
+  MessstelleAuswertungDto,
 } from "@/api/client";
 import type MessstelleAuswertungOptions from "@/types/messstelle/auswertung/MessstelleAuswertungOptions";
 
@@ -16,7 +16,7 @@ export default class MessstelleAuswertungService {
     createBackendApiConfiguration(this.ENDPOINT)
   );
 
-  static getAllVisibleMessstellen(): Promise<Array<MessstelleAuswertungDTO>> {
+  static getAllVisibleMessstellen(): Promise<Array<MessstelleAuswertungDto>> {
     return handleOpenApiError(
       this.API.getAllVisibleMessstellenRaw().then((response) =>
         response.raw.json()
@@ -26,12 +26,12 @@ export default class MessstelleAuswertungService {
   }
   static generate(
     options: MessstelleAuswertungOptions
-  ): Promise<AuswertungMessstelleWithFileDTO> {
+  ): Promise<AuswertungMessstelleWithFileDto> {
     const messstelleAuswertungOptionsDTO =
       MessstelleAuswertungOptionsMapper.toBackend(options);
     return handleOpenApiError(
       this.API.getAuswertungMessstelleRaw({
-        messstelleAuswertungOptionsDTO,
+        messstelleAuswertungOptionsDto: messstelleAuswertungOptionsDTO,
       }).then((response) => response.raw.json()),
       "Beim Laden der Auswertung ist ein Fehler aufgetreten."
     );

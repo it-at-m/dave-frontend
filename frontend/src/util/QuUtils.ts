@@ -1,6 +1,6 @@
 // Hilfsfunktion für die Darstellung von Qu-Zählungen
 
-import type { BearbeiteKnotenarmDTO, Himmelsrichtung } from "@/api/client";
+import type { BearbeiteKnotenarmDto, Himmelsrichtung } from "@/api/client";
 import type LadeZaehlung from "@/types/zaehlung/LadeZaehlung";
 import type Querungsverkehr from "@/types/zaehlung/Querungsverkehr";
 
@@ -9,7 +9,7 @@ import KnotenarmComparator from "./KnotenarmComparator";
 export function useQu() {
   function computeAvailableKnotenarme(
     activeZaehlung: LadeZaehlung
-  ): BearbeiteKnotenarmDTO[] {
+  ): BearbeiteKnotenarmDto[] {
     const knotenarmeByNumber = new Map(
       activeZaehlung.knotenarme.map((kn) => [kn.nummer, kn] as const)
     );

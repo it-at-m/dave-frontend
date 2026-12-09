@@ -1,4 +1,4 @@
-import type { BearbeiteKnotenarmDTO } from "@/api/client";
+import type { BearbeiteKnotenarmDto } from "@/api/client";
 
 export default class KnotenarmComparator {
   /**
@@ -8,8 +8,8 @@ export default class KnotenarmComparator {
    * @param b
    */
   public static sortByNumber(
-    a: BearbeiteKnotenarmDTO,
-    b: BearbeiteKnotenarmDTO
+    a: BearbeiteKnotenarmDto,
+    b: BearbeiteKnotenarmDto
   ): number {
     if (a.nummer < b.nummer) {
       return -1;

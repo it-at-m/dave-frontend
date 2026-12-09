@@ -1,4 +1,4 @@
-import type { LadeZaehldatenSteplineDTO } from "@/api/client";
+import type { LadeZaehldatenStepLineDto } from "@/api/client";
 import type MessstelleAuswertungOptions from "@/types/messstelle/auswertung/MessstelleAuswertungOptions";
 
 import { cloneDeep } from "lodash";
@@ -13,7 +13,7 @@ export const useGesamtauswertungStore = defineStore(
     const auswertungMessstelleOptions = ref<MessstelleAuswertungOptions>(
       DefaultObjectCreator.createDefaultMessstelleAuswertungOptions()
     );
-    const zaehldatenMessstellen = ref<LadeZaehldatenSteplineDTO>(
+    const zaehldatenMessstellen = ref<LadeZaehldatenStepLineDto>(
       DefaultObjectCreator.createDefaultLadeZaehldatenSteplineDTO()
     );
 
@@ -29,7 +29,7 @@ export const useGesamtauswertungStore = defineStore(
     ) {
       auswertungMessstelleOptions.value = cloneDeep(payload);
     }
-    function setZaehldatenMessstellen(payload: LadeZaehldatenSteplineDTO) {
+    function setZaehldatenMessstellen(payload: LadeZaehldatenStepLineDto) {
       zaehldatenMessstellen.value = cloneDeep(payload);
     }
     function resetStore() {

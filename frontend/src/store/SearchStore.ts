@@ -1,6 +1,6 @@
 import type {
-  ErhebungsstelleKarteDTO,
-  SearchAndFilterOptionsDTO,
+  ErhebungsstelleKarteDto,
+  SearchAndFilterOptionsDto,
 } from "@/api/client";
 
 import { isEqual } from "lodash";
@@ -10,7 +10,7 @@ import { computed, ref } from "vue";
 import DefaultObjectCreator from "@/util/DefaultObjectCreator";
 
 export const useSearchStore = defineStore("searchStore", () => {
-  const searchResult = ref<Array<ErhebungsstelleKarteDTO>>([]);
+  const searchResult = ref<Array<ErhebungsstelleKarteDto>>([]);
   const lastSearchQuery = ref("");
   const isSearchTriggered = ref(false);
   const searchAndFilterOptions = ref(
@@ -30,13 +30,13 @@ export const useSearchStore = defineStore("searchStore", () => {
     );
   });
 
-  function setSearchResult(payload: Array<ErhebungsstelleKarteDTO>) {
+  function setSearchResult(payload: Array<ErhebungsstelleKarteDto>) {
     searchResult.value = payload;
   }
   function setLastSearchQuery(payload: string) {
     lastSearchQuery.value = payload;
   }
-  function setSearchAndFilterOptions(payload: SearchAndFilterOptionsDTO) {
+  function setSearchAndFilterOptions(payload: SearchAndFilterOptionsDto) {
     searchAndFilterOptions.value = payload;
   }
   function resetSearchAndFilterOptions() {

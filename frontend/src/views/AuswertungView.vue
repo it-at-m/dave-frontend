@@ -93,10 +93,10 @@
 </template>
 <script setup lang="ts">
 import type {
-  AuswertungMessstelleWithFileDTO,
-  LadeZaehldatenSteplineDTO,
-  MessstelleAuswertungDTO,
-  MessstelleAuswertungIdDTO,
+  AuswertungMessstelleWithFileDto,
+  LadeZaehldatenStepLineDto,
+  MessstelleAuswertungDto,
+  MessstelleAuswertungIdDto,
 } from "@/api/client";
 import type MessstelleAuswertungOptions from "@/types/messstelle/auswertung/MessstelleAuswertungOptions";
 
@@ -112,7 +112,7 @@ import {
 import { computed, onMounted, ref, watch } from "vue";
 import { useDisplay } from "vuetify";
 
-import { MessstelleAuswertungOptionsDTOToJSON } from "@/api/client";
+import { MessstelleAuswertungOptionsDtoToJSON } from "@/api/client";
 import { ApiError, Levels } from "@/api/error";
 import GeneratePdfService from "@/api/service/GeneratePdfService";
 import MessstelleAuswertungService from "@/api/service/MessstelleAuswertungService";
@@ -144,11 +144,11 @@ const loadingFile = ref(false);
 const auswertungLoaded = ref(false);
 const chartDataLoading = ref(false);
 const steplineCard = ref<InstanceType<typeof StepLineCard> | null>();
-const allVisibleMessstellen = ref<Array<MessstelleAuswertungDTO>>([]);
+const allVisibleMessstellen = ref<Array<MessstelleAuswertungDto>>([]);
 const pdfReportDialog = ref(false);
 const presetData = ref(false);
 
-const zaehldatenMessstellen = ref<LadeZaehldatenSteplineDTO>(
+const zaehldatenMessstellen = ref<LadeZaehldatenStepLineDto>(
   DefaultObjectCreator.createDefaultLadeZaehldatenSteplineDTO()
 );
 
@@ -309,7 +309,7 @@ function auswertungStarten() {
     auswertungsOptions.value
   );
   MessstelleAuswertungService.generate(auswertungsOptions.value)
-    .then((result: AuswertungMessstelleWithFileDTO) => {
+    .then((result: AuswertungMessstelleWithFileDto) => {
       zaehldatenMessstellen.value = isNil(result.zaehldatenMessstellen)
         ? cloneDeep(
             DefaultObjectCreator.createDefaultLadeZaehldatenSteplineDTO()
@@ -354,7 +354,7 @@ function createPdf() {
   formData.append(
     "options",
     new Blob(
-      [JSON.stringify(MessstelleAuswertungOptionsDTOToJSON(optionsForBackend))],
+      [JSON.stringify(MessstelleAuswertungOptionsDtoToJSON(optionsForBackend))],
       {
         type: "application/json",
       }
@@ -438,7 +438,7 @@ function getFilenameWithOptionalMq(withMq: boolean) {
 }
 
 function getFilenameSingleMessstelle(
-  messstelleAuswertungId: MessstelleAuswertungIdDTO | undefined
+  messstelleAuswertungId: MessstelleAuswertungIdDto | undefined
 ) {
   const filenamePart1 = "Zeitreihe_zur_Messstelle";
   let filenamePart2 = "unbekannt";
@@ -449,7 +449,7 @@ function getFilenameSingleMessstelle(
 }
 
 function getFilenameSingleMessstelleAndMessquerschnitte(
-  messstelleAuswertungId: MessstelleAuswertungIdDTO | undefined
+  messstelleAuswertungId: MessstelleAuswertungIdDto | undefined
 ) {
   const filenamePart1 = getFilenameSingleMessstelle(messstelleAuswertungId);
   if (messstelleAuswertungId) {
@@ -469,7 +469,7 @@ function getFilenameSingleMessstelleAndMessquerschnitte(
 
 function loadAllVisibleMessstellen(): void {
   MessstelleAuswertungService.getAllVisibleMessstellen()
-    .then((messstellen: Array<MessstelleAuswertungDTO>) => {
+    .then((messstellen: Array<MessstelleAuswertungDto>) => {
       allVisibleMessstellen.value = messstellen;
     })
     .catch((error) => {

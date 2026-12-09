@@ -59,7 +59,7 @@
 </template>
 
 <script setup lang="ts">
-import type { DatatableAsset, OptionsDTO, TextAsset } from "@/api/client";
+import type { DatatableAsset, OptionsDto, TextAsset } from "@/api/client";
 
 import { ref, watch } from "vue";
 
@@ -78,7 +78,7 @@ const emits = defineEmits<{
 
 const assetUtil = useAssetUtil();
 
-const asset = ref(assetUtil.createDatatableAsset({} as OptionsDTO, "", ""));
+const asset = ref(assetUtil.createDatatableAsset({} as OptionsDto, "", ""));
 
 /**
  * Um das Bild im Array zu "speichern", wird es als Event an die View geschickt.

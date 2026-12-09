@@ -66,7 +66,7 @@
 </template>
 
 <script setup lang="ts">
-import type { MessstelleAuswertungDTO } from "@/api/client";
+import type { MessstelleAuswertungDto } from "@/api/client";
 import type MessstelleAuswertungOptions from "@/types/messstelle/auswertung/MessstelleAuswertungOptions";
 
 import { head, isEmpty, toArray } from "lodash";
@@ -83,7 +83,7 @@ import { useGesamtauswertungUtils } from "@/util/GesamtauswertungUtils";
 
 interface Props {
   height: string;
-  allVisibleMessstellen: Array<MessstelleAuswertungDTO>;
+  allVisibleMessstellen: Array<MessstelleAuswertungDto>;
   presetData: boolean;
 }
 

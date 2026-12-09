@@ -1,6 +1,6 @@
 import type {
-  FahrzeugOptionsDTO,
-  MessstelleAuswertungIdDTO,
+  FahrzeugOptionsDto,
+  MessstelleAuswertungIdDto,
   TagesTyp,
 } from "@/api/client";
 
@@ -11,8 +11,8 @@ export default interface MessstelleAuswertungOptions {
   tagesTyp: TagesTyp;
   zeitraumCategorie: string; // gibts nicht
   zeitraum: Array<AuswertungsZeitraum>;
-  messstelleAuswertungIds: Array<MessstelleAuswertungIdDTO>; // Set<MessstelleAuswertungIdDTO>
-  fahrzeuge: FahrzeugOptionsDTO; // FahrzeugOptionsDTO
+  messstelleAuswertungIds: Array<MessstelleAuswertungIdDto>; // Set<MessstelleAuswertungIdDto>
+  fahrzeuge: FahrzeugOptionsDto; // FahrzeugOptionsDto
 
   // Nicht fuer das Backend
   verfuegbareVerkehrsarten: Array<string>; // gibts nicht

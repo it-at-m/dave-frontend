@@ -1,4 +1,4 @@
-import type { BearbeiteKnotenarmDTO } from "@/api/client";
+import type { BearbeiteKnotenarmDto } from "@/api/client";
 
 import { describe, expect, it } from "vitest";
 
@@ -33,7 +33,7 @@ describe("StrassennamenUtils", () => {
     const { getStreetLines } = useStrassennameUtils();
     const long = "Marienklausenbrücke";
     const res = getStreetLines(
-      { strassenname: long } as BearbeiteKnotenarmDTO,
+      { strassenname: long } as BearbeiteKnotenarmDto,
       20
     );
     expect(res[0]).toBe("Marienklausenbrücke");
@@ -43,7 +43,7 @@ describe("StrassennamenUtils", () => {
     const { getStreetLines } = useStrassennameUtils();
     const long = "Marienklausenbrücke";
     const res = getStreetLines(
-      { strassenname: long } as BearbeiteKnotenarmDTO,
+      { strassenname: long } as BearbeiteKnotenarmDto,
       17
     );
     expect(res[0]).toBe("Marienklausen-");

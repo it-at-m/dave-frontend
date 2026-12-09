@@ -8,9 +8,9 @@
 
 <script setup lang="ts">
 import type {
-  BearbeiteKnotenarmDTO,
-  LadeBelastungsplanDTO,
-  LeseZaehlstelleDTO,
+  BearbeiteKnotenarmDto,
+  LadeBelastungsplanDto,
+  LeseZaehlstelleDto,
 } from "@/api/client";
 import type LadeVerkehrsbeziehung from "@/types/zaehlung/LadeVerkehrsbeziehung";
 import type LadeZaehlung from "@/types/zaehlung/LadeZaehlung";
@@ -41,7 +41,7 @@ import { useDateUtils } from "@/util/DateUtils";
 import { useVergleichszaehlungenUtils } from "@/util/VergleichszaehlungenUtils";
 
 interface Props {
-  data: LadeBelastungsplanDTO;
+  data: LadeBelastungsplanDto;
   dimension?: string;
 }
 
@@ -105,7 +105,7 @@ const zaehlung = computed<LadeZaehlung>(() => {
   return zaehlstelleStore.getAktiveZaehlung;
 });
 
-const zaehlstelle = computed<LeseZaehlstelleDTO>(() => {
+const zaehlstelle = computed<LeseZaehlstelleDto>(() => {
   return zaehlstelleStore.getZaehlstelleHeader;
 });
 
@@ -214,7 +214,7 @@ function draw() {
     });
 
   // Die Knotenarme werden einzeln in das Diagramm eingefügt
-  let knotenarmeInline = zaehlung.value.knotenarme as BearbeiteKnotenarmDTO[];
+  let knotenarmeInline = zaehlung.value.knotenarme as BearbeiteKnotenarmDto[];
   if (isDifferenzdatendarstellung.value) {
     knotenarmeInline =
       vergleichszaehlungenUtils.mergeKnotenarmeOfVergleichszaehlungen(
@@ -225,7 +225,7 @@ function draw() {
 
   if (knotenarmeInline) {
     let ks = Object.assign(
-      new Array<BearbeiteKnotenarmDTO>(),
+      new Array<BearbeiteKnotenarmDto>(),
       knotenarmeInline
     );
     ks = ks.sort(LadeKnotenarmComperator.sortByNumber).reverse();
@@ -596,7 +596,7 @@ function legendeLinienStaerke() {
  *
  * @param data  Die Anzeigedaten des Belastungsplanes.
  */
-function calcVerkehrsbeziehung(data: LadeBelastungsplanDTO) {
+function calcVerkehrsbeziehung(data: LadeBelastungsplanDto) {
   // alte Daten ggf. leeren
   knotenarme.value.clear();
   verkehrsbeziehungsTypen.value.clear();
@@ -835,7 +835,7 @@ function redraw() {
   });
 }
 
-function isDefaultBelastungsplan(data: any): data is LadeBelastungsplanDTO {
+function isDefaultBelastungsplan(data: any): data is LadeBelastungsplanDto {
   return !!data && data.belastungsplanTyp === BelastungsplanTyp.DEFAULT;
 }
 
@@ -854,7 +854,7 @@ watch(activeTab, (tab: number) => {
  */
 watch(
   () => props.data,
-  (data: LadeBelastungsplanDTO) => {
+  (data: LadeBelastungsplanDto) => {
     if (activeTab.value === 0 && !data.kreisverkehr) {
       redraw();
     }

@@ -1,4 +1,4 @@
-import type { LadeMesswerteDTO, LadeZaehldatumDTO } from "@/api/client";
+import type { LadeMesswerteDto, LadeZaehldatumDto } from "@/api/client";
 
 export default class DataManipulatorUtil {
   private static readonly TIME_VALUE_FOUND_END_OF_DAY: string = "23:59";
@@ -7,7 +7,7 @@ export default class DataManipulatorUtil {
 
   private static readonly TIME_VALUE_TARGET_END_OF_DAY: string = "24:00";
 
-  public static manipulateEndeUhrzeit(zaehldatum: LadeZaehldatumDTO): string {
+  public static manipulateEndeUhrzeit(zaehldatum: LadeZaehldatumDto): string {
     let manipualtedEndeUhrzeit: string;
     if (
       zaehldatum.endeUhrzeit ===
@@ -24,7 +24,7 @@ export default class DataManipulatorUtil {
   }
 
   public static manipulateEndeUhrzeitForMesswerte(
-    zaehldatum: LadeMesswerteDTO
+    zaehldatum: LadeMesswerteDto
   ): string {
     let manipualtedEndeUhrzeit: string;
     if (

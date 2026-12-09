@@ -1,4 +1,4 @@
-import type { CsvDTO, OptionsDTO } from "@/api/client";
+import type { CsvDto, OptionsDto } from "@/api/client";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
 
 import { GenerateCsvControllerApi } from "@/api/client/apis";
@@ -15,12 +15,12 @@ export default class GenerateCsvService {
 
   public static generateCsv(
     zaehlungId: string,
-    options: OptionsDTO
-  ): Promise<CsvDTO> {
+    options: OptionsDto
+  ): Promise<CsvDto> {
     return handleOpenApiError(
       this.API.generateCSVRaw({
         zaehlungId,
-        optionsDTO: options as OptionsDTO,
+        optionsDto: options as OptionsDto,
       }).then((response) => response.raw.json()),
       "Beim Erzeugen der CSV ist ein Fehler aufgetreten."
     );
@@ -28,12 +28,12 @@ export default class GenerateCsvService {
   public static generateCsvMst(
     messstelleId: string,
     options: MessstelleOptions
-  ): Promise<CsvDTO> {
+  ): Promise<CsvDto> {
     const messstelleOptionsDTO = MessstelleOptionsMapper.toBackend(options);
     return handleOpenApiError(
       this.API.generateCSVMessstelleRaw({
         messstelleId,
-        messstelleOptionsDTO,
+        messstelleOptionsDto: messstelleOptionsDTO,
       }).then((response) => response.raw.json()),
       "Beim Erzeugen der CSV ist ein Fehler aufgetreten."
     );

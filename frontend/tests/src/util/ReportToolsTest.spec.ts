@@ -1,4 +1,4 @@
-import type { BearbeiteKnotenarmDTO } from "@/api/client";
+import type { BearbeiteKnotenarmDto } from "@/api/client";
 import type LadeVerkehrsbeziehung from "@/types/zaehlung/LadeVerkehrsbeziehung";
 import type LadeZaehlung from "@/types/zaehlung/LadeZaehlung";
 import type Laengsverkehr from "@/types/zaehlung/Laengsverkehr";
@@ -27,7 +27,7 @@ function createZaehlung(zaehlart: Zaehlart) {
     knotenarme: [
       { nummer: 2, strassenname: "Zweistraße" },
       { nummer: 4, strassenname: "Vierstraße" },
-    ] as BearbeiteKnotenarmDTO[],
+    ] as BearbeiteKnotenarmDto[],
     verkehrsbeziehungen: [] as LadeVerkehrsbeziehung[],
     laengsverkehr: [] as Laengsverkehr[],
     querungsverkehr: [] as Querungsverkehr[],

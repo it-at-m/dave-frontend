@@ -8,7 +8,7 @@
 </template>
 
 <script setup lang="ts">
-import type { LadeZaehldatenHeatmapDTO } from "@/api/client";
+import type { LadeZaehldatenHeatmapDto } from "@/api/client";
 
 import { HeatmapChart } from "echarts/charts";
 import {
@@ -41,7 +41,7 @@ const HEIGHT_PERCENTAGE_SINGLE_ENTRY_Y_AXIS = 6;
 
 provide(THEME_KEY, "default");
 interface Props {
-  zaehldatenHeatmap: LadeZaehldatenHeatmapDTO;
+  zaehldatenHeatmap: LadeZaehldatenHeatmapDto;
 }
 
 const props = defineProps<Props>();
@@ -69,7 +69,7 @@ function formatYAxisLabel(value: any): string {
 }
 
 function checkTwoChartsNeeded(
-  zaehldatenHeatmap: LadeZaehldatenHeatmapDTO
+  zaehldatenHeatmap: LadeZaehldatenHeatmapDto
 ): boolean {
   return (
     (zaehldatenHeatmap.xaxisDataSecondChart?.length ?? 0) > 0 &&
@@ -310,7 +310,7 @@ const options2x4 = computed(() => {
 
 watch(
   () => props.zaehldatenHeatmap,
-  (zaehldatenHeatmap: LadeZaehldatenHeatmapDTO) => {
+  (zaehldatenHeatmap: LadeZaehldatenHeatmapDto) => {
     resetData();
     twoChartsNeeded.value = checkTwoChartsNeeded(zaehldatenHeatmap);
     chartLegend.value = zaehldatenHeatmap.legend;

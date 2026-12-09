@@ -19,7 +19,7 @@
   </v-card>
 </template>
 <script setup lang="ts">
-import type { LadeZaehldatenSteplineDTO } from "@/api/client";
+import type { LadeZaehldatenStepLineDto } from "@/api/client";
 import type { SeriesOption } from "echarts";
 import type { ResizeOpts } from "echarts/core";
 
@@ -28,7 +28,7 @@ import { onMounted, ref } from "vue";
 import StepLineChart from "@/components/zaehlstelle/charts/StepLineChart.vue";
 
 interface Props {
-  zaehldatenStepline: LadeZaehldatenSteplineDTO;
+  zaehldatenStepline: LadeZaehldatenStepLineDto;
   isGesamtAuswertung?: boolean;
 }
 

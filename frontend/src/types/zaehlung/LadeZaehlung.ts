@@ -1,7 +1,7 @@
 import type {
-  BearbeiteKnotenarmDTO,
+  BearbeiteKnotenarmDto,
   Wetter,
-  ZeitauswahlDTO,
+  ZeitauswahlDto,
 } from "@/api/client";
 import type BaseEntity from "@/types/common/BaseEntity";
 import type LadeVerkehrsbeziehung from "@/types/zaehlung/LadeVerkehrsbeziehung";
@@ -38,10 +38,10 @@ export default interface LadeZaehlung extends BaseEntity {
   schulZeiten: string;
   pkwEinheit: string[];
   kategorien: string[];
-  knotenarme: BearbeiteKnotenarmDTO[];
+  knotenarme: BearbeiteKnotenarmDto[];
   laengsverkehr: Laengsverkehr[];
   querungsverkehr: Querungsverkehr[];
   verkehrsbeziehungen: LadeVerkehrsbeziehung[];
   auswaehlbareVerkehrsbeziehungen: Verkehrsbeziehungen;
-  zeitauswahl: ZeitauswahlDTO;
+  zeitauswahl: ZeitauswahlDto;
 }

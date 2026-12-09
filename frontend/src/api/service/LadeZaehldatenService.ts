@@ -1,4 +1,4 @@
-import type { LadeProcessedZaehldatenDTO, OptionsDTO } from "@/api/client";
+import type { LadeProcessedZaehldatenDto, OptionsDto } from "@/api/client";
 
 import { LadeZaehldatenControllerApi } from "@/api/client/apis";
 import createBackendApiConfiguration from "@/api/util/BackendApiConfiguration";
@@ -13,10 +13,10 @@ export default class {
 
   public static async ladeZaehldatenProcessed(
     zaehlungId: string,
-    options: OptionsDTO
-  ): Promise<LadeProcessedZaehldatenDTO> {
+    options: OptionsDto
+  ): Promise<LadeProcessedZaehldatenDto> {
     return handleOpenApiError(
-      this.API.ladeZaehldatenProcessed({ zaehlungId, optionsDTO: options }),
+      this.API.ladeZaehldatenProcessed({ zaehlungId, optionsDto: options }),
       "Beim Laden der aufbereiteten Zähldaten ist ein Fehler aufgetreten."
     );
   }

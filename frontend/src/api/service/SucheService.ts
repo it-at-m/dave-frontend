@@ -1,8 +1,8 @@
 import type {
-  ErhebungsstelleKarteDTO,
-  SearchAndFilterOptionsDTO as GeneratedSearchAndFilterOptionsDTO,
-  SearchAndFilterOptionsDTO,
-  SucheComplexSuggestsDTO,
+  ErhebungsstelleKarteDto,
+  SearchAndFilterOptionsDto as GeneratedSearchAndFilterOptionsDTO,
+  SearchAndFilterOptionsDto,
+  SucheComplexSuggestsDto,
 } from "@/api/client";
 
 import { SucheControllerApi } from "@/api/client/apis";
@@ -18,12 +18,12 @@ export default class SucheService {
 
   static getSuggestions(
     query: string,
-    searchAndFilterOptions: SearchAndFilterOptionsDTO
-  ): Promise<SucheComplexSuggestsDTO> {
+    searchAndFilterOptions: SearchAndFilterOptionsDto
+  ): Promise<SucheComplexSuggestsDto> {
     return handleOpenApiError(
       this.API.suggestDatenportalRaw({
         query,
-        searchAndFilterOptionsDTO:
+        searchAndFilterOptionsDto:
           searchAndFilterOptions as unknown as GeneratedSearchAndFilterOptionsDTO,
       }).then((response) => response.raw.json()),
       "Beim Lesen der Vorschläge ist ein Fehler aufgetreten."
@@ -32,12 +32,12 @@ export default class SucheService {
 
   static searchErhebungsstelle(
     query: string,
-    searchAndFilterOptions: SearchAndFilterOptionsDTO
-  ): Promise<Array<ErhebungsstelleKarteDTO>> {
+    searchAndFilterOptions: SearchAndFilterOptionsDto
+  ): Promise<Array<ErhebungsstelleKarteDto>> {
     return handleOpenApiError(
       this.API.searchErhebungsstellenForKarteDatenportalRaw({
         query,
-        searchAndFilterOptionsDTO:
+        searchAndFilterOptionsDto:
           searchAndFilterOptions as unknown as GeneratedSearchAndFilterOptionsDTO,
       }).then((response) => response.raw.json()),
       "Beim Suchen von Zähl-/Messstellen ist ein Fehler aufgetreten."

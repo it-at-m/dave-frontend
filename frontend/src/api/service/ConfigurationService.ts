@@ -1,4 +1,4 @@
-import type { ConfigurationDTO } from "@/api/client";
+import type { ConfigurationDto } from "@/api/client";
 
 import { ConfigurationControllerApi } from "@/api/client/apis";
 import createBackendApiConfiguration from "@/api/util/BackendApiConfiguration";
@@ -11,7 +11,7 @@ export default class ConfigurationService {
     createBackendApiConfiguration(this.ENDPOINT)
   );
 
-  static getConfiguration(): Promise<ConfigurationDTO> {
+  static getConfiguration(): Promise<ConfigurationDto> {
     return handleOpenApiError(
       this.API.getConfigurationRaw().then((response) => response.raw.json()),
       "Beim Laden der Anwendungskonfiguration ist ein Fehler aufgetreten."

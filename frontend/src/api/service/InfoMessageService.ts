@@ -1,4 +1,4 @@
-import type { InfoMessageDTO } from "@/api/client";
+import type { InfoMessageDto } from "@/api/client";
 
 import { InfoMessageControllerApi } from "@/api/client/apis";
 import createBackendApiConfiguration from "@/api/util/BackendApiConfiguration";
@@ -11,7 +11,7 @@ export default class InfoMessageService {
     createBackendApiConfiguration(this.ENDPOINT)
   );
 
-  static getActiveInfoMessage(): Promise<InfoMessageDTO> {
+  static getActiveInfoMessage(): Promise<InfoMessageDto> {
     return handleOpenApiError(
       this.API.getActiveInfoMessageRaw().then((response) =>
         response.raw.json()

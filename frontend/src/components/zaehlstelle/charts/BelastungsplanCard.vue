@@ -11,14 +11,14 @@
   </v-card>
 </template>
 <script setup lang="ts">
-import type { LadeBelastungsplanDTO } from "@/api/client";
+import type { LadeBelastungsplanDto } from "@/api/client";
 
 import { computed, ref } from "vue";
 
 import BelastungsplanKreisverkehr from "@/components/zaehlstelle/charts/BelastungsplanKreisverkehr.vue";
 
 interface Props {
-  belastungsplanData: LadeBelastungsplanDTO;
+  belastungsplanData: LadeBelastungsplanDto;
   zaehlungId?: string;
   dimension?: string;
 }

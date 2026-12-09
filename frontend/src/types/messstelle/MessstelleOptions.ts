@@ -1,5 +1,5 @@
 import type {
-  FahrzeugOptionsDTO,
+  FahrzeugOptionsDto,
   Rounding,
   ZaehldatenIntervall,
 } from "@/api/client";
@@ -8,7 +8,7 @@ import type StartAndEndDate from "@/types/common/StartAndEndDate";
 export default interface MessstelleOptions {
   zeitraumStartAndEndDate: StartAndEndDate; //
   zeitraum: string[];
-  fahrzeuge: FahrzeugOptionsDTO;
+  fahrzeuge: FahrzeugOptionsDto;
   zeitauswahl: string;
   zeitblock: string;
   tagesTyp: string;

@@ -8,8 +8,8 @@
 
 <script setup lang="ts">
 import type {
-  BearbeiteKnotenarmDTO,
-  LadeBelastungsplanDTO,
+  BearbeiteKnotenarmDto,
+  LadeBelastungsplanDto,
 } from "@/api/client";
 import type LadeVerkehrsbeziehung from "@/types/zaehlung/LadeVerkehrsbeziehung";
 import type LadeZaehlung from "@/types/zaehlung/LadeZaehlung";
@@ -28,7 +28,7 @@ import BerechnungsMatrix from "@/types/zaehlung/BerechnungsMatrix";
 import LadeKnotenarmComperator from "@/types/zaehlung/LadeKnotenarmComperator";
 
 interface Props {
-  data: LadeBelastungsplanDTO;
+  data: LadeBelastungsplanDto;
   dimension?: string;
 }
 
@@ -139,10 +139,10 @@ function draw() {
     });
 
   // Die Knotenarme werden einzeln in das Diagramm eingefügt
-  const knotenarmeInline = zaehlung.value.knotenarme as BearbeiteKnotenarmDTO[];
+  const knotenarmeInline = zaehlung.value.knotenarme as BearbeiteKnotenarmDto[];
   if (knotenarmeInline) {
     let ks = Object.assign(
-      new Array<BearbeiteKnotenarmDTO>(),
+      new Array<BearbeiteKnotenarmDto>(),
       knotenarmeInline
     );
     ks = ks.sort(LadeKnotenarmComperator.sortByNumber).reverse();
@@ -222,7 +222,7 @@ function draw() {
  *
  * @param data  Die Anzeigedaten des Belastungsplanes.
  */
-function calcVerkehrsbeziehungen(data: LadeBelastungsplanDTO) {
+function calcVerkehrsbeziehungen(data: LadeBelastungsplanDto) {
   // alte Daten ggf. leeren
   knotenarme.value.clear();
   verkehrsbeziehungTypen.value.clear();
@@ -448,7 +448,7 @@ function redraw() {
   });
 }
 
-function isDefaultBelastungsplan(data: any): data is LadeBelastungsplanDTO {
+function isDefaultBelastungsplan(data: any): data is LadeBelastungsplanDto {
   return !!data && data.belastungsplanTyp === BelastungsplanTyp.DEFAULT;
 }
 
@@ -458,7 +458,7 @@ function isDefaultBelastungsplan(data: any): data is LadeBelastungsplanDTO {
  */
 watch(
   () => props.data,
-  (data: LadeBelastungsplanDTO) => {
+  (data: LadeBelastungsplanDto) => {
     if (!data.kreisverkehr) {
       redraw();
     }

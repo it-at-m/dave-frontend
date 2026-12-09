@@ -8,7 +8,7 @@
 </template>
 
 <script setup lang="ts">
-import type { LadeBelastungsplanDTO } from "@/api/client";
+import type { LadeBelastungsplanDto } from "@/api/client";
 import type Options from "@/types/zaehlung/Options";
 
 import { GraphChart } from "echarts/charts";
@@ -226,7 +226,7 @@ interface Props {
    *          Index = 1 => VORBEI
    *          Index = 2 => HERAUS
    */
-  data: LadeBelastungsplanDTO;
+  data: LadeBelastungsplanDto;
   // BEARBEITUNG: Wenn du folgende Zeile einkommentierst, werden dir immer die Kreissymbole eingeblendet
   // Zusätzlich die beiden danach folgenden Zeilen auskommentier (Prop und private...)
   // const visibleNodes: boolean[] = [true,true,true,true,true,true,true,true];

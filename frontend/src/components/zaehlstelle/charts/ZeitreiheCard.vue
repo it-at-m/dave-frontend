@@ -20,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-import type { LadeZaehldatenZeitreiheDTO } from "@/api/client";
+import type { LadeZaehldatenZeitreiheDto } from "@/api/client";
 import type Options from "@/types/zaehlung/Options";
 import type { SeriesOption } from "echarts";
 import type { ResizeOpts } from "echarts/core";
@@ -34,7 +34,7 @@ import Fahrzeug from "@/types/enum/Fahrzeug";
 import Zeitauswahl from "@/types/enum/Zeitauswahl";
 
 interface Props {
-  zaehldatenZeitreihe: LadeZaehldatenZeitreiheDTO;
+  zaehldatenZeitreihe: LadeZaehldatenZeitreiheDto;
   isTabZeitreiheActive: boolean;
 }
 
@@ -99,7 +99,7 @@ watch(
 // Zeige die Snackbar-Infomeldung an, wenn Tab Zeitreihe aktiv und Tageswert und Fußverkehr ausgewählt sind und mind. ein Wert null ist (wegen Teilzählung kein Tageswert vorhanden).
 watch(
   () => props.zaehldatenZeitreihe,
-  (zaehldatenZeitreihe: LadeZaehldatenZeitreiheDTO) => {
+  (zaehldatenZeitreihe: LadeZaehldatenZeitreiheDto) => {
     const missingValueMessageContainsVerkehrsbeziehungNotPresent =
       zaehldatenZeitreihe.fehlendeWerteMeldung.some((missingValueMessage) =>
         doesMissingValueMessageContainVerkehrsbeziehungNotPresent(

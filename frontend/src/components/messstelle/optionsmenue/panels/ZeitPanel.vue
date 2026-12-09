@@ -46,7 +46,7 @@
 </template>
 
 <script setup lang="ts">
-import type { AuffaelligeTageDTO } from "@/api/client";
+import type { AuffaelligeTageDto } from "@/api/client";
 import type MessstelleInfoType from "@/types/messstelle/MessstelleInfoType";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
 
@@ -89,7 +89,7 @@ onMounted(() => {
   MessstelleOptionsmenuService.getAuffaelligeTage(
     messstelleInfo.value.mstId
   ).then(
-    (response: AuffaelligeTageDTO) =>
+    (response: AuffaelligeTageDto) =>
       (auffaelligeTage.value =
         response.auffaelligeTage?.map((date) => new Date(date)) ?? [])
   );

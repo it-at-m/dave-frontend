@@ -1,4 +1,4 @@
-import type { LadeProcessedMesswerteDTO } from "@/api/client";
+import type { LadeProcessedMesswerteDto } from "@/api/client";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
 
 import { MesswerteMessquerschnittControllerApi } from "@/api/client/apis";
@@ -16,12 +16,12 @@ export default class LadeMessdatenService {
   public static ladeMessdatenProcessed(
     messstelleId: string,
     options: MessstelleOptions
-  ): Promise<LadeProcessedMesswerteDTO> {
+  ): Promise<LadeProcessedMesswerteDto> {
     const messstelleOptionsDTO = MessstelleOptionsMapper.toBackend(options);
     return handleOpenApiError(
       this.API.ladeMesswerteRaw({
         messstelleId,
-        messstelleOptionsDTO,
+        messstelleOptionsDto: messstelleOptionsDTO,
       }).then((response) => response.raw.json()),
       "Beim Laden der aufbreiteteten Messdaten ist ein Fehler aufgetreten."
     );

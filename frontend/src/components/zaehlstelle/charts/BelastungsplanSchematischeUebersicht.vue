@@ -7,7 +7,7 @@
       !isQuBelastungsplan(data)
     "
     :dimension="dimension"
-    :data="data as LadeBelastungsplanDTO"
+    :data="data as LadeBelastungsplanDto"
     style="position: absolute; opacity: 0; pointer-events: none"
     @print="emitPrint($event)"
   />
@@ -38,10 +38,10 @@
 
 <script setup lang="ts">
 import type {
-  LadeBelastungsplanDTO,
-  LadeBelastungsplanFjsDTO,
-  LadeBelastungsplanQjsDTO,
-  LadeBelastungsplanQuDTO,
+  LadeBelastungsplanDto,
+  LadeBelastungsplanFjsDto,
+  LadeBelastungsplanQjsDto,
+  LadeBelastungsplanQuDto,
 } from "@/api/client";
 import type Options from "@/types/zaehlung/Options";
 
@@ -51,7 +51,7 @@ import BelastungsplanQjsSvgSchematischeUebersicht from "@/components/zaehlstelle
 import BelastungsplanTyp from "@/types/enum/BelastungsplanTyp";
 
 interface Props {
-  data: LadeBelastungsplanDTO;
+  data: LadeBelastungsplanDto;
   dimension?: string;
   options: Options;
   drawSchematischeUebersicht: boolean;
@@ -69,15 +69,15 @@ function emitPrint(event: any) {
   emits("print", event);
 }
 
-function isQjsBelastungsplan(data: any): data is LadeBelastungsplanQjsDTO {
+function isQjsBelastungsplan(data: any): data is LadeBelastungsplanQjsDto {
   return !!data && data.belastungsplanTyp === BelastungsplanTyp.QJS;
 }
 
-function isFjsBelastungsplan(data: any): data is LadeBelastungsplanFjsDTO {
+function isFjsBelastungsplan(data: any): data is LadeBelastungsplanFjsDto {
   return !!data && data.belastungsplanTyp === BelastungsplanTyp.FJS;
 }
 
-function isQuBelastungsplan(data: any): data is LadeBelastungsplanQuDTO {
+function isQuBelastungsplan(data: any): data is LadeBelastungsplanQuDto {
   return !!data && data.belastungsplanTyp === BelastungsplanTyp.QU;
 }
 </script>

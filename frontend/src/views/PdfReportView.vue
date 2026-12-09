@@ -222,7 +222,7 @@ import type {
   DatatableAsset,
   ImageAsset,
   MessstelleDatatableAsset,
-  OptionsDTO,
+  OptionsDto,
   TextAsset,
   ZaehlungskenngroessenAsset,
 } from "@/api/client";
@@ -262,7 +262,7 @@ const headingAsset = ref<HeadingAsset>(
 );
 const textAsset = ref<TextAsset>(assetUtil.createTextAsset(""));
 const datatableAsset = ref<DatatableAsset>(
-  assetUtil.createDatatableAsset({} as OptionsDTO, "", "")
+  assetUtil.createDatatableAsset({} as OptionsDto, "", "")
 );
 
 const assetId = ref(0);

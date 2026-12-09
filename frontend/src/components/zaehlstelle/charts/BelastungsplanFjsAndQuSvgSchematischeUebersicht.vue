@@ -1401,9 +1401,9 @@
 
 <script setup lang="ts">
 import type {
-  BearbeiteKnotenarmDTO,
-  LadeBelastungsplanFjsDTO,
-  LadeBelastungsplanQuDTO,
+  BearbeiteKnotenarmDto,
+  LadeBelastungsplanFjsDto,
+  LadeBelastungsplanQuDto,
 } from "@/api/client";
 import type LadeZaehlung from "@/types/zaehlung/LadeZaehlung";
 import type Laengsverkehr from "@/types/zaehlung/Laengsverkehr";
@@ -1417,7 +1417,7 @@ import { BelastungsplanConstants } from "@/components/zaehlstelle/charts/Belastu
 import { useZaehlstelleStore } from "@/store/ZaehlstelleStore";
 
 interface Props {
-  data: LadeBelastungsplanFjsDTO | LadeBelastungsplanQuDTO;
+  data: LadeBelastungsplanFjsDto | LadeBelastungsplanQuDto;
   dimension: string;
   options: Options;
 }
@@ -1442,7 +1442,7 @@ const activeZaehlung = computed<LadeZaehlung>(() => {
 
 const availableKnotenarme = computed(() => {
   return (activeZaehlung.value.knotenarme ?? []).map(
-    (arm: BearbeiteKnotenarmDTO) => arm.nummer
+    (arm: BearbeiteKnotenarmDto) => arm.nummer
   );
 });
 const hasAvailableKnotenarme = computed(() => {

@@ -1,6 +1,6 @@
 import type {
-  FahrzeugOptionsDTO,
-  MessstelleOptionsDTO,
+  FahrzeugOptionsDto,
+  MessstelleOptionsDto,
   Rounding,
   ZaehldatenIntervall,
 } from "@/api/client";
@@ -17,7 +17,7 @@ export default class MessstelleOptionsMapper {
   static toBackend(frontendData: {
     zeitraumStartAndEndDate: StartAndEndDate;
     zeitraum: string[];
-    fahrzeuge: FahrzeugOptionsDTO;
+    fahrzeuge: FahrzeugOptionsDto;
     zeitauswahl: string;
     zeitblock: string;
     tagesTyp: string;
@@ -31,7 +31,7 @@ export default class MessstelleOptionsMapper {
     blocksumme: boolean;
     tagessumme: boolean;
     spitzenstunde: boolean;
-  }): MessstelleOptionsDTO {
+  }): MessstelleOptionsDto {
     const { startDate, endDate } = frontendData.zeitraumStartAndEndDate;
 
     if (!startDate || !endDate) {

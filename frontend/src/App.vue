@@ -82,9 +82,9 @@
 
 <script setup lang="ts">
 import type {
-  ConfigurationDTO,
-  MessstelleAuswertungDTO,
-  OptionsmenueSettingsDTO,
+  ConfigurationDto,
+  MessstelleAuswertungDto,
+  OptionsmenueSettingsDto,
 } from "@/api/client";
 
 import { ref } from "vue";
@@ -155,19 +155,19 @@ function created() {
       backendVersion.value = "error";
     });
   OptionsmenueSettingsService.getAllOptionsmenueSettingsForMessstellen().then(
-    (optionsmenueSettings: Array<OptionsmenueSettingsDTO>) => {
+    (optionsmenueSettings: Array<OptionsmenueSettingsDto>) => {
       optionsmenueSettingsStore.setOptionsmenueSettingsByIntervallAndFahrzeugklasse(
         optionsmenueSettings
       );
     }
   );
   ConfigurationService.getConfiguration().then(
-    (configuration: ConfigurationDTO) => {
+    (configuration: ConfigurationDto) => {
       configurationStore.setConfiguration(configuration);
     }
   );
   MessstelleAuswertungService.getAllVisibleMessstellen().then(
-    (messstellen: Array<MessstelleAuswertungDTO>) => {
+    (messstellen: Array<MessstelleAuswertungDto>) => {
       showGesamtauswertung.value = messstellen.length > 0;
     }
   );

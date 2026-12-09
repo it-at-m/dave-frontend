@@ -6,8 +6,8 @@
   />
 </template>
 <script setup lang="ts">
-import type { BelastungsplanMessquerschnitteDTO } from "@/api/client";
-import type { LadeBelastungsplanMessquerschnittDataDTO } from "@/api/client/models/LadeBelastungsplanMessquerschnittDataDTO";
+import type { BelastungsplanMessquerschnitteDto } from "@/api/client";
+import type { LadeBelastungsplanMessquerschnittDataDto } from "@/api/client/models/LadeBelastungsplanMessquerschnittDataDto";
 import type { Ref } from "vue";
 
 import * as SVG from "@svgdotjs/svg.js";
@@ -29,7 +29,7 @@ import { useDateUtils } from "@/util/DateUtils";
 import { useEnumUtils } from "@/util/EnumUtils";
 
 interface Props {
-  belastungsplanData: BelastungsplanMessquerschnitteDTO;
+  belastungsplanData: BelastungsplanMessquerschnitteDto;
   dimension?: string;
 }
 const emits = defineEmits<{
@@ -160,7 +160,7 @@ function draw() {
 
 function drawArrowsPointingSouth(
   groupedByDirection: {
-    data: LadeBelastungsplanMessquerschnittDataDTO[];
+    data: LadeBelastungsplanMessquerschnittDataDto[];
     direction: string;
   }[]
 ) {
@@ -209,7 +209,7 @@ function drawArrowsPointingSouth(
 
 function addSumSouthIfNecessary(
   arrayOfDataForDirectionSouth:
-    | { data: LadeBelastungsplanMessquerschnittDataDTO[]; direction: string }
+    | { data: LadeBelastungsplanMessquerschnittDataDto[]; direction: string }
     | undefined
 ) {
   if (
@@ -303,7 +303,7 @@ function drawTotal() {
 
 function drawArrowsPointingNorth(
   groupedByDirection: {
-    data: LadeBelastungsplanMessquerschnittDataDTO[];
+    data: LadeBelastungsplanMessquerschnittDataDto[];
     direction: string;
   }[]
 ) {
@@ -352,7 +352,7 @@ function drawArrowsPointingNorth(
 
 function addSumNorthIfNecessary(
   arrayOfDataForDirectionNorth:
-    | { data: LadeBelastungsplanMessquerschnittDataDTO[]; direction: string }
+    | { data: LadeBelastungsplanMessquerschnittDataDto[]; direction: string }
     | undefined
 ) {
   if (
@@ -831,7 +831,7 @@ function calcLineWidth() {
   );
 }
 
-function calcStrokeSize(mq: LadeBelastungsplanMessquerschnittDataDTO): number {
+function calcStrokeSize(mq: LadeBelastungsplanMessquerschnittDataDto): number {
   const maxLineWidth = 20;
   const mqData = vehiclesPerMq.value.get(mq.mqId);
 

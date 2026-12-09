@@ -1,6 +1,6 @@
 import type {
-  BearbeiteKnotenarmDTO,
-  LadeBelastungsplanDTO,
+  BearbeiteKnotenarmDto,
+  LadeBelastungsplanDto,
 } from "@/api/client";
 import type BelastungsplanKnotenarm from "@/types/zaehlung/BelastungsplanKnotenarm";
 import type BerechnungsMatrix from "@/types/zaehlung/BerechnungsMatrix";
@@ -164,7 +164,7 @@ export function useBelastungsplanMethods() {
    */
   function anzeigeWerte(
     knotenarm: BelastungsplanKnotenarm | undefined,
-    data: LadeBelastungsplanDTO
+    data: LadeBelastungsplanDto
   ) {
     if (knotenarm) {
       knotenarm.is1Filled = data.value1.filled;
@@ -1132,7 +1132,7 @@ export function useBelastungsplanMethods() {
     lineWidth: number,
     line: number
   ) {
-    const ladeKnotenarmWrapper: BearbeiteKnotenarmDTO = {
+    const ladeKnotenarmWrapper: BearbeiteKnotenarmDto = {
       nummer: knotenarm.knotenarmNummer,
       strassenname: knotenarm.strasse,
     };
