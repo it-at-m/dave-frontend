@@ -231,7 +231,7 @@ import type { HeadingAsset } from "@/util/AssetUtil";
 import _ from "lodash";
 import { computed, onMounted, ref, watch } from "vue";
 
-import { BaseAssetTypeEnum } from "@/api/client";
+import { BaseAssetToJSON, BaseAssetTypeEnum } from "@/api/client";
 import GeneratePdfService from "@/api/service/GeneratePdfService";
 import DatatableAssetForm from "@/components/pdfreport/assetforms/DatatableAssetForm.vue";
 import DeleteDialog from "@/components/pdfreport/assetforms/DeleteDialog.vue";
@@ -407,7 +407,7 @@ function generatePdf() {
 
   formData.append(
     "assets",
-    new Blob([JSON.stringify(assets.value)], {
+    new Blob([JSON.stringify(assets.value.map(BaseAssetToJSON))], {
       type: "application/json",
     })
   );
