@@ -1,5 +1,6 @@
 import { computed } from "vue";
 
+import { Zeitblock } from "@/api/client";
 import { useMessstelleStore } from "@/store/MessstelleStore";
 import { useZaehlstelleStore } from "@/store/ZaehlstelleStore";
 import Zeitauswahl from "@/types/enum/Zeitauswahl";
@@ -92,8 +93,10 @@ export function useBelastungsplanAnzeigeUtils() {
       zeitauswahl === Zeitauswahl.SPITZENSTUNDE_RAD ||
       zeitauswahl === Zeitauswahl.SPITZENSTUNDE_FUSS
     ) {
-      const zb = useEnumUtils().toZeitblock(zeitblock);
-      const title = zb ? zeitblockInfo.get(zb)?.title : undefined;
+      const zb = useEnumUtils().toZeitblock(zeitblock) ?? Zeitblock.Zb0024;
+      const title = zeitblockInfo.has(zb)
+        ? zeitblockInfo.get(zb)?.title
+        : zeitblockInfo.get(Zeitblock.Zb0024)?.title;
       zeitauswahlWithZeitblock =
         zeitauswahlWithZeitblock + " (Block " + title + ")";
     }
