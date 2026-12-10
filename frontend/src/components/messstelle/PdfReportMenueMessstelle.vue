@@ -75,8 +75,7 @@
 </template>
 
 <script setup lang="ts">
-import type { BaseAsset } from "@/api/client";
-import type MessstelleInfoType from "@/types/messstelle/MessstelleInfoType";
+import type { BaseAsset, ReadMessstelleInfoDTO } from "@/api/client";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
 
 import { computed, ref } from "vue";
@@ -103,7 +102,7 @@ const messstelleninfo = ref(false);
 const messinfo = ref(false);
 const legende = ref(false);
 
-const messstelle = computed<MessstelleInfoType>(() => {
+const messstelle = computed<ReadMessstelleInfoDTO>(() => {
   return messstelleStore.getMessstelleInfo;
 });
 
@@ -157,7 +156,7 @@ function createMessstelleInfo(): void {
 
   const messquerschnittIds = options.value.messquerschnittIds;
   const messquerschnittInfoDTOS = messstelle.value.messquerschnitte.filter(
-    (value) => messquerschnittIds.includes(value.mqId)
+    (value) => value.mqId && messquerschnittIds.includes(value.mqId)
   );
   if (messquerschnittInfoDTOS.length > 0) {
     let text = "Messquerschnitt(e):<br/>";

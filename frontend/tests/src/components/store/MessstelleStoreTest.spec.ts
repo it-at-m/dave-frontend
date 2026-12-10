@@ -1,5 +1,5 @@
+import type { ReadMessstelleInfoDTO } from "@/api/client";
 import type Messfaehigkeit from "@/types/messstelle/Messfaehigkeit";
-import type MessstelleInfoType from "@/types/messstelle/MessstelleInfoType";
 
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -15,7 +15,7 @@ describe("OptionsmenueSettingsStore.ts", () => {
   it("getMessfaehigkeitenForGivenZeitraum", () => {
     const messstelleStore = useMessstelleStore();
 
-    const messstelleInfo = {} as MessstelleInfoType;
+    const messstelleInfo = {} as ReadMessstelleInfoDTO;
 
     const messfaehigkeit1 = {
       gueltigAb: "2025-02-01",

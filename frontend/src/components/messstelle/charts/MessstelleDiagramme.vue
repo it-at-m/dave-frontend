@@ -163,8 +163,11 @@
   />
 </template>
 <script setup lang="ts">
-import type { CsvDTO, LadeProcessedMesswerteDTO } from "@/api/client";
-import type MessstelleInfoType from "@/types/messstelle/MessstelleInfoType";
+import type {
+  CsvDTO,
+  LadeProcessedMesswerteDTO,
+  ReadMessstelleInfoDTO,
+} from "@/api/client";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
 
 import { cloneDeep } from "lodash";
@@ -337,7 +340,7 @@ function loadData(): void {
   loadProcessedChartData();
 
   if (!messstelleStore.isInHistory) {
-    const messstelle: MessstelleInfoType = messstelleStore.getMessstelleInfo;
+    const messstelle: ReadMessstelleInfoDTO = messstelleStore.getMessstelleInfo;
     historyStore.addHistoryItem(
       new MessstelleHistoryItem(
         messstelle.id,
@@ -356,10 +359,10 @@ function loadProcessedChartData() {
     .then((processedZaehldaten: LadeProcessedMesswerteDTO) => {
       processedMessdatenDTO.value = processedZaehldaten;
       messstelleStore.setIncludedMeasuringDays(
-        processedZaehldaten.includedMeasuringDays
+        processedZaehldaten.includedMeasuringDays ?? 0
       );
       messstelleStore.setRequestedMeasuringDays(
-        processedZaehldaten.requestedMeasuringDays
+        processedZaehldaten.requestedMeasuringDays ?? 0
       );
       setMaxRangeYAchse();
     })

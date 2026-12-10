@@ -414,10 +414,9 @@ import type Options from "@/types/zaehlung/Options";
 import { isEmpty } from "lodash";
 import { computed, onMounted, ref, watch } from "vue";
 
-import { Zaehldauer } from "@/api/client";
+import { Fahrzeug, Zaehldauer } from "@/api/client";
 import PanelHeader from "@/components/common/PanelHeader.vue";
 import { useZaehlstelleStore } from "@/store/ZaehlstelleStore";
-import Fahrzeug from "@/types/enum/Fahrzeug";
 import Zeitauswahl from "@/types/enum/Zeitauswahl";
 import { useGlobalInfoMessage } from "@/util/GlobalInfoMessage";
 import { useZaehlstelleUtils } from "@/util/ZaehlstelleUtils";
@@ -673,23 +672,23 @@ const isDifferenzdatenDarstellung = computed(() => {
  */
 function selectOrDeselectAll() {
   selectOrDeselectAllVmodel.value = !selectOrDeselectAllVmodel.value;
-  if (!isTypeDisabled(Fahrzeug.PKW)) {
+  if (!isTypeDisabled(Fahrzeug.Pkw)) {
     chosenOptionsCopy.value.personenkraftwagen =
       selectOrDeselectAllVmodel.value;
   }
-  if (!isTypeDisabled(Fahrzeug.LKW)) {
+  if (!isTypeDisabled(Fahrzeug.Lkw)) {
     chosenOptionsCopy.value.lastkraftwagen = selectOrDeselectAllVmodel.value;
   }
-  if (!isTypeDisabled(Fahrzeug.LZ)) {
+  if (!isTypeDisabled(Fahrzeug.Lz)) {
     chosenOptionsCopy.value.lastzuege = selectOrDeselectAllVmodel.value;
   }
-  if (!isTypeDisabled(Fahrzeug.BUS)) {
+  if (!isTypeDisabled(Fahrzeug.Bus)) {
     chosenOptionsCopy.value.busse = selectOrDeselectAllVmodel.value;
   }
-  if (!isTypeDisabled(Fahrzeug.KRAD)) {
+  if (!isTypeDisabled(Fahrzeug.Krad)) {
     chosenOptionsCopy.value.kraftraeder = selectOrDeselectAllVmodel.value;
   }
-  if (!isTypeDisabled(Fahrzeug.PKW_EINHEIT)) {
+  if (!isTypeDisabled(Fahrzeug.PkwEinheit)) {
     chosenOptionsCopy.value.pkwEinheiten = selectOrDeselectAllVmodel.value;
   }
 }
@@ -702,31 +701,31 @@ function selectOrDeselectAll() {
 function selectOrDeselectAllVerkehrsarten() {
   selectOrDeselectAllVerkehrsartenVmodel.value =
     !selectOrDeselectAllVerkehrsartenVmodel.value;
-  if (!isTypeDisabled(Fahrzeug.KFZ)) {
+  if (!isTypeDisabled(Fahrzeug.Kfz)) {
     chosenOptionsCopy.value.kraftfahrzeugverkehr =
       selectOrDeselectAllVerkehrsartenVmodel.value;
   }
-  if (!isTypeDisabled(Fahrzeug.SV)) {
+  if (!isTypeDisabled(Fahrzeug.Sv)) {
     chosenOptionsCopy.value.schwerverkehr =
       selectOrDeselectAllVerkehrsartenVmodel.value;
   }
-  if (!isTypeDisabled(Fahrzeug.GV)) {
+  if (!isTypeDisabled(Fahrzeug.Gv)) {
     chosenOptionsCopy.value.gueterverkehr =
       selectOrDeselectAllVerkehrsartenVmodel.value;
   }
-  if (!isTypeDisabled(Fahrzeug.SV_P)) {
+  if (!isTypeDisabled(Fahrzeug.SvP)) {
     chosenOptionsCopy.value.schwerverkehrsanteilProzent =
       selectOrDeselectAllVerkehrsartenVmodel.value;
   }
-  if (!isTypeDisabled(Fahrzeug.GV_P)) {
+  if (!isTypeDisabled(Fahrzeug.GvP)) {
     chosenOptionsCopy.value.gueterverkehrsanteilProzent =
       selectOrDeselectAllVerkehrsartenVmodel.value;
   }
-  if (!isTypeDisabled(Fahrzeug.RAD)) {
+  if (!isTypeDisabled(Fahrzeug.Rad)) {
     chosenOptionsCopy.value.radverkehr =
       selectOrDeselectAllVerkehrsartenVmodel.value;
   }
-  if (!isTypeDisabled(Fahrzeug.FUSS)) {
+  if (!isTypeDisabled(Fahrzeug.Fuss)) {
     chosenOptionsCopy.value.fussverkehr =
       selectOrDeselectAllVerkehrsartenVmodel.value;
   }
@@ -829,19 +828,19 @@ function getCheckboxColor(type: string): string {
 function getIcon(type: string): string {
   let icon = "";
   switch (type) {
-    case Fahrzeug.KFZ: {
+    case Fahrzeug.Kfz: {
       if (chosenOptionsCopy.value.kraftfahrzeugverkehr) {
         icon = `mdi-arrow-decision`;
       }
       break;
     }
-    case Fahrzeug.SV: {
+    case Fahrzeug.Sv: {
       if (chosenOptionsCopy.value.schwerverkehr) {
         icon = `mdi-arrow-decision`;
       }
       break;
     }
-    case Fahrzeug.GV: {
+    case Fahrzeug.Gv: {
       if (chosenOptionsCopy.value.gueterverkehr) {
         icon = `mdi-arrow-decision`;
       }
@@ -893,27 +892,27 @@ function getIcon(type: string): string {
 function calculateSelectOrDeselect() {
   let counter = 0;
   let maxSelectable = 0;
-  if (!isTypeDisabled(Fahrzeug.PKW)) {
+  if (!isTypeDisabled(Fahrzeug.Pkw)) {
     chosenOptionsCopy.value.personenkraftwagen ? counter++ : "";
     maxSelectable++;
   }
-  if (!isTypeDisabled(Fahrzeug.LKW)) {
+  if (!isTypeDisabled(Fahrzeug.Lkw)) {
     chosenOptionsCopy.value.lastkraftwagen ? counter++ : "";
     maxSelectable++;
   }
-  if (!isTypeDisabled(Fahrzeug.LZ)) {
+  if (!isTypeDisabled(Fahrzeug.Lz)) {
     chosenOptionsCopy.value.lastzuege ? counter++ : "";
     maxSelectable++;
   }
-  if (!isTypeDisabled(Fahrzeug.BUS)) {
+  if (!isTypeDisabled(Fahrzeug.Bus)) {
     chosenOptionsCopy.value.busse ? counter++ : "";
     maxSelectable++;
   }
-  if (!isTypeDisabled(Fahrzeug.KRAD)) {
+  if (!isTypeDisabled(Fahrzeug.Krad)) {
     chosenOptionsCopy.value.kraftraeder ? counter++ : "";
     maxSelectable++;
   }
-  if (!isTypeDisabled(Fahrzeug.PKW_EINHEIT)) {
+  if (!isTypeDisabled(Fahrzeug.PkwEinheit)) {
     chosenOptionsCopy.value.pkwEinheiten ? counter++ : "";
     maxSelectable++;
   }
@@ -932,31 +931,31 @@ function calculateSelectOrDeselect() {
 function calculateSelectOrDeselectVerkehrsarten() {
   let counter = 0;
   let maxSelectable = 0;
-  if (!isTypeDisabled(Fahrzeug.KFZ)) {
+  if (!isTypeDisabled(Fahrzeug.Kfz)) {
     chosenOptionsCopy.value.kraftfahrzeugverkehr ? counter++ : "";
     maxSelectable++;
   }
-  if (!isTypeDisabled(Fahrzeug.SV)) {
+  if (!isTypeDisabled(Fahrzeug.Sv)) {
     chosenOptionsCopy.value.schwerverkehr ? counter++ : "";
     maxSelectable++;
   }
-  if (!isTypeDisabled(Fahrzeug.GV)) {
+  if (!isTypeDisabled(Fahrzeug.Gv)) {
     chosenOptionsCopy.value.gueterverkehr ? counter++ : "";
     maxSelectable++;
   }
-  if (!isTypeDisabled(Fahrzeug.SV_P)) {
+  if (!isTypeDisabled(Fahrzeug.SvP)) {
     chosenOptionsCopy.value.schwerverkehrsanteilProzent ? counter++ : "";
     maxSelectable++;
   }
-  if (!isTypeDisabled(Fahrzeug.GV_P)) {
+  if (!isTypeDisabled(Fahrzeug.GvP)) {
     chosenOptionsCopy.value.gueterverkehrsanteilProzent ? counter++ : "";
     maxSelectable++;
   }
-  if (!isTypeDisabled(Fahrzeug.RAD)) {
+  if (!isTypeDisabled(Fahrzeug.Rad)) {
     chosenOptionsCopy.value.radverkehr ? counter++ : "";
     maxSelectable++;
   }
-  if (!isTypeDisabled(Fahrzeug.FUSS)) {
+  if (!isTypeDisabled(Fahrzeug.Fuss)) {
     chosenOptionsCopy.value.fussverkehr ? counter++ : "";
     maxSelectable++;
   }
@@ -989,15 +988,15 @@ function adaptFahrzeugauswahl(options: Options): Options {
     options.fussverkehr = false;
   }
   if (options.zeitauswahl === Zeitauswahl.SPITZENSTUNDE_KFZ) {
-    options.kraftfahrzeugverkehr = !isTypeDisabled(Fahrzeug.KFZ);
-    options.schwerverkehr = !isTypeDisabled(Fahrzeug.SV);
-    options.gueterverkehr = !isTypeDisabled(Fahrzeug.GV);
-    options.schwerverkehrsanteilProzent = !isTypeDisabled(Fahrzeug.SV_P);
-    options.gueterverkehrsanteilProzent = !isTypeDisabled(Fahrzeug.GV_P);
+    options.kraftfahrzeugverkehr = !isTypeDisabled(Fahrzeug.Kfz);
+    options.schwerverkehr = !isTypeDisabled(Fahrzeug.Sv);
+    options.gueterverkehr = !isTypeDisabled(Fahrzeug.Gv);
+    options.schwerverkehrsanteilProzent = !isTypeDisabled(Fahrzeug.SvP);
+    options.gueterverkehrsanteilProzent = !isTypeDisabled(Fahrzeug.GvP);
   } else if (options.zeitauswahl === Zeitauswahl.SPITZENSTUNDE_RAD) {
-    options.radverkehr = !isTypeDisabled(Fahrzeug.RAD);
+    options.radverkehr = !isTypeDisabled(Fahrzeug.Rad);
   } else if (options.zeitauswahl === Zeitauswahl.SPITZENSTUNDE_FUSS) {
-    options.fussverkehr = !isTypeDisabled(Fahrzeug.FUSS);
+    options.fussverkehr = !isTypeDisabled(Fahrzeug.Fuss);
   }
   return options;
 }

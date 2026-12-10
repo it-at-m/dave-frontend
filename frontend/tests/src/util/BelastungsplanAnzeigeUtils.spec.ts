@@ -106,7 +106,7 @@ describe("BelastungsplanAnzeigeUtils - getZeitauswahlAndAdditionalZeitblockWhenS
     expect(computedValue.value).toBe(Zeitauswahl.TAGESWERT);
   });
 
-  it("behandelt unbekannten Zeitblock‑Schlüssel (zeitblockInfo fehlt) und liefert '(Block undefined)'", () => {
+  it("verwendet bei unbekanntem Zeitblock‑Schlüssel den gesamten Tagesblock", () => {
     messstelleFilterOptions.zeitauswahl = Zeitauswahl.SPITZENSTUNDE_KFZ;
     messstelleFilterOptions.zeitblock = "UNKNOWN_KEY";
 
@@ -116,13 +116,12 @@ describe("BelastungsplanAnzeigeUtils - getZeitauswahlAndAdditionalZeitblockWhenS
         typeof computed
       >;
 
-    // Durch optional chaining wird title zu 'undefined', daher ergibt sich der Suffix " (Block undefined)"
     expect(computedValue.value).toBe(
-      `${Zeitauswahl.SPITZENSTUNDE_KFZ} (Block undefined)`
+      `${Zeitauswahl.SPITZENSTUNDE_KFZ} (Block ${zeitblockInfo.get(Zeitblock.Zb0024)?.title})`
     );
   });
 
-  it("behandelt null Zeitblock‑Wert korrekt", () => {
+  it("verwendet bei null Zeitblock‑Wert den gesamten Tagesblock", () => {
     messstelleFilterOptions.zeitauswahl = Zeitauswahl.SPITZENSTUNDE_KFZ;
     messstelleFilterOptions.zeitblock = null;
 
@@ -133,7 +132,7 @@ describe("BelastungsplanAnzeigeUtils - getZeitauswahlAndAdditionalZeitblockWhenS
       >;
 
     expect(computedValue.value).toBe(
-      `${Zeitauswahl.SPITZENSTUNDE_KFZ} (Block undefined)`
+      `${Zeitauswahl.SPITZENSTUNDE_KFZ} (Block ${zeitblockInfo.get(Zeitblock.Zb0024)?.title})`
     );
   });
 

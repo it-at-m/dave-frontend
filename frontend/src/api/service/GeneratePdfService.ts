@@ -1,7 +1,9 @@
 import type {
+  GenerateMessstellePdfOperationRequest,
   GenerateMessstellePdfRequest,
   GeneratePdfAuswertungRequest,
   GeneratePdfReportRequest,
+  GenerateZaehlungPdfOperationRequest,
   GenerateZaehlungPdfRequest,
 } from "@/api/client";
 
@@ -54,8 +56,6 @@ export default class GeneratePdfService {
     return handleOpenApiError(
       (async () => {
         const generateZaehlungPdfRequest: GenerateZaehlungPdfRequest = {
-          fachId: zaehlungId,
-          charttype,
           department: getRequiredFormDataString(data, "department"),
           options: await getRequiredFormDataJson<
             GenerateZaehlungPdfRequest["options"]
@@ -69,8 +69,14 @@ export default class GeneratePdfService {
             "schematischeUebersichtAsBase64Png"
           ),
         };
+        const generateZaehlungPdfOperationRequest: GenerateZaehlungPdfOperationRequest =
+          {
+            fachId: zaehlungId,
+            charttype: charttype,
+            generateZaehlungPdfRequest: generateZaehlungPdfRequest,
+          };
         const response = await this.API.generateZaehlungPdfRaw(
-          generateZaehlungPdfRequest,
+          generateZaehlungPdfOperationRequest,
           { body: data, headers: {} }
         );
         return response.raw.blob();
@@ -87,8 +93,6 @@ export default class GeneratePdfService {
     return handleOpenApiError(
       (async () => {
         const generateMessstellePdfRequest: GenerateMessstellePdfRequest = {
-          fachId: messstelleId,
-          charttype,
           department: getRequiredFormDataString(data, "department"),
           options: await getRequiredFormDataJson<
             GenerateMessstellePdfRequest["options"]
@@ -105,8 +109,14 @@ export default class GeneratePdfService {
             "schematischeUebersichtAsBase64Png"
           ),
         };
+        const generateMessstellePdfOperationRequest: GenerateMessstellePdfOperationRequest =
+          {
+            fachId: messstelleId,
+            charttype: charttype,
+            generateMessstellePdfRequest: generateMessstellePdfRequest,
+          };
         const response = await this.API.generateMessstellePdfRaw(
-          generateMessstellePdfRequest,
+          generateMessstellePdfOperationRequest,
           { body: data, headers: {} }
         );
         return response.raw.blob();
