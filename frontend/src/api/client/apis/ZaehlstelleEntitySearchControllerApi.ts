@@ -14,7 +14,7 @@
 import type { CollectionModelEntityModelZaehlstelleEntity } from "../models/CollectionModelEntityModelZaehlstelleEntity";
 import type { EntityModelZaehlstelleEntity } from "../models/EntityModelZaehlstelleEntity";
 import type { PagedModelEntityModelZaehlstelleEntity } from "../models/PagedModelEntityModelZaehlstelleEntity";
-import type { SearchAndFilterOptionsDTO } from "../models/SearchAndFilterOptionsDTO";
+import type { SearchAndFilterOptionsZaehlstelle } from "../models/SearchAndFilterOptionsZaehlstelle";
 
 import {
   CollectionModelEntityModelZaehlstelleEntityFromJSON,
@@ -29,9 +29,9 @@ import {
   PagedModelEntityModelZaehlstelleEntityToJSON,
 } from "../models/PagedModelEntityModelZaehlstelleEntity";
 import {
-  SearchAndFilterOptionsDTOFromJSON,
-  SearchAndFilterOptionsDTOToJSON,
-} from "../models/SearchAndFilterOptionsDTO";
+  SearchAndFilterOptionsZaehlstelleFromJSON,
+  SearchAndFilterOptionsZaehlstelleToJSON,
+} from "../models/SearchAndFilterOptionsZaehlstelle";
 import * as runtime from "../runtime";
 
 export interface ExecuteSearchZaehlstelleentityGetRequest {
@@ -100,7 +100,30 @@ export interface ExecuteSearchZaehlstelleentityGet8Request {
   /**
    *
    */
-  searchAndFilterOptions?: SearchAndFilterOptionsDTO;
+  searchAndFilterOptions?: SearchAndFilterOptionsZaehlstelle;
+  /**
+   * Zero-based page index (0..N)
+   */
+  page?: number;
+  /**
+   * The size of the page to be returned
+   */
+  size?: number;
+  /**
+   * Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+   */
+  sort?: Array<string>;
+}
+
+export interface ExecuteSearchZaehlstelleentityGet9Request {
+  /**
+   *
+   */
+  query?: string;
+  /**
+   *
+   */
+  searchAndFilterOptions?: SearchAndFilterOptionsZaehlstelle;
   /**
    * Zero-based page index (0..N)
    */
@@ -609,6 +632,77 @@ export class ZaehlstelleEntitySearchControllerApi extends runtime.BaseAPI {
     initOverrides?: RequestInit | runtime.InitOverrideFunction
   ): Promise<PagedModelEntityModelZaehlstelleEntity> {
     const response = await this.executeSearchZaehlstelleentityGet8Raw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
+  }
+
+  /**
+   * Creates request options for executeSearchZaehlstelleentityGet9 without sending the request
+   */
+  async executeSearchZaehlstelleentityGet9RequestOpts(
+    requestParameters: ExecuteSearchZaehlstelleentityGet9Request
+  ): Promise<runtime.RequestOpts> {
+    const queryParameters: any = {};
+
+    if (requestParameters["query"] != null) {
+      queryParameters["query"] = requestParameters["query"];
+    }
+
+    if (requestParameters["searchAndFilterOptions"] != null) {
+      queryParameters["searchAndFilterOptions"] =
+        requestParameters["searchAndFilterOptions"];
+    }
+
+    if (requestParameters["page"] != null) {
+      queryParameters["page"] = requestParameters["page"];
+    }
+
+    if (requestParameters["size"] != null) {
+      queryParameters["size"] = requestParameters["size"];
+    }
+
+    if (requestParameters["sort"] != null) {
+      queryParameters["sort"] = requestParameters["sort"];
+    }
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    let urlPath = `/zaehlstelleEntities/search/suggestSearchWithMatchingZaehlungen`;
+
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters,
+    };
+  }
+
+  /**
+   */
+  async executeSearchZaehlstelleentityGet9Raw(
+    requestParameters: ExecuteSearchZaehlstelleentityGet9Request,
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<runtime.ApiResponse<PagedModelEntityModelZaehlstelleEntity>> {
+    const requestOptions =
+      await this.executeSearchZaehlstelleentityGet9RequestOpts(
+        requestParameters
+      );
+    const response = await this.request(requestOptions, initOverrides);
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      PagedModelEntityModelZaehlstelleEntityFromJSON(jsonValue)
+    );
+  }
+
+  /**
+   */
+  async executeSearchZaehlstelleentityGet9(
+    requestParameters: ExecuteSearchZaehlstelleentityGet9Request = {},
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<PagedModelEntityModelZaehlstelleEntity> {
+    const response = await this.executeSearchZaehlstelleentityGet9Raw(
       requestParameters,
       initOverrides
     );

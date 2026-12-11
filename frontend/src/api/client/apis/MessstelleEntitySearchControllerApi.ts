@@ -14,7 +14,7 @@
 import type { CollectionModelEntityModelMessstelleEntity } from "../models/CollectionModelEntityModelMessstelleEntity";
 import type { EntityModelMessstelleEntity } from "../models/EntityModelMessstelleEntity";
 import type { PagedModelEntityModelMessstelleEntity } from "../models/PagedModelEntityModelMessstelleEntity";
-import type { SearchAndFilterOptionsDTO } from "../models/SearchAndFilterOptionsDTO";
+import type { SearchAndFilterOptionsMessstelle } from "../models/SearchAndFilterOptionsMessstelle";
 
 import {
   CollectionModelEntityModelMessstelleEntityFromJSON,
@@ -29,9 +29,9 @@ import {
   PagedModelEntityModelMessstelleEntityToJSON,
 } from "../models/PagedModelEntityModelMessstelleEntity";
 import {
-  SearchAndFilterOptionsDTOFromJSON,
-  SearchAndFilterOptionsDTOToJSON,
-} from "../models/SearchAndFilterOptionsDTO";
+  SearchAndFilterOptionsMessstelleFromJSON,
+  SearchAndFilterOptionsMessstelleToJSON,
+} from "../models/SearchAndFilterOptionsMessstelle";
 import * as runtime from "../runtime";
 
 export interface ExecuteSearchMessstelleentityGet1Request {
@@ -49,7 +49,7 @@ export interface ExecuteSearchMessstelleentityGet2Request {
   /**
    *
    */
-  searchAndFilterOptions?: SearchAndFilterOptionsDTO;
+  searchAndFilterOptions?: SearchAndFilterOptionsMessstelle;
   /**
    * Zero-based page index (0..N)
    */

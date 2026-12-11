@@ -12,16 +12,15 @@
  * Do not edit the class manually.
  */
 
-import type { Completion } from "./Completion";
 import type { Link } from "./Link";
 
-import { mapValues } from "../runtime";
 import {
-  CompletionFromJSON,
-  CompletionFromJSONTyped,
-  CompletionToJSON,
-  CompletionToJSONTyped,
-} from "./Completion";
+  mapValues,
+  parseDate,
+  parseDateTime,
+  serializeDate,
+  serializeDateTime,
+} from "../runtime";
 import {
   LinkFromJSON,
   LinkFromJSONTyped,
@@ -42,6 +41,14 @@ export interface EntityModelCustomSuggest {
   /**
    *
    */
+  createdTime?: Date;
+  /**
+   *
+   */
+  version?: number;
+  /**
+   *
+   */
   name?: string;
   /**
    *
@@ -50,7 +57,11 @@ export interface EntityModelCustomSuggest {
   /**
    *
    */
-  suggest?: Completion;
+  suggest?: string;
+  /**
+   *
+   */
+  entityVersion?: number;
   /**
    *
    */
@@ -81,10 +92,16 @@ export function EntityModelCustomSuggestFromJSONTyped(
   }
   return {
     id: json["id"] == null ? undefined : json["id"],
+    createdTime:
+      json["createdTime"] == null
+        ? undefined
+        : parseDateTime(json["createdTime"]),
+    version: json["version"] == null ? undefined : json["version"],
     name: json["name"] == null ? undefined : json["name"],
     fkid: json["fkid"] == null ? undefined : json["fkid"],
-    suggest:
-      json["suggest"] == null ? undefined : CompletionFromJSON(json["suggest"]),
+    suggest: json["suggest"] == null ? undefined : json["suggest"],
+    entityVersion:
+      json["entityVersion"] == null ? undefined : json["entityVersion"],
     links:
       json["_links"] == null
         ? undefined
@@ -108,9 +125,15 @@ export function EntityModelCustomSuggestToJSONTyped(
 
   return {
     id: value["id"],
+    createdTime:
+      value["createdTime"] == null
+        ? value["createdTime"]
+        : serializeDateTime(value["createdTime"]),
+    version: value["version"],
     name: value["name"],
     fkid: value["fkid"],
-    suggest: CompletionToJSON(value["suggest"]),
+    suggest: value["suggest"],
+    entityVersion: value["entityVersion"],
     _links:
       value["links"] == null
         ? undefined

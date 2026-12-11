@@ -344,9 +344,9 @@
                     />
 
                     <v-select
-                      v-model="searchAndFilterOptions.tagesTypen"
+                      v-model="searchAndFilterOptions.tagesTyp"
                       :items="tagesTypItems"
-                      label="Tagestypen"
+                      label="Tagestyp"
                       :disabled="!searchAndFilterOptions.searchInMessstellen"
                       hide-details
                       clearable

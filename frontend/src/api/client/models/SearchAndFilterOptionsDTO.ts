@@ -122,10 +122,6 @@ export interface SearchAndFilterOptionsDTO {
    *
    */
   fahrzeugklassen?: Array<Fahrzeugklasse>;
-  /**
-   *
-   */
-  messstelleVerkehrsart: Array<Verkehrsart>;
 }
 
 /**
@@ -147,11 +143,6 @@ export function instanceOfSearchAndFilterOptionsDTO(
   if (!("kreisverkehr" in value) || value["kreisverkehr"] === undefined)
     return false;
   if (!("sonderzaehlung" in value) || value["sonderzaehlung"] === undefined)
-    return false;
-  if (
-    !("messstelleVerkehrsart" in value) ||
-    value["messstelleVerkehrsart"] === undefined
-  )
     return false;
   return true;
 }
@@ -210,9 +201,6 @@ export function SearchAndFilterOptionsDTOFromJSONTyped(
       json["fahrzeugklassen"] == null
         ? undefined
         : (json["fahrzeugklassen"] as Array<any>).map(FahrzeugklasseFromJSON),
-    messstelleVerkehrsart: (json["messstelleVerkehrsart"] as Array<any>).map(
-      VerkehrsartFromJSON
-    ),
   };
 }
 
@@ -267,8 +255,5 @@ export function SearchAndFilterOptionsDTOToJSONTyped(
       value["fahrzeugklassen"] == null
         ? undefined
         : (value["fahrzeugklassen"] as Array<any>).map(FahrzeugklasseToJSON),
-    messstelleVerkehrsart: (value["messstelleVerkehrsart"] as Array<any>).map(
-      VerkehrsartToJSON
-    ),
   };
 }
