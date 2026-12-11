@@ -16,8 +16,7 @@ import type { BearbeiteKnotenarmDTO } from "./BearbeiteKnotenarmDTO";
 import type { BearbeiteLaengsverkehrDTO } from "./BearbeiteLaengsverkehrDTO";
 import type { BearbeiteQuerungsverkehrDTO } from "./BearbeiteQuerungsverkehrDTO";
 import type { BearbeiteVerkehrsbeziehungDTO } from "./BearbeiteVerkehrsbeziehungDTO";
-import type { Fahrzeug } from "./Fahrzeug";
-import type { GeoPoint } from "./GeoPoint";
+import type { GeoPointDTOAdapter } from "./GeoPointDTOAdapter";
 import type { PkwEinheitDTO } from "./PkwEinheitDTO";
 
 import {
@@ -52,17 +51,11 @@ import {
   BearbeiteVerkehrsbeziehungDTOToJSONTyped,
 } from "./BearbeiteVerkehrsbeziehungDTO";
 import {
-  FahrzeugFromJSON,
-  FahrzeugFromJSONTyped,
-  FahrzeugToJSON,
-  FahrzeugToJSONTyped,
-} from "./Fahrzeug";
-import {
-  GeoPointFromJSON,
-  GeoPointFromJSONTyped,
-  GeoPointToJSON,
-  GeoPointToJSONTyped,
-} from "./GeoPoint";
+  GeoPointDTOAdapterFromJSON,
+  GeoPointDTOAdapterFromJSONTyped,
+  GeoPointDTOAdapterToJSON,
+  GeoPointDTOAdapterToJSONTyped,
+} from "./GeoPointDTOAdapter";
 import {
   PkwEinheitDTOFromJSON,
   PkwEinheitDTOFromJSONTyped,
@@ -91,7 +84,7 @@ export interface BearbeiteZaehlungDTO {
   /**
    *
    */
-  punkt?: GeoPoint;
+  punkt?: GeoPointDTOAdapter;
   /**
    *
    */
@@ -135,7 +128,7 @@ export interface BearbeiteZaehlungDTO {
   /**
    *
    */
-  kategorien?: Array<Fahrzeug>;
+  kategorien?: Set<BearbeiteZaehlungDTOKategorienEnum>;
   /**
    *
    */
@@ -207,6 +200,27 @@ export interface BearbeiteZaehlungDTO {
 }
 
 /**
+ * @export
+ */
+export const BearbeiteZaehlungDTOKategorienEnum = {
+  Kfz: "KFZ",
+  Sv: "SV",
+  Gv: "GV",
+  SvP: "SV_P",
+  GvP: "GV_P",
+  Pkw: "PKW",
+  Lkw: "LKW",
+  Lz: "LZ",
+  Bus: "BUS",
+  Krad: "KRAD",
+  Rad: "RAD",
+  Fuss: "FUSS",
+  PkwEinheit: "PKW_EINHEIT",
+} as const;
+export type BearbeiteZaehlungDTOKategorienEnum =
+  (typeof BearbeiteZaehlungDTOKategorienEnum)[keyof typeof BearbeiteZaehlungDTOKategorienEnum];
+
+/**
  * Check if a given object implements the BearbeiteZaehlungDTO interface.
  */
 export function instanceOfBearbeiteZaehlungDTO(
@@ -243,7 +257,10 @@ export function BearbeiteZaehlungDTOFromJSONTyped(
     id: json["id"] == null ? undefined : json["id"],
     datum: json["datum"] == null ? undefined : parseDate(json["datum"]),
     zaehlart: json["zaehlart"] == null ? undefined : json["zaehlart"],
-    punkt: json["punkt"] == null ? undefined : GeoPointFromJSON(json["punkt"]),
+    punkt:
+      json["punkt"] == null
+        ? undefined
+        : GeoPointDTOAdapterFromJSON(json["punkt"]),
     lat: json["lat"],
     lng: json["lng"],
     tagesTyp: json["tagesTyp"] == null ? undefined : json["tagesTyp"],
@@ -257,9 +274,7 @@ export function BearbeiteZaehlungDTOFromJSONTyped(
     sonderzaehlung: json["sonderzaehlung"],
     kreisverkehr: json["kreisverkehr"],
     kategorien:
-      json["kategorien"] == null
-        ? undefined
-        : (json["kategorien"] as Array<any>).map(FahrzeugFromJSON),
+      json["kategorien"] == null ? undefined : new Set(json["kategorien"]),
     zaehlsituation:
       json["zaehlsituation"] == null ? undefined : json["zaehlsituation"],
     zaehlsituationErweitert:
@@ -326,7 +341,7 @@ export function BearbeiteZaehlungDTOToJSONTyped(
     datum:
       value["datum"] == null ? value["datum"] : serializeDate(value["datum"]),
     zaehlart: value["zaehlart"],
-    punkt: GeoPointToJSON(value["punkt"]),
+    punkt: GeoPointDTOAdapterToJSON(value["punkt"]),
     lat: value["lat"],
     lng: value["lng"],
     tagesTyp: value["tagesTyp"],
@@ -340,7 +355,7 @@ export function BearbeiteZaehlungDTOToJSONTyped(
     kategorien:
       value["kategorien"] == null
         ? undefined
-        : (value["kategorien"] as Array<any>).map(FahrzeugToJSON),
+        : Array.from(value["kategorien"] as Set<any>),
     zaehlsituation: value["zaehlsituation"],
     zaehlsituationErweitert: value["zaehlsituationErweitert"],
     zaehlIntervall: value["zaehlIntervall"],

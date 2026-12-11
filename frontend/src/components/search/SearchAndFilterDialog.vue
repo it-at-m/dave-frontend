@@ -344,11 +344,10 @@
                     />
 
                     <v-select
-                      v-model="searchAndFilterOptions.tagesTypen"
+                      v-model="searchAndFilterOptions.tagesTyp"
                       :items="tagesTypItems"
-                      label="Tagestypen"
+                      label="Tagestyp"
                       :disabled="!searchAndFilterOptions.searchInMessstellen"
-                      multiple
                       hide-details
                       clearable
                       chips
@@ -395,19 +394,17 @@ import type {
   SucheZaehlstelleSuggestDTO,
   SucheZaehlungSuggestDTO,
 } from "@/api/client";
-import type KeyVal from "@/types/common/KeyVal";
 
 import { cloneDeep, isEqual, isNil } from "lodash";
 import { computed, ref, useTemplateRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useDisplay } from "vuetify";
 
-import { Fahrzeugklasse, TagesTyp, Verkehrsart } from "@/api/client";
+import { Fahrzeugklasse, Verkehrsart } from "@/api/client";
 import SucheService from "@/api/service/SucheService";
 import { useMapOptionsStore } from "@/store/MapOptionsStore";
 import { useSearchStore } from "@/store/SearchStore";
 import { useSnackbarStore } from "@/store/SnackbarStore";
-import tagesTypText from "@/types/enum/TagesTypText";
 import { wetterDropDown } from "@/types/enum/WetterText";
 import { zaehlartenDropDown } from "@/types/enum/ZaehlartText";
 import { zaehldauerDropDown } from "@/types/enum/ZaehldauerText";
@@ -486,18 +483,18 @@ const fahrzeugklassenItems = [
 const jahreszeitItems = ["Frühling", "Sommer", "Herbst", "Winter"];
 
 const monatItems = [
-  { title: "Jan", value: 1 },
-  { title: "Feb", value: 2 },
-  { title: "Mär", value: 3 },
-  { title: "Apr", value: 4 },
-  { title: "Mai", value: 5 },
-  { title: "Jun", value: 6 },
-  { title: "Jul", value: 7 },
-  { title: "Aug", value: 8 },
-  { title: "Sep", value: 9 },
-  { title: "Okt", value: 10 },
-  { title: "Nov", value: 11 },
-  { title: "Dez", value: 12 },
+  { title: "Jan", value: "Januar" },
+  { title: "Feb", value: "Februar" },
+  { title: "Mär", value: "März" },
+  { title: "Apr", value: "April" },
+  { title: "Mai", value: "Mai" },
+  { title: "Jun", value: "Juni" },
+  { title: "Jul", value: "Juli" },
+  { title: "Aug", value: "August" },
+  { title: "Sep", value: "September" },
+  { title: "Okt", value: "Oktober" },
+  { title: "Nov", value: "November" },
+  { title: "Dez", value: "Dezember" },
 ];
 
 // TODO (FV-714): create dynamically
@@ -544,18 +541,7 @@ const formattedRange = computed(() => {
   return start === end ? start : `${start} – ${end}`;
 });
 
-const tagesTypItems = computed(() => {
-  const tagestypen: Array<KeyVal> = [];
-  tagesTypText.forEach((value, key) => {
-    if (key !== TagesTyp.Unspecified) {
-      tagestypen.push({
-        title: value,
-        value: key,
-      });
-    }
-  });
-  return tagestypen;
-});
+const tagesTypItems = ["Werktag", "Wochenende"];
 
 let searchDebounceTimer: ReturnType<typeof setTimeout> | null = null;
 const DEBOUNCE_MS = 500;

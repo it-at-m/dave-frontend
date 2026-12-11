@@ -27,12 +27,27 @@ export interface UpdateStatusDTO {
   /**
    *
    */
-  status?: string;
+  status?: UpdateStatusDTOStatusEnum;
   /**
    *
    */
   dienstleisterkennung?: string;
 }
+
+/**
+ * @export
+ */
+export const UpdateStatusDTOStatusEnum = {
+  Created: "CREATED",
+  Instructed: "INSTRUCTED",
+  Counting: "COUNTING",
+  Accomplished: "ACCOMPLISHED",
+  Correction: "CORRECTION",
+  Active: "ACTIVE",
+  Inactive: "INACTIVE",
+} as const;
+export type UpdateStatusDTOStatusEnum =
+  (typeof UpdateStatusDTOStatusEnum)[keyof typeof UpdateStatusDTOStatusEnum];
 
 /**
  * Check if a given object implements the UpdateStatusDTO interface.
