@@ -68,7 +68,7 @@ import { useDateUtils } from "@/util/DateUtils";
 import DefaultObjectCreator from "@/util/DefaultObjectCreator";
 
 const messstelle = ref<ReadMessstelleInfoDto>(
-  DefaultObjectCreator.createDefaultReadMessstelleInfoDTO()
+  DefaultObjectCreator.createDefaultReadMessstelleInfoDto()
 );
 const display = useDisplay();
 const messstelleStore = useMessstelleStore();

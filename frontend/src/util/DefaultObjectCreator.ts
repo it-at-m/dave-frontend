@@ -76,7 +76,7 @@ export default class DefaultObjectCreator {
     };
   }
 
-  public static createDefaultReadMessstelleInfoDTO(): ReadMessstelleInfoDto {
+  public static createDefaultReadMessstelleInfoDto(): ReadMessstelleInfoDto {
     return {
       id: "",
       mstId: "",
@@ -163,7 +163,7 @@ export default class DefaultObjectCreator {
     };
   }
 
-  public static createDefaultZaehlstelleHeaderDTO(): LeseZaehlstelleDto {
+  public static createDefaultZaehlstelleHeaderDto(): LeseZaehlstelleDto {
     return {
       id: "",
       nummer: "",
@@ -276,7 +276,7 @@ export default class DefaultObjectCreator {
     };
   }
 
-  public static createDefaultMessfaehigkeitDTO(): Messfaehigkeit {
+  public static createDefaultMessfaehigkeitDto(): Messfaehigkeit {
     return {
       fahrzeugklasse: Fahrzeugklasse.AchtPlusEins,
       gueltigAb: "",
@@ -285,7 +285,7 @@ export default class DefaultObjectCreator {
     } as Messfaehigkeit;
   }
 
-  public static createDefaultBelastungsplanMessquerschnitteDTO(): BelastungsplanMessquerschnitteDto {
+  public static createDefaultBelastungsplanMessquerschnitteDto(): BelastungsplanMessquerschnitteDto {
     return {
       ladeBelastungsplanMessquerschnittDataDTOList: [],
       strassenname: "",
@@ -302,7 +302,7 @@ export default class DefaultObjectCreator {
     } as BelastungsplanMessquerschnitteDto;
   }
 
-  public static createDefaultLadeZaehldatenSteplineDTO(): LadeZaehldatenStepLineDto {
+  public static createDefaultLadeZaehldatenStepLineDto(): LadeZaehldatenStepLineDto {
     return {
       legend: [],
       rangeMax: 0,
@@ -312,7 +312,7 @@ export default class DefaultObjectCreator {
     } as LadeZaehldatenStepLineDto;
   }
 
-  public static createDefaultLadeZaehldatenHeatmapDTO(): LadeZaehldatenHeatmapDto {
+  public static createDefaultLadeZaehldatenHeatmapDto(): LadeZaehldatenHeatmapDto {
     return {
       legend: [],
       rangeMin: 0,
@@ -322,7 +322,7 @@ export default class DefaultObjectCreator {
     } as LadeZaehldatenHeatmapDto;
   }
 
-  public static createDefaultSearchAndFilterOptionsDTO(): SearchAndFilterOptionsDto {
+  public static createDefaultSearchAndFilterOptionsDto(): SearchAndFilterOptionsDto {
     return {
       searchInZaehlstellen: true,
       searchInMessstellen: true,
@@ -343,20 +343,20 @@ export default class DefaultObjectCreator {
     } as SearchAndFilterOptionsDto;
   }
 
-  public static createDefaultConfigurationDTO(): ConfigurationDto {
+  public static createDefaultConfigurationDto(): ConfigurationDto {
     return {
-      zaehlstelle: this.createDefaultZaehlstelleConfigurationDTO(),
-      tenant: this.createDefaultTenantConfigurationDTO(),
+      zaehlstelle: this.createDefaultZaehlstelleConfigurationDto(),
+      tenant: this.createDefaultTenantConfigurationDto(),
     };
   }
 
-  public static createDefaultZaehlstelleConfigurationDTO(): ZaehlstelleConfigurationDto {
+  public static createDefaultZaehlstelleConfigurationDto(): ZaehlstelleConfigurationDto {
     return {
       automaticNumberAssignment: true,
     };
   }
 
-  public static createDefaultMapConfigurationDTO(): MapConfigurationDto {
+  public static createDefaultMapConfigurationDto(): MapConfigurationDto {
     return {
       // München Zentrum
       lat: "48.137227",
@@ -367,25 +367,25 @@ export default class DefaultObjectCreator {
     };
   }
 
-  public static createDefaultLadeZaehldatenTableDTO(): LadeZaehldatenTableDto {
+  public static createDefaultLadeZaehldatenTableDto(): LadeZaehldatenTableDto {
     return { zaehldaten: [] } as LadeZaehldatenTableDto;
   }
 
-  public static createDefaultTenantConfigurationDTO(): TenantConfigurationDto {
+  public static createDefaultTenantConfigurationDto(): TenantConfigurationDto {
     return {
       datenportalHeader: "Datenportal",
-      mapConfiguration: this.createDefaultMapConfigurationDTO(),
+      mapConfiguration: this.createDefaultMapConfigurationDto(),
     };
   }
 
-  public static createDefaultLadeProcessedMessdatenDTO(): LadeProcessedMesswerteDto {
+  public static createDefaultLadeProcessedMessdatenDto(): LadeProcessedMesswerteDto {
     return {
       zaehldatenTable:
-        this.createDefaultLadeZaehldatenTableDTO() as unknown as LadeMesswerteListenausgabeDto,
-      zaehldatenStepline: this.createDefaultLadeZaehldatenSteplineDTO(),
-      zaehldatenHeatmap: this.createDefaultLadeZaehldatenHeatmapDTO(),
+        this.createDefaultLadeZaehldatenTableDto() as unknown as LadeMesswerteListenausgabeDto,
+      zaehldatenStepline: this.createDefaultLadeZaehldatenStepLineDto(),
+      zaehldatenHeatmap: this.createDefaultLadeZaehldatenHeatmapDto(),
       belastungsplanMessquerschnitte:
-        this.createDefaultBelastungsplanMessquerschnitteDTO(),
+        this.createDefaultBelastungsplanMessquerschnitteDto(),
       requestedMeasuringDays: -1,
       includedMeasuringDays: -1,
       tagesTyp: TagesTyp.Unspecified,

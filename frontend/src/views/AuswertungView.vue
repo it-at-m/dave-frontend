@@ -149,7 +149,7 @@ const pdfReportDialog = ref(false);
 const presetData = ref(false);
 
 const zaehldatenMessstellen = ref<LadeZaehldatenStepLineDto>(
-  DefaultObjectCreator.createDefaultLadeZaehldatenSteplineDTO()
+  DefaultObjectCreator.createDefaultLadeZaehldatenStepLineDto()
 );
 
 const auswertungsOptions = ref<MessstelleAuswertungOptions>(
@@ -185,7 +185,7 @@ function resetChart() {
     )
   ) {
     zaehldatenMessstellen.value =
-      DefaultObjectCreator.createDefaultLadeZaehldatenSteplineDTO();
+      DefaultObjectCreator.createDefaultLadeZaehldatenStepLineDto();
     auswertungLoaded.value = false;
   }
 }
@@ -297,7 +297,7 @@ function resetAuswertungsOptions() {
     auswertungsOptions.value
   );
   zaehldatenMessstellen.value =
-    DefaultObjectCreator.createDefaultLadeZaehldatenSteplineDTO();
+    DefaultObjectCreator.createDefaultLadeZaehldatenStepLineDto();
   gesamtauswertungStore.setZaehldatenMessstellen(zaehldatenMessstellen.value);
   presetData.value = false;
   auswertungLoaded.value = false;
@@ -312,7 +312,7 @@ function auswertungStarten() {
     .then((result: AuswertungMessstelleWithFileDto) => {
       zaehldatenMessstellen.value = isNil(result.zaehldatenMessstellen)
         ? cloneDeep(
-            DefaultObjectCreator.createDefaultLadeZaehldatenSteplineDTO()
+            DefaultObjectCreator.createDefaultLadeZaehldatenStepLineDto()
           )
         : cloneDeep(result.zaehldatenMessstellen);
       const filename = `Gesamtauswertung_${new Date().toISOString().split("T")[0]}.ods`;
@@ -327,7 +327,7 @@ function auswertungStarten() {
       chartDataLoading.value = false;
       if (!showDiagram.value) {
         zaehldatenMessstellen.value =
-          DefaultObjectCreator.createDefaultLadeZaehldatenSteplineDTO();
+          DefaultObjectCreator.createDefaultLadeZaehldatenStepLineDto();
       }
       gesamtauswertungStore.setZaehldatenMessstellen(
         zaehldatenMessstellen.value

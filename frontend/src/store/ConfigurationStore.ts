@@ -7,7 +7,7 @@ import DefaultObjectCreator from "@/util/DefaultObjectCreator";
 
 export const useConfigurationStore = defineStore("configurationStore", () => {
   const configuration = ref<ConfigurationDto>(
-    DefaultObjectCreator.createDefaultConfigurationDTO()
+    DefaultObjectCreator.createDefaultConfigurationDto()
   );
 
   const getZaehlstelleConfiguration = computed(

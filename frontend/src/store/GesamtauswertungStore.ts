@@ -14,7 +14,7 @@ export const useGesamtauswertungStore = defineStore(
       DefaultObjectCreator.createDefaultMessstelleAuswertungOptions()
     );
     const zaehldatenMessstellen = ref<LadeZaehldatenStepLineDto>(
-      DefaultObjectCreator.createDefaultLadeZaehldatenSteplineDTO()
+      DefaultObjectCreator.createDefaultLadeZaehldatenStepLineDto()
     );
 
     const getAuswertungMessstelleOptions = computed(
@@ -37,7 +37,7 @@ export const useGesamtauswertungStore = defineStore(
         DefaultObjectCreator.createDefaultMessstelleAuswertungOptions()
       );
       setZaehldatenMessstellen(
-        DefaultObjectCreator.createDefaultLadeZaehldatenSteplineDTO()
+        DefaultObjectCreator.createDefaultLadeZaehldatenStepLineDto()
       );
     }
 

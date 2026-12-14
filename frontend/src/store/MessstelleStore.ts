@@ -12,7 +12,7 @@ import DefaultObjectCreator from "@/util/DefaultObjectCreator";
 
 export const useMessstelleStore = defineStore("messstelleStore", () => {
   const messstelleInfo = ref<ReadMessstelleInfoDto>(
-    DefaultObjectCreator.createDefaultReadMessstelleInfoDTO()
+    DefaultObjectCreator.createDefaultReadMessstelleInfoDto()
   );
   const activeTab = ref(0);
   const filterOptions = ref<MessstelleOptions>(

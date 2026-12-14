@@ -217,7 +217,7 @@ const REQUEST_PART_SCHEMATISCHE_UEBERSICHT_AS_BASE64_PNG =
 const chartDataLoading = ref(false);
 
 const processedMessdatenDTO = ref(
-  DefaultObjectCreator.createDefaultLadeProcessedMessdatenDTO()
+  DefaultObjectCreator.createDefaultLadeProcessedMessdatenDto()
 );
 
 const pdfReportDialog = ref(false);
@@ -378,7 +378,7 @@ function resetData() {
   messstelleStore.setIncludedMeasuringDays(0);
   messstelleStore.setRequestedMeasuringDays(0);
   processedMessdatenDTO.value =
-    DefaultObjectCreator.createDefaultLadeProcessedMessdatenDTO();
+    DefaultObjectCreator.createDefaultLadeProcessedMessdatenDto();
 }
 
 function setMaxRangeYAchse() {

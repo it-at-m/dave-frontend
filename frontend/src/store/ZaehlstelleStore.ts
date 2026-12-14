@@ -16,7 +16,7 @@ export const useZaehlstelleStore = defineStore("zaehlstelleStore", () => {
   const route = useRoute();
 
   const zaehlstelleHeader = ref<LeseZaehlstelleDto>(
-    DefaultObjectCreator.createDefaultZaehlstelleHeaderDTO()
+    DefaultObjectCreator.createDefaultZaehlstelleHeaderDto()
   );
   const activeTab = ref(0);
   const filteroptions = ref<Options>(

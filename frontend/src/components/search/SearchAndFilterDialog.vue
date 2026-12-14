@@ -429,7 +429,7 @@ const selectedSuggestion = ref<Suggest | undefined>(undefined);
 const lastSuggestQuery = ref("");
 const showTooltip = ref(false);
 const searchAndFilterOptions = ref(
-  DefaultObjectCreator.createDefaultSearchAndFilterOptionsDTO()
+  DefaultObjectCreator.createDefaultSearchAndFilterOptionsDto()
 );
 const sortedStadtbezirkNummern = computed({
   get() {
@@ -563,7 +563,7 @@ const DEBOUNCE_MS = 500;
 const isDefaultFilter = computed(() => {
   return isEqual(
     searchAndFilterOptions.value,
-    DefaultObjectCreator.createDefaultSearchAndFilterOptionsDTO()
+    DefaultObjectCreator.createDefaultSearchAndFilterOptionsDto()
   );
 });
 
@@ -865,7 +865,7 @@ function adoptSearchAndFilterOptions(): void {
  */
 function resetSearchAndFilterOptions(): void {
   searchAndFilterOptionsStored.value =
-    DefaultObjectCreator.createDefaultSearchAndFilterOptionsDTO();
+    DefaultObjectCreator.createDefaultSearchAndFilterOptionsDto();
   searchStore.setLastSearchQuery("");
   selectedSuggestion.value = DefaultObjectCreator.createDefaultSuggestion();
   resetAndClose();

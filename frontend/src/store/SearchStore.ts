@@ -14,7 +14,7 @@ export const useSearchStore = defineStore("searchStore", () => {
   const lastSearchQuery = ref("");
   const isSearchTriggered = ref(false);
   const searchAndFilterOptions = ref(
-    DefaultObjectCreator.createDefaultSearchAndFilterOptionsDTO()
+    DefaultObjectCreator.createDefaultSearchAndFilterOptionsDto()
   );
 
   const getSearchResult = computed(() => searchResult.value);
@@ -26,7 +26,7 @@ export const useSearchStore = defineStore("searchStore", () => {
   const areSearchAndFilterOptionsDirty = computed(() => {
     return !isEqual(
       searchAndFilterOptions.value,
-      DefaultObjectCreator.createDefaultSearchAndFilterOptionsDTO()
+      DefaultObjectCreator.createDefaultSearchAndFilterOptionsDto()
     );
   });
 
@@ -41,7 +41,7 @@ export const useSearchStore = defineStore("searchStore", () => {
   }
   function resetSearchAndFilterOptions() {
     searchAndFilterOptions.value =
-      DefaultObjectCreator.createDefaultSearchAndFilterOptionsDTO();
+      DefaultObjectCreator.createDefaultSearchAndFilterOptionsDto();
   }
   function resetAndTriggerSearch() {
     setSearchResult([]);

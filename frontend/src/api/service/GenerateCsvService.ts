@@ -29,11 +29,11 @@ export default class GenerateCsvService {
     messstelleId: string,
     options: MessstelleOptions
   ): Promise<CsvDto> {
-    const messstelleOptionsDTO = MessstelleOptionsMapper.toBackend(options);
+    const messstelleOptionsDto = MessstelleOptionsMapper.toBackend(options);
     return handleOpenApiError(
       this.API.generateCSVMessstelle({
         messstelleId,
-        messstelleOptionsDto: messstelleOptionsDTO,
+        messstelleOptionsDto,
       }),
       "Beim Erzeugen der CSV ist ein Fehler aufgetreten."
     );
