@@ -1,6 +1,6 @@
 import type {
   AuffaelligeTageDto,
-  ValidateZeitraumAndTagestypForMessstelleDto as GeneratedValidateZeitraumAndTagestypForMessstelleDTO,
+  ValidateZeitraumAndTagestypForMessstelleDto as GeneratedValidateZeitraumAndTagestypForMessstelleDto,
   ValidatedZeitraumAndTagestypDto,
   ValidateZeitraumAndTagestypForMessstelleDto,
 } from "@/api/client";
@@ -29,7 +29,7 @@ export default class MessstelleOptionsmenuService {
     return handleOpenApiError(
       this.API.validateZeitraumAndTagestyp({
         validateZeitraumAndTagestypForMessstelleDto:
-          data as unknown as GeneratedValidateZeitraumAndTagestypForMessstelleDTO,
+          data as unknown as GeneratedValidateZeitraumAndTagestypForMessstelleDto,
       }),
       "Beim Validieren des Zeitraums und Tagestyps ist ein Fehler aufgetreten."
     );
