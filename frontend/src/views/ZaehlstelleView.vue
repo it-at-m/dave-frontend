@@ -66,9 +66,7 @@ import ZaehlungInfo from "@/components/zaehlstelle/ZaehlungInfo.vue";
 import { useZaehlstelleStore } from "@/store/ZaehlstelleStore";
 import DefaultObjectCreator from "@/util/DefaultObjectCreator";
 
-const zaehlstelle = ref(
-  DefaultObjectCreator.createDefaultLeseZaehlstelleDto()
-);
+const zaehlstelle = ref(DefaultObjectCreator.createDefaultLeseZaehlstelleDto());
 
 const hasZaehlungen = ref(true);
 const externalQuery = ref("");
