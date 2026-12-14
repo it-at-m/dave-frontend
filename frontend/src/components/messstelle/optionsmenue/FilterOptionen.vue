@@ -80,13 +80,17 @@
             />
           </v-col>
           <v-col cols="9">
-            <span :class="getStyleClass(messquerschnitt.mqId)"
+            <span :class="getStyleClass(messquerschnitt.mqId ?? '')"
               >{{ messquerschnitt.mqId }} {{ messquerschnitt.standort }}</span
             >
           </v-col>
           <v-col cols="2">
-            <span :class="getStyleClass(messquerschnitt.mqId)">
-              {{ getHimmelsrichtungAsText(messquerschnitt.fahrtrichtung) }}
+            <span :class="getStyleClass(messquerschnitt.mqId ?? '')">
+              {{
+                getHimmelsrichtungAsText(
+                  messquerschnitt.fahrtrichtung as Himmelsrichtung
+                )
+              }}
             </span>
           </v-col>
         </v-row>
@@ -105,9 +109,12 @@
   </v-container>
 </template>
 <script setup lang="ts">
-import type { Himmelsrichtung, Zeitblock } from "@/api/client";
+import type {
+  Himmelsrichtung,
+  ReadMessstelleInfoDTO,
+  Zeitblock,
+} from "@/api/client";
 import type KeyVal from "@/types/common/KeyVal";
-import type MessstelleInfoType from "@/types/messstelle/MessstelleInfoType";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
 
 import { isEmpty } from "lodash";
@@ -137,7 +144,7 @@ const display = useDisplay();
 const enumUtils = useEnumUtils();
 
 interface Props {
-  messstelle: MessstelleInfoType;
+  messstelle: ReadMessstelleInfoDTO;
 }
 
 defineProps<Props>();

@@ -84,7 +84,7 @@ import { isEmpty, isNil } from "lodash";
 import { computed, ref, watch } from "vue";
 import { useDisplay } from "vuetify";
 
-import { Zaehlart, Zaehldauer, Zeitblock } from "@/api/client";
+import { Fahrzeug, Zaehlart, Zaehldauer, Zeitblock } from "@/api/client";
 import DarstellungsoptionenPanel from "@/components/zaehlstelle/optionsmenue/panels/DarstellungsoptionenPanel.vue";
 import FahrzeugPanel from "@/components/zaehlstelle/optionsmenue/panels/FahrzeugPanel.vue";
 import VerkehrsbeziehungenPanel from "@/components/zaehlstelle/optionsmenue/panels/VerkehrsbeziehungenPanel.vue";
@@ -92,7 +92,6 @@ import ZaehlungsvergleichPanel from "@/components/zaehlstelle/optionsmenue/panel
 import ZeitauswahlPanel from "@/components/zaehlstelle/optionsmenue/panels/ZeitauswahlPanel.vue";
 import { useSnackbarStore } from "@/store/SnackbarStore";
 import { useZaehlstelleStore } from "@/store/ZaehlstelleStore";
-import Fahrzeug from "@/types/enum/Fahrzeug";
 import Zeitauswahl from "@/types/enum/Zeitauswahl";
 import { zeitblockOrder } from "@/types/enum/ZeitblockText";
 import DefaultObjectCreator from "@/util/DefaultObjectCreator";
@@ -137,7 +136,7 @@ const activeZaehlung = computed<LadeZaehlung>(() => {
 const isTeilzaehlungFussverkehr = computed(() => {
   return (
     activeZaehlung.value.kategorien.length === 1 &&
-    activeZaehlung.value.kategorien[0] === Fahrzeug.FUSS &&
+    activeZaehlung.value.kategorien[0] === Fahrzeug.Fuss &&
     activeZaehlung.value.zaehldauer !== Zaehldauer.Dauer24Stunden
   );
 });
@@ -148,7 +147,7 @@ const isTeilzaehlungFussverkehr = computed(() => {
 const isOnlyVerkehrsartFuss = computed(() => {
   return (
     activeZaehlung.value.kategorien.length === 1 &&
-    activeZaehlung.value.kategorien.includes(Fahrzeug.FUSS)
+    activeZaehlung.value.kategorien.includes(Fahrzeug.Fuss)
   );
 });
 
@@ -158,8 +157,8 @@ const isOnlyVerkehrsartFuss = computed(() => {
 const isOnlyVerkehrsartRad = computed(() => {
   return (
     activeZaehlung.value.kategorien.length === 2 &&
-    activeZaehlung.value.kategorien.includes(Fahrzeug.RAD) &&
-    activeZaehlung.value.kategorien.includes(Fahrzeug.PKW_EINHEIT)
+    activeZaehlung.value.kategorien.includes(Fahrzeug.Rad) &&
+    activeZaehlung.value.kategorien.includes(Fahrzeug.PkwEinheit)
   );
 });
 
@@ -169,9 +168,9 @@ const isOnlyVerkehrsartRad = computed(() => {
 const areOnlyVerkehrsartenRadAndFuss = computed(() => {
   return (
     activeZaehlung.value.kategorien.length === 3 &&
-    activeZaehlung.value.kategorien.includes(Fahrzeug.RAD) &&
-    activeZaehlung.value.kategorien.includes(Fahrzeug.PKW_EINHEIT) &&
-    activeZaehlung.value.kategorien.includes(Fahrzeug.FUSS)
+    activeZaehlung.value.kategorien.includes(Fahrzeug.Rad) &&
+    activeZaehlung.value.kategorien.includes(Fahrzeug.PkwEinheit) &&
+    activeZaehlung.value.kategorien.includes(Fahrzeug.Fuss)
   );
 });
 
@@ -182,10 +181,9 @@ const isFussPreselected = computed(() => {
   // FUSS soll nur bei Zählarten FjS, Qu, QjS aktiviert sein oder bei
   // anderen Zählarten, wenn als einzige Verkehrsart NUR FUSS oder NUR Rad
   // UND FUSS beauftragt wurde
+  const fussZaehlarten: Zaehlart[] = [Zaehlart.Fjs, Zaehlart.Qu, Zaehlart.Qjs];
   return (
-    [Zaehlart.Fjs, Zaehlart.Qu, Zaehlart.Qjs].includes(
-      activeZaehlung.value.zaehlart as Zaehlart
-    ) ||
+    fussZaehlarten.includes(activeZaehlung.value.zaehlart as Zaehlart) ||
     isOnlyVerkehrsartFuss.value ||
     areOnlyVerkehrsartenRadAndFuss.value
   );
@@ -198,10 +196,15 @@ const isRadPreselected = computed(() => {
   // Rad soll nur bei bestimmten Zählarten aktiviert sein oder bei anderen
   // Zählarten, wenn als einzige Verkehrsart NUR Rad oder NUR Rad UND FUSS
   // beauftragt wurde
+  const radZaehlarten: Zaehlart[] = [
+    Zaehlart.R,
+    Zaehlart.Qr,
+    Zaehlart.Fjs,
+    Zaehlart.Qu,
+    Zaehlart.Qjs,
+  ];
   return (
-    [Zaehlart.R, Zaehlart.Qr, Zaehlart.Fjs, Zaehlart.Qu, Zaehlart.Qjs].includes(
-      activeZaehlung.value.zaehlart as Zaehlart
-    ) ||
+    radZaehlarten.includes(activeZaehlung.value.zaehlart as Zaehlart) ||
     isOnlyVerkehrsartRad.value ||
     areOnlyVerkehrsartenRadAndFuss.value
   );
@@ -221,8 +224,8 @@ const isSonderzaehldauer = computed(() => {
 const isSonderzaehldauerKurzzeitzaehlung = computed(() => {
   return (
     isSonderzaehldauer.value &&
-    activeZaehlung.value.zeitauswahl?.blocks?.includes(Zeitblock.Zb0610) &&
-    activeZaehlung.value.zeitauswahl?.blocks?.includes(Zeitblock.Zb1519)
+    activeZaehlung.value.zeitauswahl?.blocks?.has(Zeitblock.Zb0610) &&
+    activeZaehlung.value.zeitauswahl?.blocks?.has(Zeitblock.Zb1519)
   );
 });
 
@@ -251,7 +254,7 @@ function setDefaultOptionsForZaehlung() {
     !isSonderzaehldauerKurzzeitzaehlung.value
   ) {
     const zbMax = zeitblockOrder.find((zb) =>
-      activeZaehlung.value.zeitauswahl?.blocks?.includes(zb)
+      activeZaehlung.value.zeitauswahl?.blocks?.has(zb)
     );
     if (zbMax) {
       // Zeitblock verfügbar --> Zeitblock setzen
@@ -272,25 +275,25 @@ function setDefaultOptionsForZaehlung() {
   activeZaehlung.value.kategorien.forEach((fahr) => {
     switch (fahr) {
       // Verkehrsarten
-      case Fahrzeug.KFZ:
+      case Fahrzeug.Kfz:
         optionsCopy.kraftfahrzeugverkehr = true;
         break;
-      case Fahrzeug.SV:
+      case Fahrzeug.Sv:
         optionsCopy.schwerverkehr = true;
         break;
-      case Fahrzeug.SV_P:
+      case Fahrzeug.SvP:
         optionsCopy.schwerverkehrsanteilProzent = true;
         break;
-      case Fahrzeug.GV:
+      case Fahrzeug.Gv:
         optionsCopy.gueterverkehr = true;
         break;
-      case Fahrzeug.GV_P:
+      case Fahrzeug.GvP:
         optionsCopy.gueterverkehrsanteilProzent = true;
         break;
-      case Fahrzeug.RAD:
+      case Fahrzeug.Rad:
         optionsCopy.radverkehr = isRadPreselected.value;
         break;
-      case Fahrzeug.FUSS:
+      case Fahrzeug.Fuss:
         optionsCopy.fussverkehr = isFussPreselected.value;
         break;
     }

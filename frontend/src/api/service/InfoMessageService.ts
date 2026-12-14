@@ -13,9 +13,7 @@ export default class InfoMessageService {
 
   static getActiveInfoMessage(): Promise<InfoMessageDTO> {
     return handleOpenApiError(
-      this.API.getActiveInfoMessageRaw().then((response) =>
-        response.raw.json()
-      ),
+      this.API.getActiveInfoMessage(),
       "Beim Laden der Infonachricht ist ein Fehler aufgetreten."
     );
   }

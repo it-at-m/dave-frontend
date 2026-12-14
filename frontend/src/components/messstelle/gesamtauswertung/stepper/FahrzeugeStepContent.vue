@@ -15,7 +15,7 @@
           class="text-none"
           density="compact"
           :disabled="
-            isTypeDisabled(Fahrzeug.KFZ) && isTypeDisabled(Fahrzeug.RAD)
+            isTypeDisabled(Fahrzeug.Kfz) && isTypeDisabled(Fahrzeug.Rad)
           "
           :text="labelSelectOrDeselectAllVerkehrsarten"
           @click="selectOrDeselectAllVerkehrsarten()"
@@ -33,7 +33,7 @@
         <v-checkbox
           v-model="auswertungOptions.fahrzeuge.kraftfahrzeugverkehr"
           label="Kraftfahrzeugverkehr (KFZ)"
-          :disabled="isTypeDisabled(Fahrzeug.KFZ)"
+          :disabled="isTypeDisabled(Fahrzeug.Kfz)"
           hide-details
           density="compact"
         />
@@ -51,7 +51,7 @@
         <v-checkbox
           v-model="auswertungOptions.fahrzeuge.schwerverkehr"
           label="Schwerverkehr (SV)"
-          :disabled="isTypeDisabled(Fahrzeug.SV)"
+          :disabled="isTypeDisabled(Fahrzeug.Sv)"
           hide-details
           density="compact"
         />
@@ -60,7 +60,7 @@
         <v-checkbox
           v-model="auswertungOptions.fahrzeuge.schwerverkehrsanteilProzent"
           label="Schwerverkehrsanteil [%]"
-          :disabled="isTypeDisabled(Fahrzeug.SV_P)"
+          :disabled="isTypeDisabled(Fahrzeug.SvP)"
           hide-details
           density="compact"
         />
@@ -77,7 +77,7 @@
         <v-checkbox
           v-model="auswertungOptions.fahrzeuge.gueterverkehr"
           label="Güterverkehr (GV)"
-          :disabled="isTypeDisabled(Fahrzeug.GV)"
+          :disabled="isTypeDisabled(Fahrzeug.Gv)"
           hide-details
           density="compact"
         />
@@ -86,7 +86,7 @@
         <v-checkbox
           v-model="auswertungOptions.fahrzeuge.gueterverkehrsanteilProzent"
           label="Güterverkehrsanteil [%]"
-          :disabled="isTypeDisabled(Fahrzeug.GV_P)"
+          :disabled="isTypeDisabled(Fahrzeug.GvP)"
           hide-details
           density="compact"
         />
@@ -103,7 +103,7 @@
         <v-checkbox
           v-model="auswertungOptions.fahrzeuge.radverkehr"
           label="Radverkehr (Rad)"
-          :disabled="isTypeDisabled(Fahrzeug.RAD)"
+          :disabled="isTypeDisabled(Fahrzeug.Rad)"
           hide-details
           density="compact"
         />
@@ -112,7 +112,7 @@
         <v-checkbox
           v-model="auswertungOptions.fahrzeuge.fussverkehr"
           label="Fußgänger (Fuß)"
-          :disabled="isTypeDisabled(Fahrzeug.FUSS)"
+          :disabled="isTypeDisabled(Fahrzeug.Fuss)"
           hide-details
           density="compact"
         />
@@ -135,7 +135,7 @@
         <v-btn
           class="text-none"
           density="compact"
-          :disabled="isTypeDisabled(Fahrzeug.KFZ)"
+          :disabled="isTypeDisabled(Fahrzeug.Kfz)"
           :text="labelSelectOrDeselectAll"
           @click="selectOrDeselectAll()"
         />
@@ -152,7 +152,7 @@
         <v-checkbox
           v-model="auswertungOptions.fahrzeuge.personenkraftwagen"
           label="Personenkraftwagen (Pkw)"
-          :disabled="isTypeDisabled(Fahrzeug.PKW)"
+          :disabled="isTypeDisabled(Fahrzeug.Pkw)"
           hide-details
           density="compact"
         />
@@ -161,7 +161,7 @@
         <v-checkbox
           v-model="auswertungOptions.fahrzeuge.lastzuege"
           label="Lastzüge (Lz)"
-          :disabled="isTypeDisabled(Fahrzeug.LZ)"
+          :disabled="isTypeDisabled(Fahrzeug.Lz)"
           hide-details
           density="compact"
         />
@@ -178,7 +178,7 @@
         <v-checkbox
           v-model="auswertungOptions.fahrzeuge.lieferwagen"
           label="Lieferwagen (Lfw)"
-          :disabled="isTypeDisabled(Fahrzeug.LFW)"
+          :disabled="isTypeDisabled(Fahrzeug.Lfw)"
           hide-details
           density="compact"
         />
@@ -187,7 +187,7 @@
         <v-checkbox
           v-model="auswertungOptions.fahrzeuge.busse"
           label="Busse"
-          :disabled="isTypeDisabled(Fahrzeug.BUS)"
+          :disabled="isTypeDisabled(Fahrzeug.Bus)"
           hide-details
           density="compact"
         />
@@ -204,7 +204,7 @@
         <v-checkbox
           v-model="auswertungOptions.fahrzeuge.lastkraftwagen"
           label="Lastkraftwagen (Lkw)"
-          :disabled="isTypeDisabled(Fahrzeug.LKW)"
+          :disabled="isTypeDisabled(Fahrzeug.Lkw)"
           hide-details
           density="compact"
         />
@@ -213,7 +213,7 @@
         <v-checkbox
           v-model="auswertungOptions.fahrzeuge.kraftraeder"
           label="Krafträder (Krad)"
-          :disabled="isTypeDisabled(Fahrzeug.KRAD)"
+          :disabled="isTypeDisabled(Fahrzeug.Krad)"
           hide-details
           density="compact"
         />
@@ -227,7 +227,7 @@ import type MessstelleAuswertungOptions from "@/types/messstelle/auswertung/Mess
 
 import { computed, onMounted, ref } from "vue";
 
-import Fahrzeug from "@/types/enum/Fahrzeug";
+import { Fahrzeug } from "@/api/client";
 
 const auswertungOptions = defineModel<MessstelleAuswertungOptions>({
   required: true,
@@ -254,43 +254,43 @@ const labelSelectOrDeselectAll = computed(() => {
 function calculateSelectOrDeselectVerkehrsarten(): void {
   let counter = 0;
   let maxSelectable = 0;
-  if (isTypeEnabled(Fahrzeug.KFZ)) {
+  if (isTypeEnabled(Fahrzeug.Kfz)) {
     if (auswertungOptions.value.fahrzeuge.kraftfahrzeugverkehr) {
       counter++;
     }
     maxSelectable++;
   }
-  if (isTypeEnabled(Fahrzeug.SV)) {
+  if (isTypeEnabled(Fahrzeug.Sv)) {
     if (auswertungOptions.value.fahrzeuge.schwerverkehr) {
       counter++;
     }
     maxSelectable++;
   }
-  if (isTypeEnabled(Fahrzeug.GV)) {
+  if (isTypeEnabled(Fahrzeug.Gv)) {
     if (auswertungOptions.value.fahrzeuge.gueterverkehr) {
       counter++;
     }
     maxSelectable++;
   }
-  if (isTypeEnabled(Fahrzeug.SV_P)) {
+  if (isTypeEnabled(Fahrzeug.SvP)) {
     if (auswertungOptions.value.fahrzeuge.schwerverkehrsanteilProzent) {
       counter++;
     }
     maxSelectable++;
   }
-  if (isTypeEnabled(Fahrzeug.GV_P)) {
+  if (isTypeEnabled(Fahrzeug.GvP)) {
     if (auswertungOptions.value.fahrzeuge.gueterverkehrsanteilProzent) {
       counter++;
     }
     maxSelectable++;
   }
-  if (isTypeEnabled(Fahrzeug.RAD)) {
+  if (isTypeEnabled(Fahrzeug.Rad)) {
     if (auswertungOptions.value.fahrzeuge.radverkehr) {
       counter++;
     }
     maxSelectable++;
   }
-  if (isTypeEnabled(Fahrzeug.FUSS)) {
+  if (isTypeEnabled(Fahrzeug.Fuss)) {
     if (auswertungOptions.value.fahrzeuge.fussverkehr) {
       counter++;
     }
@@ -304,37 +304,37 @@ function calculateSelectOrDeselectVerkehrsarten(): void {
 function calculateSelectOrDeselect() {
   let counter = 0;
   let maxSelectable = 0;
-  if (isTypeEnabled(Fahrzeug.PKW)) {
+  if (isTypeEnabled(Fahrzeug.Pkw)) {
     if (auswertungOptions.value.fahrzeuge.personenkraftwagen) {
       counter++;
     }
     maxSelectable++;
   }
-  if (isTypeEnabled(Fahrzeug.LKW)) {
+  if (isTypeEnabled(Fahrzeug.Lkw)) {
     if (auswertungOptions.value.fahrzeuge.lastkraftwagen) {
       counter++;
     }
     maxSelectable++;
   }
-  if (isTypeEnabled(Fahrzeug.LZ)) {
+  if (isTypeEnabled(Fahrzeug.Lz)) {
     if (auswertungOptions.value.fahrzeuge.lastzuege) {
       counter++;
     }
     maxSelectable++;
   }
-  if (isTypeEnabled(Fahrzeug.BUS)) {
+  if (isTypeEnabled(Fahrzeug.Bus)) {
     if (auswertungOptions.value.fahrzeuge.busse) {
       counter++;
     }
     maxSelectable++;
   }
-  if (isTypeEnabled(Fahrzeug.KRAD)) {
+  if (isTypeEnabled(Fahrzeug.Krad)) {
     if (auswertungOptions.value.fahrzeuge.kraftraeder) {
       counter++;
     }
     maxSelectable++;
   }
-  if (isTypeEnabled(Fahrzeug.LFW)) {
+  if (isTypeEnabled(Fahrzeug.Lfw)) {
     if (auswertungOptions.value.fahrzeuge.lieferwagen) {
       counter++;
     }
@@ -348,31 +348,31 @@ function calculateSelectOrDeselect() {
 function selectOrDeselectAllVerkehrsarten(): void {
   selectOrDeselectAllVerkehrsartenVmodel.value =
     !selectOrDeselectAllVerkehrsartenVmodel.value;
-  if (isTypeEnabled(Fahrzeug.KFZ)) {
+  if (isTypeEnabled(Fahrzeug.Kfz)) {
     auswertungOptions.value.fahrzeuge.kraftfahrzeugverkehr =
       selectOrDeselectAllVerkehrsartenVmodel.value;
   }
-  if (isTypeEnabled(Fahrzeug.SV)) {
+  if (isTypeEnabled(Fahrzeug.Sv)) {
     auswertungOptions.value.fahrzeuge.schwerverkehr =
       selectOrDeselectAllVerkehrsartenVmodel.value;
   }
-  if (isTypeEnabled(Fahrzeug.GV)) {
+  if (isTypeEnabled(Fahrzeug.Gv)) {
     auswertungOptions.value.fahrzeuge.gueterverkehr =
       selectOrDeselectAllVerkehrsartenVmodel.value;
   }
-  if (isTypeEnabled(Fahrzeug.SV_P)) {
+  if (isTypeEnabled(Fahrzeug.SvP)) {
     auswertungOptions.value.fahrzeuge.schwerverkehrsanteilProzent =
       selectOrDeselectAllVerkehrsartenVmodel.value;
   }
-  if (isTypeEnabled(Fahrzeug.GV_P)) {
+  if (isTypeEnabled(Fahrzeug.GvP)) {
     auswertungOptions.value.fahrzeuge.gueterverkehrsanteilProzent =
       selectOrDeselectAllVerkehrsartenVmodel.value;
   }
-  if (isTypeEnabled(Fahrzeug.RAD)) {
+  if (isTypeEnabled(Fahrzeug.Rad)) {
     auswertungOptions.value.fahrzeuge.radverkehr =
       selectOrDeselectAllVerkehrsartenVmodel.value;
   }
-  if (isTypeEnabled(Fahrzeug.FUSS)) {
+  if (isTypeEnabled(Fahrzeug.Fuss)) {
     auswertungOptions.value.fahrzeuge.fussverkehr =
       selectOrDeselectAllVerkehrsartenVmodel.value;
   }
@@ -380,26 +380,26 @@ function selectOrDeselectAllVerkehrsarten(): void {
 
 function selectOrDeselectAll(): void {
   selectOrDeselectAllVmodel.value = !selectOrDeselectAllVmodel.value;
-  if (isTypeEnabled(Fahrzeug.PKW)) {
+  if (isTypeEnabled(Fahrzeug.Pkw)) {
     auswertungOptions.value.fahrzeuge.personenkraftwagen =
       selectOrDeselectAllVmodel.value;
   }
-  if (isTypeEnabled(Fahrzeug.LKW)) {
+  if (isTypeEnabled(Fahrzeug.Lkw)) {
     auswertungOptions.value.fahrzeuge.lastkraftwagen =
       selectOrDeselectAllVmodel.value;
   }
-  if (isTypeEnabled(Fahrzeug.LZ)) {
+  if (isTypeEnabled(Fahrzeug.Lz)) {
     auswertungOptions.value.fahrzeuge.lastzuege =
       selectOrDeselectAllVmodel.value;
   }
-  if (isTypeEnabled(Fahrzeug.BUS)) {
+  if (isTypeEnabled(Fahrzeug.Bus)) {
     auswertungOptions.value.fahrzeuge.busse = selectOrDeselectAllVmodel.value;
   }
-  if (isTypeEnabled(Fahrzeug.KRAD)) {
+  if (isTypeEnabled(Fahrzeug.Krad)) {
     auswertungOptions.value.fahrzeuge.kraftraeder =
       selectOrDeselectAllVmodel.value;
   }
-  if (isTypeEnabled(Fahrzeug.LFW)) {
+  if (isTypeEnabled(Fahrzeug.Lfw)) {
     auswertungOptions.value.fahrzeuge.lieferwagen =
       selectOrDeselectAllVmodel.value;
   }
@@ -409,13 +409,13 @@ function isTypeDisabled(type: string): boolean {
 }
 
 function isTypeEnabled(type: string): boolean {
-  if (type === Fahrzeug.RAD) {
+  if (type === Fahrzeug.Rad) {
     return auswertungOptions.value.verfuegbareVerkehrsarten.includes(type);
-  } else if (type === Fahrzeug.FUSS) {
+  } else if (type === Fahrzeug.Fuss) {
     return false;
   } else {
     return auswertungOptions.value.verfuegbareVerkehrsarten.includes(
-      Fahrzeug.KFZ
+      Fahrzeug.Kfz
     );
   }
 }

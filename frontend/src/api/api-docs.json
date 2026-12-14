@@ -7708,48 +7708,51 @@
           }
         }
       },
-      "Completion": {
+      "EntityModelKalendertag": {
         "type": "object",
         "properties": {
-          "input": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
+          "id": {
+            "type": "string",
+            "format": "uuid"
           },
-          "contexts": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "nullable": true
+          "createdTime": {
+            "type": "string",
+            "format": "date-time"
           },
-          "weight": {
+          "version": {
             "type": "integer",
-            "format": "int32",
-            "nullable": true
-          }
-        }
-      },
-      "EntityModelCustomSuggest": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string"
+            "format": "int64"
           },
-          "fkid": {
-            "type": "string"
+          "datum": {
+            "type": "string",
+            "format": "date"
           },
-          "suggest": {
-            "$ref": "#/components/schemas/Completion"
+          "tagestyp": {
+            "$ref": "#/components/schemas/TagesTyp"
+          },
+          "nextStartDateToLoadUnauffaelligeTage": {
+            "type": "boolean"
+          },
+          "entityVersion": {
+            "type": "integer",
+            "format": "int64"
           },
           "_links": {
             "$ref": "#/components/schemas/Links"
           }
         }
+      },
+      "TagesTyp": {
+        "type": "string",
+        "enum": [
+          "UNSPECIFIED",
+          "WERKTAG_DI_MI_DO",
+          "WERKTAG_MO_FR",
+          "SAMSTAG",
+          "SONNTAG_FEIERTAG",
+          "WERKTAG_FERIEN",
+          "MO_SO"
+        ]
       },
       "PageMetadata": {
         "type": "object",
@@ -7772,16 +7775,16 @@
           }
         }
       },
-      "PagedModelEntityModelCustomSuggest": {
+      "PagedModelEntityModelKalendertag": {
         "type": "object",
         "properties": {
           "_embedded": {
             "type": "object",
             "properties": {
-              "customSuggests": {
+              "kalendertags": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/EntityModelCustomSuggest"
+                  "$ref": "#/components/schemas/EntityModelKalendertag"
                 }
               }
             }
@@ -7794,178 +7797,22 @@
           }
         }
       },
-      "CollectionModelEntityModelCustomSuggest": {
+      "CollectionModelEntityModelKalendertag": {
         "type": "object",
         "properties": {
           "_embedded": {
             "type": "object",
             "properties": {
-              "customSuggests": {
+              "kalendertags": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/EntityModelCustomSuggest"
+                  "$ref": "#/components/schemas/EntityModelKalendertag"
                 }
               }
             }
           },
           "_links": {
             "$ref": "#/components/schemas/Links"
-          }
-        }
-      },
-      "EntityModelChatMessage": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "createdTime": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "version": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "zaehlungId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "content": {
-            "type": "string"
-          },
-          "participantId": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "timestamp": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "type": {
-            "type": "string"
-          },
-          "uploaded": {
-            "type": "boolean"
-          },
-          "viewed": {
-            "type": "boolean"
-          },
-          "entityVersion": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "_links": {
-            "$ref": "#/components/schemas/Links"
-          }
-        }
-      },
-      "PagedModelEntityModelChatMessage": {
-        "type": "object",
-        "properties": {
-          "_embedded": {
-            "type": "object",
-            "properties": {
-              "chatMessages": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/EntityModelChatMessage"
-                }
-              }
-            }
-          },
-          "_links": {
-            "$ref": "#/components/schemas/Links"
-          },
-          "page": {
-            "$ref": "#/components/schemas/PageMetadata"
-          }
-        }
-      },
-      "CollectionModelEntityModelChatMessage": {
-        "type": "object",
-        "properties": {
-          "_embedded": {
-            "type": "object",
-            "properties": {
-              "chatMessages": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/EntityModelChatMessage"
-                }
-              }
-            }
-          },
-          "_links": {
-            "$ref": "#/components/schemas/Links"
-          }
-        }
-      },
-      "EntityModelHochrechnungsfaktor": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "createdTime": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "version": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "matrix": {
-            "type": "string"
-          },
-          "kfz": {
-            "type": "number",
-            "format": "double"
-          },
-          "sv": {
-            "type": "number",
-            "format": "double"
-          },
-          "gv": {
-            "type": "number",
-            "format": "double"
-          },
-          "active": {
-            "type": "boolean"
-          },
-          "defaultFaktor": {
-            "type": "boolean"
-          },
-          "entityVersion": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "_links": {
-            "$ref": "#/components/schemas/Links"
-          }
-        }
-      },
-      "PagedModelEntityModelHochrechnungsfaktor": {
-        "type": "object",
-        "properties": {
-          "_embedded": {
-            "type": "object",
-            "properties": {
-              "hochrechnungsfaktors": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/EntityModelHochrechnungsfaktor"
-                }
-              }
-            }
-          },
-          "_links": {
-            "$ref": "#/components/schemas/Links"
-          },
-          "page": {
-            "$ref": "#/components/schemas/PageMetadata"
           }
         }
       },
@@ -8047,19 +7894,6 @@
             "$ref": "#/components/schemas/Links"
           }
         }
-      },
-      "Fahrzeugklasse": {
-        "type": "string",
-        "enum": ["RAD", "SUMME_KFZ", "ZWEI_PLUS_EINS", "ACHT_PLUS_EINS"]
-      },
-      "ZaehldatenIntervall": {
-        "type": "string",
-        "enum": [
-          "STUNDE_VIERTEL",
-          "STUNDE_VIERTEL_EINGESCHRAENKT",
-          "STUNDE_HALB",
-          "STUNDE_KOMPLETT"
-        ]
       },
       "EntityModelOptionsmenueSettings": {
         "type": "object",
@@ -8169,6 +8003,19 @@
           }
         }
       },
+      "Fahrzeugklasse": {
+        "type": "string",
+        "enum": ["RAD", "SUMME_KFZ", "ZWEI_PLUS_EINS", "ACHT_PLUS_EINS"]
+      },
+      "ZaehldatenIntervall": {
+        "type": "string",
+        "enum": [
+          "STUNDE_VIERTEL",
+          "STUNDE_VIERTEL_EINGESCHRAENKT",
+          "STUNDE_HALB",
+          "STUNDE_KOMPLETT"
+        ]
+      },
       "PagedModelEntityModelOptionsmenueSettings": {
         "type": "object",
         "properties": {
@@ -8179,6 +8026,148 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/EntityModelOptionsmenueSettings"
+                }
+              }
+            }
+          },
+          "_links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "page": {
+            "$ref": "#/components/schemas/PageMetadata"
+          }
+        }
+      },
+      "EntityModelChatMessage": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "createdTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "zaehlungId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "content": {
+            "type": "string"
+          },
+          "participantId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "type": {
+            "type": "string"
+          },
+          "uploaded": {
+            "type": "boolean"
+          },
+          "viewed": {
+            "type": "boolean"
+          },
+          "entityVersion": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "_links": {
+            "$ref": "#/components/schemas/Links"
+          }
+        }
+      },
+      "PagedModelEntityModelChatMessage": {
+        "type": "object",
+        "properties": {
+          "_embedded": {
+            "type": "object",
+            "properties": {
+              "chatMessages": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/EntityModelChatMessage"
+                }
+              }
+            }
+          },
+          "_links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "page": {
+            "$ref": "#/components/schemas/PageMetadata"
+          }
+        }
+      },
+      "CollectionModelEntityModelChatMessage": {
+        "type": "object",
+        "properties": {
+          "_embedded": {
+            "type": "object",
+            "properties": {
+              "chatMessages": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/EntityModelChatMessage"
+                }
+              }
+            }
+          },
+          "_links": {
+            "$ref": "#/components/schemas/Links"
+          }
+        }
+      },
+      "EntityModelEmailAddress": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "createdTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "participantId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "emailAddress": {
+            "type": "string"
+          },
+          "entityVersion": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "_links": {
+            "$ref": "#/components/schemas/Links"
+          }
+        }
+      },
+      "PagedModelEntityModelEmailAddress": {
+        "type": "object",
+        "properties": {
+          "_embedded": {
+            "type": "object",
+            "properties": {
+              "emailAddresses": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/EntityModelEmailAddress"
                 }
               }
             }
@@ -8271,7 +8260,7 @@
           }
         }
       },
-      "EntityModelEmailAddress": {
+      "EntityModelUnauffaelligerTag": {
         "type": "object",
         "properties": {
           "id": {
@@ -8286,11 +8275,7 @@
             "type": "integer",
             "format": "int64"
           },
-          "participantId": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "emailAddress": {
+          "mstId": {
             "type": "string"
           },
           "entityVersion": {
@@ -8302,16 +8287,16 @@
           }
         }
       },
-      "PagedModelEntityModelEmailAddress": {
+      "PagedModelEntityModelUnauffaelligerTag": {
         "type": "object",
         "properties": {
           "_embedded": {
             "type": "object",
             "properties": {
-              "emailAddresses": {
+              "unauffaelligerTags": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/EntityModelEmailAddress"
+                  "$ref": "#/components/schemas/EntityModelUnauffaelligerTag"
                 }
               }
             }
@@ -8324,87 +8309,336 @@
           }
         }
       },
+      "CollectionModelObject": {
+        "type": "object",
+        "properties": {
+          "_embedded": {
+            "type": "object",
+            "properties": {
+              "objects": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "_links": {
+            "$ref": "#/components/schemas/Links"
+          }
+        }
+      },
+      "CollectionModelEntityModelUnauffaelligerTag": {
+        "type": "object",
+        "properties": {
+          "_embedded": {
+            "type": "object",
+            "properties": {
+              "unauffaelligerTags": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/EntityModelUnauffaelligerTag"
+                }
+              }
+            }
+          },
+          "_links": {
+            "$ref": "#/components/schemas/Links"
+          }
+        }
+      },
+      "Completion": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "contexts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "nullable": true
+          },
+          "weight": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        }
+      },
+      "EntityModelCustomSuggest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fkid": {
+            "type": "string"
+          },
+          "suggest": {
+            "$ref": "#/components/schemas/Completion"
+          },
+          "_links": {
+            "$ref": "#/components/schemas/Links"
+          }
+        }
+      },
+      "PagedModelEntityModelCustomSuggest": {
+        "type": "object",
+        "properties": {
+          "_embedded": {
+            "type": "object",
+            "properties": {
+              "customSuggests": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/EntityModelCustomSuggest"
+                }
+              }
+            }
+          },
+          "_links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "page": {
+            "$ref": "#/components/schemas/PageMetadata"
+          }
+        }
+      },
+      "CollectionModelEntityModelCustomSuggest": {
+        "type": "object",
+        "properties": {
+          "_embedded": {
+            "type": "object",
+            "properties": {
+              "customSuggests": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/EntityModelCustomSuggest"
+                }
+              }
+            }
+          },
+          "_links": {
+            "$ref": "#/components/schemas/Links"
+          }
+        }
+      },
+      "EntityModelMessstelle": {
+        "type": "object",
+        "properties": {
+          "mstId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "IN_PLANUNG",
+              "IN_BESTAND",
+              "AUSSER_BETRIEB",
+              "ABGEBAUT",
+              "UNBEKANNT"
+            ]
+          },
+          "realisierungsdatum": {
+            "type": "string",
+            "format": "date"
+          },
+          "abbaudatum": {
+            "type": "string",
+            "format": "date"
+          },
+          "stadtbezirkNummer": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "bemerkung": {
+            "type": "string"
+          },
+          "fahrzeugklasse": {
+            "$ref": "#/components/schemas/Fahrzeugklasse"
+          },
+          "detektierteVerkehrsart": {
+            "$ref": "#/components/schemas/Verkehrsart"
+          },
+          "hersteller": {
+            "type": "string"
+          },
+          "datumLetztePlausibleMessung": {
+            "type": "string",
+            "format": "date"
+          },
+          "punkt": {
+            "$ref": "#/components/schemas/GeoPoint"
+          },
+          "sichtbarDatenportal": {
+            "type": "boolean"
+          },
+          "geprueft": {
+            "type": "boolean"
+          },
+          "kommentar": {
+            "type": "string"
+          },
+          "standort": {
+            "type": "string"
+          },
+          "suchwoerter": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "customSuchwoerter": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "messquerschnitte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Messquerschnitt"
+            }
+          },
+          "messfaehigkeiten": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Messfaehigkeit"
+            }
+          },
+          "lageplanVorhanden": {
+            "type": "boolean"
+          },
+          "_links": {
+            "$ref": "#/components/schemas/Links"
+          }
+        }
+      },
+      "GeoPoint": {
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "format": "double"
+          },
+          "lon": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "Messfaehigkeit": {
+        "type": "object",
+        "properties": {
+          "gueltigAb": {
+            "type": "string",
+            "format": "date"
+          },
+          "gueltigBis": {
+            "type": "string",
+            "format": "date"
+          },
+          "fahrzeugklasse": {
+            "$ref": "#/components/schemas/Fahrzeugklasse"
+          },
+          "intervall": {
+            "$ref": "#/components/schemas/ZaehldatenIntervall"
+          }
+        }
+      },
+      "Messquerschnitt": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "mqId": {
+            "type": "string"
+          },
+          "punkt": {
+            "$ref": "#/components/schemas/GeoPoint"
+          },
+          "strassenname": {
+            "type": "string"
+          },
+          "lageMessquerschnitt": {
+            "type": "string"
+          },
+          "fahrtrichtung": {
+            "type": "string"
+          },
+          "anzahlFahrspuren": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "anzahlDetektoren": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "standort": {
+            "type": "string"
+          }
+        }
+      },
+      "Verkehrsart": {
+        "type": "string",
+        "enum": ["KFZ", "RAD", "UNBEKANNT"]
+      },
+      "PagedModelEntityModelMessstelle": {
+        "type": "object",
+        "properties": {
+          "_embedded": {
+            "type": "object",
+            "properties": {
+              "messstelles": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/EntityModelMessstelle"
+                }
+              }
+            }
+          },
+          "_links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "page": {
+            "$ref": "#/components/schemas/PageMetadata"
+          }
+        }
+      },
+      "CollectionModelEntityModelMessstelle": {
+        "type": "object",
+        "properties": {
+          "_embedded": {
+            "type": "object",
+            "properties": {
+              "messstelles": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/EntityModelMessstelle"
+                }
+              }
+            }
+          },
+          "_links": {
+            "$ref": "#/components/schemas/Links"
+          }
+        }
+      },
       "Bewegungsrichtung": {
         "type": "string",
         "enum": ["EIN", "AUS"]
-      },
-      "Himmelsrichtung": {
-        "type": "string",
-        "enum": ["N", "NO", "O", "SO", "S", "SW", "W", "NW"]
-      },
-      "Hochrechnung": {
-        "type": "object",
-        "properties": {
-          "faktorKfz": {
-            "type": "number"
-          },
-          "faktorSv": {
-            "type": "number"
-          },
-          "faktorGv": {
-            "type": "number"
-          },
-          "hochrechnungKfz": {
-            "type": "number"
-          },
-          "hochrechnungSv": {
-            "type": "number"
-          },
-          "hochrechnungGv": {
-            "type": "number"
-          },
-          "hochrechnungRad": {
-            "type": "integer",
-            "format": "int32"
-          }
-        }
-      },
-      "Laengsverkehr": {
-        "type": "object",
-        "properties": {
-          "knotenarm": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "richtung": {
-            "$ref": "#/components/schemas/Bewegungsrichtung"
-          },
-          "strassenseite": {
-            "$ref": "#/components/schemas/Himmelsrichtung"
-          }
-        }
-      },
-      "Querungsverkehr": {
-        "type": "object",
-        "properties": {
-          "knotenarm": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "richtung": {
-            "$ref": "#/components/schemas/Himmelsrichtung"
-          }
-        }
-      },
-      "Verkehrsbeziehung": {
-        "type": "object",
-        "properties": {
-          "von": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "nach": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "fahrbewegungKreisverkehr": {
-            "type": "string",
-            "enum": ["HINEIN", "HERAUS", "VORBEI"]
-          },
-          "strassenseite": {
-            "$ref": "#/components/schemas/Himmelsrichtung"
-          }
-        }
       },
       "EntityModelZeitintervall": {
         "required": ["endeUhrzeit", "startUhrzeit"],
@@ -8506,6 +8740,84 @@
           }
         }
       },
+      "Himmelsrichtung": {
+        "type": "string",
+        "enum": ["N", "NO", "O", "SO", "S", "SW", "W", "NW"]
+      },
+      "Hochrechnung": {
+        "type": "object",
+        "properties": {
+          "faktorKfz": {
+            "type": "number"
+          },
+          "faktorSv": {
+            "type": "number"
+          },
+          "faktorGv": {
+            "type": "number"
+          },
+          "hochrechnungKfz": {
+            "type": "number"
+          },
+          "hochrechnungSv": {
+            "type": "number"
+          },
+          "hochrechnungGv": {
+            "type": "number"
+          },
+          "hochrechnungRad": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Laengsverkehr": {
+        "type": "object",
+        "properties": {
+          "knotenarm": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "richtung": {
+            "$ref": "#/components/schemas/Bewegungsrichtung"
+          },
+          "strassenseite": {
+            "$ref": "#/components/schemas/Himmelsrichtung"
+          }
+        }
+      },
+      "Querungsverkehr": {
+        "type": "object",
+        "properties": {
+          "knotenarm": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "richtung": {
+            "$ref": "#/components/schemas/Himmelsrichtung"
+          }
+        }
+      },
+      "Verkehrsbeziehung": {
+        "type": "object",
+        "properties": {
+          "von": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nach": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fahrbewegungKreisverkehr": {
+            "type": "string",
+            "enum": ["HINEIN", "HERAUS", "VORBEI"]
+          },
+          "strassenseite": {
+            "$ref": "#/components/schemas/Himmelsrichtung"
+          }
+        }
+      },
       "PagedModelEntityModelZeitintervall": {
         "type": "object",
         "properties": {
@@ -8547,19 +8859,7 @@
           }
         }
       },
-      "TagesTyp": {
-        "type": "string",
-        "enum": [
-          "UNSPECIFIED",
-          "WERKTAG_DI_MI_DO",
-          "WERKTAG_MO_FR",
-          "SAMSTAG",
-          "SONNTAG_FEIERTAG",
-          "WERKTAG_FERIEN",
-          "MO_SO"
-        ]
-      },
-      "EntityModelUnauffaelligerTag": {
+      "EntityModelPkwEinheit": {
         "type": "object",
         "properties": {
           "id": {
@@ -8574,161 +8874,6 @@
             "type": "integer",
             "format": "int64"
           },
-          "mstId": {
-            "type": "string"
-          },
-          "entityVersion": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "_links": {
-            "$ref": "#/components/schemas/Links"
-          }
-        }
-      },
-      "PagedModelEntityModelUnauffaelligerTag": {
-        "type": "object",
-        "properties": {
-          "_embedded": {
-            "type": "object",
-            "properties": {
-              "unauffaelligerTags": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/EntityModelUnauffaelligerTag"
-                }
-              }
-            }
-          },
-          "_links": {
-            "$ref": "#/components/schemas/Links"
-          },
-          "page": {
-            "$ref": "#/components/schemas/PageMetadata"
-          }
-        }
-      },
-      "EntityModelKalendertag": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "createdTime": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "version": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "datum": {
-            "type": "string",
-            "format": "date"
-          },
-          "tagestyp": {
-            "$ref": "#/components/schemas/TagesTyp"
-          },
-          "nextStartDateToLoadUnauffaelligeTage": {
-            "type": "boolean"
-          },
-          "entityVersion": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "_links": {
-            "$ref": "#/components/schemas/Links"
-          }
-        }
-      },
-      "CollectionModelObject": {
-        "type": "object",
-        "properties": {
-          "_embedded": {
-            "type": "object",
-            "properties": {
-              "objects": {
-                "type": "array",
-                "items": {
-                  "type": "object"
-                }
-              }
-            }
-          },
-          "_links": {
-            "$ref": "#/components/schemas/Links"
-          }
-        }
-      },
-      "CollectionModelEntityModelUnauffaelligerTag": {
-        "type": "object",
-        "properties": {
-          "_embedded": {
-            "type": "object",
-            "properties": {
-              "unauffaelligerTags": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/EntityModelUnauffaelligerTag"
-                }
-              }
-            }
-          },
-          "_links": {
-            "$ref": "#/components/schemas/Links"
-          }
-        }
-      },
-      "Fahrzeug": {
-        "type": "string",
-        "enum": [
-          "KFZ",
-          "SV",
-          "GV",
-          "SV_P",
-          "GV_P",
-          "PKW",
-          "LKW",
-          "LZ",
-          "BUS",
-          "KRAD",
-          "RAD",
-          "FUSS",
-          "PKW_EINHEIT"
-        ]
-      },
-      "GeoPoint": {
-        "type": "object",
-        "properties": {
-          "lat": {
-            "type": "number",
-            "format": "double"
-          },
-          "lon": {
-            "type": "number",
-            "format": "double"
-          }
-        }
-      },
-      "Knotenarm": {
-        "type": "object",
-        "properties": {
-          "nummer": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "filename": {
-            "type": "string"
-          },
-          "strassenname": {
-            "type": "string"
-          }
-        }
-      },
-      "PkwEinheit": {
-        "type": "object",
-        "properties": {
           "pkw": {
             "type": "number"
           },
@@ -8749,6 +8894,240 @@
           },
           "fussgaenger": {
             "type": "number"
+          },
+          "entityVersion": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "_links": {
+            "$ref": "#/components/schemas/Links"
+          }
+        }
+      },
+      "PkwEinheit": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "createdTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "pkw": {
+            "type": "number"
+          },
+          "lkw": {
+            "type": "number"
+          },
+          "lastzuege": {
+            "type": "number"
+          },
+          "busse": {
+            "type": "number"
+          },
+          "kraftraeder": {
+            "type": "number"
+          },
+          "fahrradfahrer": {
+            "type": "number"
+          },
+          "fussgaenger": {
+            "type": "number"
+          },
+          "entityVersion": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "PagedModelEntityModelPkwEinheit": {
+        "type": "object",
+        "properties": {
+          "_embedded": {
+            "type": "object",
+            "properties": {
+              "pkwEinheits": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/EntityModelPkwEinheit"
+                }
+              }
+            }
+          },
+          "_links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "page": {
+            "$ref": "#/components/schemas/PageMetadata"
+          }
+        }
+      },
+      "EntityModelHochrechnungsfaktor": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "createdTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "matrix": {
+            "type": "string"
+          },
+          "kfz": {
+            "type": "number",
+            "format": "double"
+          },
+          "sv": {
+            "type": "number",
+            "format": "double"
+          },
+          "gv": {
+            "type": "number",
+            "format": "double"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "defaultFaktor": {
+            "type": "boolean"
+          },
+          "entityVersion": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "_links": {
+            "$ref": "#/components/schemas/Links"
+          }
+        }
+      },
+      "PagedModelEntityModelHochrechnungsfaktor": {
+        "type": "object",
+        "properties": {
+          "_embedded": {
+            "type": "object",
+            "properties": {
+              "hochrechnungsfaktors": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/EntityModelHochrechnungsfaktor"
+                }
+              }
+            }
+          },
+          "_links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "page": {
+            "$ref": "#/components/schemas/PageMetadata"
+          }
+        }
+      },
+      "EntityModelZaehlstelle": {
+        "type": "object",
+        "properties": {
+          "nummer": {
+            "type": "string"
+          },
+          "stadtbezirk": {
+            "type": "string"
+          },
+          "stadtbezirkNummer": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "kommentar": {
+            "type": "string"
+          },
+          "punkt": {
+            "$ref": "#/components/schemas/GeoPoint"
+          },
+          "letzteZaehlungMonatNummer": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "letzteZaehlungMonat": {
+            "type": "string"
+          },
+          "letzteZaehlungJahr": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "grundLetzteZaehlung": {
+            "type": "string"
+          },
+          "suchwoerter": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "customSuchwoerter": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "zaehlungen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Zaehlung"
+            }
+          },
+          "sichtbarDatenportal": {
+            "type": "boolean"
+          },
+          "punktUtm": {
+            "$ref": "#/components/schemas/PositionUTM"
+          },
+          "_links": {
+            "$ref": "#/components/schemas/Links"
+          }
+        }
+      },
+      "Fahrzeug": {
+        "type": "string",
+        "enum": [
+          "KFZ",
+          "SV",
+          "GV",
+          "SV_P",
+          "GV_P",
+          "PKW",
+          "LKW",
+          "LFW",
+          "LZ",
+          "BUS",
+          "KRAD",
+          "RAD",
+          "FUSS",
+          "PKW_EINHEIT"
+        ]
+      },
+      "Knotenarm": {
+        "type": "object",
+        "properties": {
+          "nummer": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "strassenname": {
+            "type": "string"
           }
         }
       },
@@ -8908,68 +9287,6 @@
           }
         }
       },
-      "EntityModelZaehlstelle": {
-        "type": "object",
-        "properties": {
-          "nummer": {
-            "type": "string"
-          },
-          "stadtbezirk": {
-            "type": "string"
-          },
-          "stadtbezirkNummer": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "kommentar": {
-            "type": "string"
-          },
-          "punkt": {
-            "$ref": "#/components/schemas/GeoPoint"
-          },
-          "letzteZaehlungMonatNummer": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "letzteZaehlungMonat": {
-            "type": "string"
-          },
-          "letzteZaehlungJahr": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "grundLetzteZaehlung": {
-            "type": "string"
-          },
-          "suchwoerter": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "customSuchwoerter": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "zaehlungen": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Zaehlung"
-            }
-          },
-          "sichtbarDatenportal": {
-            "type": "boolean"
-          },
-          "punktUtm": {
-            "$ref": "#/components/schemas/PositionUTM"
-          },
-          "_links": {
-            "$ref": "#/components/schemas/Links"
-          }
-        }
-      },
       "PagedModelEntityModelZaehlstelle": {
         "type": "object",
         "properties": {
@@ -9002,306 +9319,6 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/EntityModelZaehlstelle"
-                }
-              }
-            }
-          },
-          "_links": {
-            "$ref": "#/components/schemas/Links"
-          }
-        }
-      },
-      "EntityModelPkwEinheit": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "createdTime": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "version": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "pkw": {
-            "type": "number"
-          },
-          "lkw": {
-            "type": "number"
-          },
-          "lastzuege": {
-            "type": "number"
-          },
-          "busse": {
-            "type": "number"
-          },
-          "kraftraeder": {
-            "type": "number"
-          },
-          "fahrradfahrer": {
-            "type": "number"
-          },
-          "fussgaenger": {
-            "type": "number"
-          },
-          "entityVersion": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "_links": {
-            "$ref": "#/components/schemas/Links"
-          }
-        }
-      },
-      "PagedModelEntityModelPkwEinheit": {
-        "type": "object",
-        "properties": {
-          "_embedded": {
-            "type": "object",
-            "properties": {
-              "pkwEinheits": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/EntityModelPkwEinheit"
-                }
-              }
-            }
-          },
-          "_links": {
-            "$ref": "#/components/schemas/Links"
-          },
-          "page": {
-            "$ref": "#/components/schemas/PageMetadata"
-          }
-        }
-      },
-      "PagedModelEntityModelKalendertag": {
-        "type": "object",
-        "properties": {
-          "_embedded": {
-            "type": "object",
-            "properties": {
-              "kalendertags": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/EntityModelKalendertag"
-                }
-              }
-            }
-          },
-          "_links": {
-            "$ref": "#/components/schemas/Links"
-          },
-          "page": {
-            "$ref": "#/components/schemas/PageMetadata"
-          }
-        }
-      },
-      "CollectionModelEntityModelKalendertag": {
-        "type": "object",
-        "properties": {
-          "_embedded": {
-            "type": "object",
-            "properties": {
-              "kalendertags": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/EntityModelKalendertag"
-                }
-              }
-            }
-          },
-          "_links": {
-            "$ref": "#/components/schemas/Links"
-          }
-        }
-      },
-      "Messfaehigkeit": {
-        "type": "object",
-        "properties": {
-          "gueltigAb": {
-            "type": "string",
-            "format": "date"
-          },
-          "gueltigBis": {
-            "type": "string",
-            "format": "date"
-          },
-          "fahrzeugklasse": {
-            "$ref": "#/components/schemas/Fahrzeugklasse"
-          },
-          "intervall": {
-            "$ref": "#/components/schemas/ZaehldatenIntervall"
-          }
-        }
-      },
-      "Messquerschnitt": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "mqId": {
-            "type": "string"
-          },
-          "punkt": {
-            "$ref": "#/components/schemas/GeoPoint"
-          },
-          "strassenname": {
-            "type": "string"
-          },
-          "lageMessquerschnitt": {
-            "type": "string"
-          },
-          "fahrtrichtung": {
-            "type": "string"
-          },
-          "anzahlFahrspuren": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "anzahlDetektoren": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "standort": {
-            "type": "string"
-          }
-        }
-      },
-      "Verkehrsart": {
-        "type": "string",
-        "enum": ["KFZ", "RAD", "UNBEKANNT"]
-      },
-      "EntityModelMessstelle": {
-        "type": "object",
-        "properties": {
-          "mstId": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "IN_PLANUNG",
-              "IN_BESTAND",
-              "AUSSER_BETRIEB",
-              "ABGEBAUT",
-              "UNBEKANNT"
-            ]
-          },
-          "realisierungsdatum": {
-            "type": "string",
-            "format": "date"
-          },
-          "abbaudatum": {
-            "type": "string",
-            "format": "date"
-          },
-          "stadtbezirkNummer": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "bemerkung": {
-            "type": "string"
-          },
-          "fahrzeugklasse": {
-            "$ref": "#/components/schemas/Fahrzeugklasse"
-          },
-          "detektierteVerkehrsart": {
-            "$ref": "#/components/schemas/Verkehrsart"
-          },
-          "hersteller": {
-            "type": "string"
-          },
-          "datumLetztePlausibleMessung": {
-            "type": "string",
-            "format": "date"
-          },
-          "punkt": {
-            "$ref": "#/components/schemas/GeoPoint"
-          },
-          "sichtbarDatenportal": {
-            "type": "boolean"
-          },
-          "geprueft": {
-            "type": "boolean"
-          },
-          "kommentar": {
-            "type": "string"
-          },
-          "standort": {
-            "type": "string"
-          },
-          "suchwoerter": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "customSuchwoerter": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "messquerschnitte": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Messquerschnitt"
-            }
-          },
-          "messfaehigkeiten": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Messfaehigkeit"
-            }
-          },
-          "lageplanVorhanden": {
-            "type": "boolean"
-          },
-          "_links": {
-            "$ref": "#/components/schemas/Links"
-          }
-        }
-      },
-      "PagedModelEntityModelMessstelle": {
-        "type": "object",
-        "properties": {
-          "_embedded": {
-            "type": "object",
-            "properties": {
-              "messstelles": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/EntityModelMessstelle"
-                }
-              }
-            }
-          },
-          "_links": {
-            "$ref": "#/components/schemas/Links"
-          },
-          "page": {
-            "$ref": "#/components/schemas/PageMetadata"
-          }
-        }
-      },
-      "CollectionModelEntityModelMessstelle": {
-        "type": "object",
-        "properties": {
-          "_embedded": {
-            "type": "object",
-            "properties": {
-              "messstelles": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/EntityModelMessstelle"
                 }
               }
             }
@@ -12015,22 +12032,22 @@
             "type": "integer",
             "format": "int32"
           },
+          "kfz": {
+            "type": "number"
+          },
           "anteilGueterverkehrAnKfzProzent": {
             "type": "number"
           },
           "anteilSchwerverkehrAnKfzProzent": {
             "type": "number"
           },
-          "gesamt": {
-            "type": "number"
-          },
-          "kfz": {
-            "type": "number"
-          },
           "gueterverkehr": {
             "type": "number"
           },
           "schwerverkehr": {
+            "type": "number"
+          },
+          "gesamt": {
             "type": "number"
           }
         }
@@ -12703,13 +12720,16 @@
           "showPkwEinheiten": {
             "type": "boolean"
           },
+          "rightBorderFahrzeugtypen": {
+            "type": "string"
+          },
+          "rightBorderFahrzeugklassen": {
+            "type": "string"
+          },
           "rightBorderAnteile": {
             "type": "string"
           },
           "showTabsFahrzeugklassen": {
-            "type": "boolean"
-          },
-          "showTabsFahrzeugtypen": {
             "type": "boolean"
           },
           "colWidthFahrzeugklassen": {
@@ -12720,18 +12740,15 @@
             "type": "integer",
             "format": "int32"
           },
-          "colWidthAnteile": {
-            "type": "integer",
-            "format": "int32"
+          "showTabsFahrzeugtypen": {
+            "type": "boolean"
           },
           "showTabsAnteile": {
             "type": "boolean"
           },
-          "rightBorderFahrzeugklassen": {
-            "type": "string"
-          },
-          "rightBorderFahrzeugtypen": {
-            "type": "string"
+          "colWidthAnteile": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -14140,22 +14157,22 @@
           "zaehlsituationErweitert": {
             "type": "string"
           },
+          "kfz": {
+            "type": "number"
+          },
           "anteilGueterverkehrAnKfzProzent": {
             "type": "number"
           },
           "anteilSchwerverkehrAnKfzProzent": {
             "type": "number"
           },
-          "gesamt": {
-            "type": "number"
-          },
-          "kfz": {
-            "type": "number"
-          },
           "gueterverkehr": {
             "type": "number"
           },
           "schwerverkehr": {
+            "type": "number"
+          },
+          "gesamt": {
             "type": "number"
           }
         }

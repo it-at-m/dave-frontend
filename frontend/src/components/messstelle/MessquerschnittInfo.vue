@@ -5,7 +5,7 @@
   >
     <v-row
       v-for="(messquerschnitt, index) in props.messstelle.messquerschnitte"
-      :key="messquerschnitt.mstId"
+      :key="messquerschnitt.mqId"
       no-gutters
     >
       <v-sheet
@@ -18,11 +18,13 @@
           ID MQ: {{ messquerschnitt.mqId }} |
           <fahrtrichtung-icon
             size="small"
-            :fahrtrichtung="messquerschnitt.fahrtrichtung"
+            :fahrtrichtung="messquerschnitt.fahrtrichtung ?? ''"
           />
         </span>
         <br />
-        <fahrspuren-anzeige :fahrspuren="messquerschnitt.anzahlFahrspuren" />
+        <fahrspuren-anzeige
+          :fahrspuren="messquerschnitt.anzahlFahrspuren ?? -1"
+        />
         <br />
         <span class="text-caption">
           {{ messquerschnitt.standort }}
@@ -33,14 +35,14 @@
 </template>
 
 <script setup lang="ts">
-import type MessstelleInfoType from "@/types/messstelle/MessstelleInfoType";
+import type { ReadMessstelleInfoDTO } from "@/api/client";
 
 import FahrspurenAnzeige from "@/components/messstelle/FahrspurenAnzeige.vue";
 import FahrtrichtungIcon from "@/components/messstelle/icons/FahrtrichtungIcon.vue";
 import { useAlternateRowColor } from "@/util/AlternateRowColorUtil";
 
 interface Props {
-  messstelle: MessstelleInfoType;
+  messstelle: ReadMessstelleInfoDTO;
 }
 
 const props = defineProps<Props>();

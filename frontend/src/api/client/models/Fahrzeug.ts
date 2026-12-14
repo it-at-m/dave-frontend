@@ -24,6 +24,7 @@ export const Fahrzeug = {
   GvP: "GV_P",
   Pkw: "PKW",
   Lkw: "LKW",
+  Lfw: "LFW",
   Lz: "LZ",
   Bus: "BUS",
   Krad: "KRAD",

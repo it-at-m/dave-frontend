@@ -81,9 +81,12 @@
 </template>
 
 <script setup lang="ts">
-import type { BaseAsset, MessstelleAuswertungIdDTO } from "@/api/client";
+import type {
+  BaseAsset,
+  MessstelleAuswertungIdDTO,
+  ReadMessstelleInfoDTO,
+} from "@/api/client";
 import type MessstelleAuswertungOptions from "@/types/messstelle/auswertung/MessstelleAuswertungOptions";
-import type MessstelleInfoType from "@/types/messstelle/MessstelleInfoType";
 
 import { head } from "lodash";
 import { computed, ref, watch } from "vue";
@@ -111,7 +114,7 @@ const messstelleninfo = ref(false);
 const messinfo = ref(false);
 const legende = ref(false);
 const statistik = ref(false);
-const selectedMessstelle = ref<MessstelleInfoType | undefined>(undefined);
+const selectedMessstelle = ref<ReadMessstelleInfoDTO | undefined>(undefined);
 
 const isSingeleMessstelleSelected = computed(() => {
   return options.value.messstelleAuswertungIds.length === 1;
@@ -196,7 +199,7 @@ function createMessstelleInfo(
 
     const messquerschnitteInfo =
       selectedMessstelle.value.messquerschnitte.filter((value) =>
-        selectedAuswertungId.mqIds.has(value.mqId)
+        selectedAuswertungId.mqIds.has(value.mqId ?? "")
       );
     if (messquerschnitteInfo.length > 0) {
       let text = "Messquerschnitt(e):<br/>";
