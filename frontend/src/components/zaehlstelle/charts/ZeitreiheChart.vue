@@ -28,9 +28,8 @@ import { computed, provide, ref, watch } from "vue";
 import VChart, { THEME_KEY } from "vue-echarts";
 import { useDisplay } from "vuetify";
 
-import { Zaehlart } from "@/api/client";
+import { Fahrzeug, Zaehlart } from "@/api/client";
 import { useZaehlstelleStore } from "@/store/ZaehlstelleStore";
-import Fahrzeug from "@/types/enum/Fahrzeug";
 import Zeitauswahl from "@/types/enum/Zeitauswahl";
 import {
   zeitblockInfo,
@@ -486,35 +485,35 @@ function getDataViewColumns(): DataViewColumn[] {
     columns.push({
       name: KRAFTFAHRZEUGVERKEHR,
       values: props.zeitreiheDaten.kfz,
-      fahrzeug: Fahrzeug.KFZ,
+      fahrzeug: Fahrzeug.Kfz,
     });
   }
   if (filterOptions.value.schwerverkehr) {
     columns.push({
       name: SCHWERVERKEHR,
       values: props.zeitreiheDaten.sv,
-      fahrzeug: Fahrzeug.SV,
+      fahrzeug: Fahrzeug.Sv,
     });
   }
   if (filterOptions.value.gueterverkehr) {
     columns.push({
       name: GUETERVERKEHR,
       values: props.zeitreiheDaten.gv,
-      fahrzeug: Fahrzeug.GV,
+      fahrzeug: Fahrzeug.Gv,
     });
   }
   if (filterOptions.value.radverkehr) {
     columns.push({
       name: RADVERKEHR,
       values: props.zeitreiheDaten.rad,
-      fahrzeug: Fahrzeug.RAD,
+      fahrzeug: Fahrzeug.Rad,
     });
   }
   if (filterOptions.value.fussverkehr) {
     columns.push({
       name: FUSSVERKEHR,
       values: props.zeitreiheDaten.fuss,
-      fahrzeug: Fahrzeug.FUSS,
+      fahrzeug: Fahrzeug.Fuss,
     });
   }
   if (filterOptions.value.zeitreiheGesamt) {
@@ -524,14 +523,14 @@ function getDataViewColumns(): DataViewColumn[] {
     columns.push({
       name: SCHWERVERKEHRSANTEIL,
       values: props.zeitreiheDaten.svAnteilInProzent,
-      fahrzeug: Fahrzeug.SV_P,
+      fahrzeug: Fahrzeug.SvP,
     });
   }
   if (filterOptions.value.gueterverkehrsanteilProzent) {
     columns.push({
       name: GUETERVERKEHRSANTEIL,
       values: props.zeitreiheDaten.gvAnteilInProzent,
-      fahrzeug: Fahrzeug.GV_P,
+      fahrzeug: Fahrzeug.GvP,
     });
   }
 

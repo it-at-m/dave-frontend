@@ -26,12 +26,12 @@
 </template>
 
 <script setup lang="ts">
-import type MessstelleInfoType from "@/types/messstelle/MessstelleInfoType";
+import type { ReadMessstelleInfoDTO } from "@/api/client";
 
 import { computed } from "vue";
 
 interface Props {
-  messstelle: MessstelleInfoType;
+  messstelle: ReadMessstelleInfoDTO;
 }
 
 const props = defineProps<Props>();

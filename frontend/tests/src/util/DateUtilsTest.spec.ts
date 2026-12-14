@@ -101,4 +101,14 @@ describe("DateUtilsTest", () => {
     result = useDateUtils().isGreaterThanFiveYears(startDate, endDate);
     expect(result).toBe(true);
   });
+
+  it("formatDateToISO: behält das lokale Kalenderdatum bei", () => {
+    const date = new Date(2025, 1, 5); // 5. Februar, lokale Mitternacht
+
+    expect(useDateUtils().formatDateToISO(date)).toBe("2025-02-05");
+  });
+
+  it("formatDateToISO: gibt bei undefined einen leeren String zurück", () => {
+    expect(useDateUtils().formatDateToISO(undefined)).toBe("");
+  });
 });

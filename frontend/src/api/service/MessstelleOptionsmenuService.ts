@@ -18,9 +18,7 @@ export default class MessstelleOptionsmenuService {
 
   static getAuffaelligeTage(mstId: string): Promise<AuffaelligeTageDto> {
     return handleOpenApiError(
-      this.API.getAuffaelligeTageRaw({ mstId }).then((response) =>
-        response.raw.json()
-      ),
+      this.API.getAuffaelligeTage({ mstId }),
       "Beim Laden der auffälligen Tage ist ein Fehler aufgetreten."
     );
   }
@@ -29,10 +27,10 @@ export default class MessstelleOptionsmenuService {
     data: ValidateZeitraumAndTagestypForMessstelleDto
   ): Promise<ValidatedZeitraumAndTagestypDto> {
     return handleOpenApiError(
-      this.API.validateZeitraumAndTagestypRaw({
+      this.API.validateZeitraumAndTagestyp({
         validateZeitraumAndTagestypForMessstelleDto:
           data as unknown as GeneratedValidateZeitraumAndTagestypForMessstelleDTO,
-      }).then((response) => response.raw.json()),
+      }),
       "Beim Validieren des Zeitraums und Tagestyps ist ein Fehler aufgetreten."
     );
   }

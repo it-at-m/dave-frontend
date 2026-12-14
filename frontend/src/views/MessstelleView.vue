@@ -15,7 +15,6 @@
             :stadtbezirk-nummer="messstelle.stadtbezirkNummer"
             :stadtbezirk="messstelle.stadtbezirk"
             :standort="messstelle.standort"
-            :name="messstelle.name"
             :height="headerHeightVh"
             :minheight="headerHeightVh"
             :lageplan-vorhanden="messstelle.lageplanVorhanden"
@@ -48,7 +47,7 @@
   </v-sheet>
 </template>
 <script setup lang="ts">
-import type MessstelleInfoType from "@/types/messstelle/MessstelleInfoType";
+import type { ReadMessstelleInfoDTO } from "@/api/client";
 
 import { computed, onMounted, ref } from "vue";
 import { useDisplay } from "vuetify";
@@ -68,8 +67,8 @@ import { useSnackbarStore } from "@/store/SnackbarStore";
 import { useDateUtils } from "@/util/DateUtils";
 import DefaultObjectCreator from "@/util/DefaultObjectCreator";
 
-const messstelle = ref<MessstelleInfoType>(
-  DefaultObjectCreator.createDefaultMessstelleInfoDTO()
+const messstelle = ref<ReadMessstelleInfoDTO>(
+  DefaultObjectCreator.createDefaultReadMessstelleInfoDTO()
 );
 const display = useDisplay();
 const messstelleStore = useMessstelleStore();
@@ -127,10 +126,7 @@ const rightContentHeightVh = computed(() => {
 
 const latlng = computed(() => {
   if (messstelle.value.latitude && messstelle.value.longitude) {
-    return [
-      parseFloat(messstelle.value.latitude),
-      parseFloat(messstelle.value.longitude),
-    ];
+    return [messstelle.value.latitude, messstelle.value.longitude];
   }
   return [];
 });

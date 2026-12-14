@@ -19,10 +19,10 @@ export default class LadeMessdatenService {
   ): Promise<LadeProcessedMesswerteDto> {
     const messstelleOptionsDTO = MessstelleOptionsMapper.toBackend(options);
     return handleOpenApiError(
-      this.API.ladeMesswerteRaw({
+      this.API.ladeMesswerte({
         messstelleId,
         messstelleOptionsDto: messstelleOptionsDTO,
-      }).then((response) => response.raw.json()),
+      }),
       "Beim Laden der aufbreiteteten Messdaten ist ein Fehler aufgetreten."
     );
   }

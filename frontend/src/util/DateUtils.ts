@@ -1,6 +1,7 @@
 import { head, isEmpty, isEqual, isNil, last, toArray } from "lodash";
 import moment from "moment";
 
+import { serializeDate } from "@/api/client";
 import i18n from "@/plugins/i18n";
 import { useSnackbarStore } from "@/store/SnackbarStore";
 
@@ -35,7 +36,7 @@ export function useDateUtils() {
     if (!date) {
       return "";
     }
-    return date.toISOString().slice(0, 10);
+    return serializeDate(date);
   }
 
   function getTimeOfDate(date: Date): string {
