@@ -44,7 +44,7 @@ import Zeitauswahl from "@/types/enum/Zeitauswahl";
 import Suggest from "@/types/suche/Suggest";
 
 export default class DefaultObjectCreator {
-  public static createDefaultZaehlstelleKarte(): ZaehlstelleKarteDto {
+  public static createDefaultZaehlstelleKarteDto(): ZaehlstelleKarteDto {
     return {
       fachId: "",
       type: "",
@@ -98,7 +98,7 @@ export default class DefaultObjectCreator {
     };
   }
 
-  public static createDefaultFahrzeugOptions(): FahrzeugOptionsDto {
+  public static createDefaultFahrzeugOptionsDto(): FahrzeugOptionsDto {
     return {
       kraftfahrzeugverkehr: false,
       schwerverkehr: false,
@@ -126,7 +126,7 @@ export default class DefaultObjectCreator {
       stundensumme: true,
       tagessumme: true,
       rounding: Rounding.None,
-      fahrzeuge: this.createDefaultFahrzeugOptions(),
+      fahrzeuge: this.createDefaultFahrzeugOptionsDto(),
       intervall: "" as ZaehldatenIntervall,
       messquerschnittIds: [],
       tagesTyp: TagesTyp.Unspecified,
@@ -163,7 +163,7 @@ export default class DefaultObjectCreator {
     };
   }
 
-  public static createDefaultZaehlstelleHeaderDto(): LeseZaehlstelleDto {
+  public static createDefaultLeseZaehlstelleDto(): LeseZaehlstelleDto {
     return {
       id: "",
       nummer: "",
@@ -188,7 +188,7 @@ export default class DefaultObjectCreator {
     };
   }
 
-  public static createDefaultLadeZaehlungDto(): LadeZaehlung {
+  public static createDefaultLadeZaehlung(): LadeZaehlung {
     return {
       datum: "",
       jahr: "",
@@ -225,7 +225,7 @@ export default class DefaultObjectCreator {
     };
   }
 
-  public static createDefaultZaehlstelleOptionsDto(): Options {
+  public static createDefaultZaehlstelleOptions(): Options {
     return {
       beideRichtungen: false,
       vergleichszaehlungsId: null,
@@ -276,7 +276,7 @@ export default class DefaultObjectCreator {
     };
   }
 
-  public static createDefaultMessfaehigkeitDto(): Messfaehigkeit {
+  public static createDefaultMessfaehigkeit(): Messfaehigkeit {
     return {
       fahrzeugklasse: Fahrzeugklasse.AchtPlusEins,
       gueltigAb: "",

@@ -16,11 +16,11 @@ export const useZaehlstelleStore = defineStore("zaehlstelleStore", () => {
   const route = useRoute();
 
   const zaehlstelleHeader = ref<LeseZaehlstelleDto>(
-    DefaultObjectCreator.createDefaultZaehlstelleHeaderDto()
+    DefaultObjectCreator.createDefaultLeseZaehlstelleDto()
   );
   const activeTab = ref(0);
   const filteroptions = ref<Options>(
-    DefaultObjectCreator.createDefaultZaehlstelleOptionsDto()
+    DefaultObjectCreator.createDefaultZaehlstelleOptions()
   );
   const zeitblock = ref("");
   const zeitauswahl = ref("");
@@ -34,7 +34,7 @@ export const useZaehlstelleStore = defineStore("zaehlstelleStore", () => {
   const minSizeBelastungsplanSvgSchematischeUebersicht = ref(0);
 
   const aktiveZaehlung = ref<LadeZaehlung>(
-    DefaultObjectCreator.createDefaultLadeZaehlungDto()
+    DefaultObjectCreator.createDefaultLadeZaehlung()
   );
   const zaehlungen = ref<Array<LadeZaehlung>>([]);
   const inaktiveZaehlungen = ref<Array<LadeZaehlung>>([]);
@@ -116,7 +116,7 @@ export const useZaehlstelleStore = defineStore("zaehlstelleStore", () => {
   }
   function resetFilteroptions() {
     filteroptions.value =
-      DefaultObjectCreator.createDefaultZaehlstelleOptionsDto();
+      DefaultObjectCreator.createDefaultZaehlstelleOptions();
   }
   function setSizeBelastungsplanSvg(payload: number) {
     sizeBelastungsplanSvg.value = payload;

@@ -288,7 +288,7 @@ function resetOptionsForMessstelle(): void {
 
 function resetFahrzeugOptions(): void {
   chosenOptions.value.fahrzeuge =
-    DefaultObjectCreator.createDefaultFahrzeugOptions();
+    DefaultObjectCreator.createDefaultFahrzeugOptionsDto();
 
   chosenOptions.value.fahrzeuge.kraftfahrzeugverkehr =
     messstelle.value.detektierteVerkehrsart === Verkehrsart.Kfz;

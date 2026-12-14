@@ -251,7 +251,7 @@ function setMarkerToMap() {
   });
   // Setzen einer leeren ZaehlstelleKarte ohne Marker
   selectedZaehlstelleKarte.value =
-    DefaultObjectCreator.createDefaultZaehlstelleKarte();
+    DefaultObjectCreator.createDefaultZaehlstelleKarteDto();
 
   const zaehlstellenKarte: Array<ErhebungsstelleKarteDto> = searchResult.value;
   const markers: Array<Marker> = [];
@@ -325,7 +325,7 @@ function setZaehlartenmarkerToMap() {
 }
 
 const selectedZaehlstelleKarte = ref(
-  DefaultObjectCreator.createDefaultZaehlstelleKarte()
+  DefaultObjectCreator.createDefaultZaehlstelleKarteDto()
 );
 
 function searchErhebungsstelle() {

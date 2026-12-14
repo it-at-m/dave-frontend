@@ -78,7 +78,7 @@ function selectItem(item: AbstractHistoryItem): void {
     zaehlstelleStore.setFilteroptionsHistory(
       _.cloneDeep(
         historyItem.optionsEinstellungen ??
-          DefaultObjectCreator.createDefaultZaehlstelleOptionsDto()
+          DefaultObjectCreator.createDefaultZaehlstelleOptions()
       )
     );
     const path = `/zaehlstelle/${historyItem.zaehlstelleId}/${historyItem.zaehlungId}`;

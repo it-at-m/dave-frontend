@@ -67,7 +67,7 @@ import { useZaehlstelleStore } from "@/store/ZaehlstelleStore";
 import DefaultObjectCreator from "@/util/DefaultObjectCreator";
 
 const zaehlstelle = ref(
-  DefaultObjectCreator.createDefaultZaehlstelleHeaderDto()
+  DefaultObjectCreator.createDefaultLeseZaehlstelleDto()
 );
 
 const hasZaehlungen = ref(true);

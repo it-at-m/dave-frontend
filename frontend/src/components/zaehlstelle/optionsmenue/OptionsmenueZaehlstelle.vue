@@ -114,7 +114,7 @@ const display = useDisplay();
 const dialog = ref(false);
 const activePanel = ref(-1);
 const chosenOptions = ref(
-  DefaultObjectCreator.createDefaultZaehlstelleOptionsDto()
+  DefaultObjectCreator.createDefaultZaehlstelleOptions()
 );
 const resetNotificationVergleichszaehlung = ref(0);
 
