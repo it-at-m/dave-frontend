@@ -1,4 +1,4 @@
-import type { LadeZaehldatenZeitreiheDTO } from "@/api/client";
+import type { LadeZaehldatenZeitreiheDto } from "@/api/client";
 
 import { shallowMount } from "@vue/test-utils";
 import { createPinia } from "pinia";
@@ -20,7 +20,7 @@ const spitzenstunden = [
 
 function mountZeitreihe(isTabZeitreiheActive = false) {
   const pinia = createPinia();
-  const zaehldatenZeitreihe: LadeZaehldatenZeitreiheDTO = {
+  const zaehldatenZeitreihe: LadeZaehldatenZeitreiheDto = {
     datum: [],
     fehlendeWerteMeldung: [],
     tageswertNichtVorhanden: [],

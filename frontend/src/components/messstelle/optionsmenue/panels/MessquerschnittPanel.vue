@@ -70,8 +70,8 @@
 <script setup lang="ts">
 import type {
   Himmelsrichtung,
-  ReadMessquerschnittDTO,
-  ReadMessstelleInfoDTO,
+  ReadMessquerschnittDto,
+  ReadMessstelleInfoDto,
 } from "@/api/client";
 import type KeyVal from "@/types/common/KeyVal";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
@@ -94,7 +94,7 @@ const messstelleUtils = useMessstelleUtils();
 const MIND_EIN_MESSQUERSCHNITT =
   "Es muss mindestens ein Messquerschnitt ausgewählt sein.";
 
-const messstelle = computed<ReadMessstelleInfoDTO>(() => {
+const messstelle = computed<ReadMessstelleInfoDto>(() => {
   return messstelleStore.getMessstelleInfo;
 });
 
@@ -120,7 +120,7 @@ const richtungValues = computed<Array<KeyVal>>(() => {
     });
   }
   messstelle.value.messquerschnitte.forEach(
-    (querschnitt: ReadMessquerschnittDTO) => {
+    (querschnitt: ReadMessquerschnittDto) => {
       let himmelsrichtungAsText = himmelsRichtungenTextLong.get(
         querschnitt.fahrtrichtung as Himmelsrichtung
       );
@@ -150,7 +150,7 @@ const lageValues = computed<Array<KeyVal>>(() => {
   const result: Array<KeyVal> = [];
   if (messstelle.value.messquerschnitte) {
     messstelle.value.messquerschnitte.forEach(
-      (querschnitt: ReadMessquerschnittDTO) => {
+      (querschnitt: ReadMessquerschnittDto) => {
         if (
           querschnitt.mqId &&
           (querschnitt.fahrtrichtung === direction.value ||

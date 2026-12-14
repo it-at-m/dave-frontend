@@ -1,4 +1,4 @@
-import type { ReadMessstelleInfoDTO } from "@/api/client";
+import type { ReadMessstelleInfoDto } from "@/api/client";
 
 import { MessstelleControllerApi } from "@/api/client/apis";
 import createBackendApiConfiguration from "@/api/util/BackendApiConfiguration";
@@ -11,14 +11,14 @@ export default class MessstelleService {
     createBackendApiConfiguration(this.ENDPOINT)
   );
 
-  static getMessstelleById(id: string): Promise<ReadMessstelleInfoDTO> {
+  static getMessstelleById(id: string): Promise<ReadMessstelleInfoDto> {
     return handleOpenApiError(
       this.API.readMessstelleInfoById({ id }),
       "Beim Holen der Messstelle ist ein Fehler aufgetreten."
     );
   }
 
-  static getMessstelleByMstId(mstid: string): Promise<ReadMessstelleInfoDTO> {
+  static getMessstelleByMstId(mstid: string): Promise<ReadMessstelleInfoDto> {
     return handleOpenApiError(
       this.API.readMessstelleInfoByMstId({ mstid }),
       "Beim Holen der Messstelle ist ein Fehler aufgetreten."

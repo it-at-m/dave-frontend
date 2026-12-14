@@ -75,7 +75,7 @@
 </template>
 
 <script setup lang="ts">
-import type { BaseAsset, ReadMessstelleInfoDTO } from "@/api/client";
+import type { BaseAsset, ReadMessstelleInfoDto } from "@/api/client";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
 
 import { computed, ref } from "vue";
@@ -102,7 +102,7 @@ const messstelleninfo = ref(false);
 const messinfo = ref(false);
 const legende = ref(false);
 
-const messstelle = computed<ReadMessstelleInfoDTO>(() => {
+const messstelle = computed<ReadMessstelleInfoDto>(() => {
   return messstelleStore.getMessstelleInfo;
 });
 

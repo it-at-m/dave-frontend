@@ -100,7 +100,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ReadMessstelleInfoDTO } from "@/api/client";
+import type { ReadMessstelleInfoDto } from "@/api/client";
 
 import { computed } from "vue";
 
@@ -113,7 +113,7 @@ import IconTooltip from "@/types/util/IconTooltip";
 import { useDateUtils } from "@/util/DateUtils";
 
 interface Props {
-  messstelle: ReadMessstelleInfoDTO;
+  messstelle: ReadMessstelleInfoDto;
 }
 
 const props = defineProps<Props>();
