@@ -133,11 +133,11 @@ export interface LadeAuswertungSpitzenstundeDTO {
   /**
    *
    */
-  anteilGueterverkehrAnKfzProzent: number;
+  anteilSchwerverkehrAnKfzProzent: number;
   /**
    *
    */
-  anteilSchwerverkehrAnKfzProzent: number;
+  anteilGueterverkehrAnKfzProzent: number;
 }
 
 /**
@@ -169,13 +169,13 @@ export function instanceOfLadeAuswertungSpitzenstundeDTO(
   if (!("gesamt" in value) || value["gesamt"] === undefined) return false;
   if (!("kfz" in value) || value["kfz"] === undefined) return false;
   if (
-    !("anteilGueterverkehrAnKfzProzent" in value) ||
-    value["anteilGueterverkehrAnKfzProzent"] === undefined
+    !("anteilSchwerverkehrAnKfzProzent" in value) ||
+    value["anteilSchwerverkehrAnKfzProzent"] === undefined
   )
     return false;
   if (
-    !("anteilSchwerverkehrAnKfzProzent" in value) ||
-    value["anteilSchwerverkehrAnKfzProzent"] === undefined
+    !("anteilGueterverkehrAnKfzProzent" in value) ||
+    value["anteilGueterverkehrAnKfzProzent"] === undefined
   )
     return false;
   return true;
@@ -229,8 +229,8 @@ export function LadeAuswertungSpitzenstundeDTOFromJSONTyped(
     schwerverkehr: json["schwerverkehr"],
     gesamt: json["gesamt"],
     kfz: json["kfz"],
-    anteilGueterverkehrAnKfzProzent: json["anteilGueterverkehrAnKfzProzent"],
     anteilSchwerverkehrAnKfzProzent: json["anteilSchwerverkehrAnKfzProzent"],
+    anteilGueterverkehrAnKfzProzent: json["anteilGueterverkehrAnKfzProzent"],
   };
 }
 
@@ -276,7 +276,7 @@ export function LadeAuswertungSpitzenstundeDTOToJSONTyped(
     schwerverkehr: value["schwerverkehr"],
     gesamt: value["gesamt"],
     kfz: value["kfz"],
-    anteilGueterverkehrAnKfzProzent: value["anteilGueterverkehrAnKfzProzent"],
     anteilSchwerverkehrAnKfzProzent: value["anteilSchwerverkehrAnKfzProzent"],
+    anteilGueterverkehrAnKfzProzent: value["anteilGueterverkehrAnKfzProzent"],
   };
 }
