@@ -12,13 +12,13 @@
   <v-dialog
     v-model="isOpen"
     max-width="900"
-    :max-height="getContentSheetHeight"
+    :max-height="contentSheetHeight"
     @after-enter="focusSuchfeld"
   >
     <v-card
       class="d-flex flex-column"
-      :height="getContentSheetHeight"
-      :max-height="getContentSheetHeight"
+      :height="contentSheetHeight"
+      :max-height="contentSheetHeight"
     >
       <v-card-title
         class="d-flex justify-space-between align-center bg-primary text-white"
@@ -417,7 +417,7 @@ const SUGGESTION_TYPE_ZAEHLSTELLE = "zaehlstelle";
 const SUGGESTION_TYPE_ZAEHLUNG = "zaehlung";
 const SUGGESTION_TYPE_MESSSTELLE = "messstelle";
 
-const { xl } = useDisplay();
+const { height: viewportHeight, xl } = useDisplay();
 const suchfeld = useTemplateRef("suchfeld");
 
 const searchQuery = ref<string>(""); // getippter text (über v-model zugewiesen)
@@ -830,11 +830,11 @@ function openSearchDialog() {
   isOpen.value = true;
 }
 
-const getContentSheetHeight = computed(() => {
-  if (xl.value) {
-    return "775px";
-  }
-  return "400px";
+const contentSheetHeight = computed(() => {
+  const preferredHeight = xl.value ? 775 : 580;
+  const availableHeight = Math.max(0, viewportHeight.value - 48);
+
+  return `${Math.min(preferredHeight, availableHeight)}px`;
 });
 
 /**
