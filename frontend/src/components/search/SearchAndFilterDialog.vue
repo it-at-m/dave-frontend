@@ -560,7 +560,7 @@ function focusSuchfeld() {
 function suggest() {
   const query = searchQuery.value.trim();
 
-  if (query) {
+  if (query || !isDefaultFilter.value) {
     lastSuggestQuery.value = query;
     loadingSuggestions.value = true;
     SucheService.getSuggestions(query, searchAndFilterOptions.value)
@@ -729,7 +729,10 @@ function deleteChar() {
 function debounceSuggest(query: string) {
   if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
   searchDebounceTimer = setTimeout(() => {
-    if (query.trim().length >= 3) {
+    if (
+      query.trim().length >= 3 ||
+      (query.trim().length === 0 && !isDefaultFilter.value)
+    ) {
       suggest();
     }
   }, DEBOUNCE_MS);
