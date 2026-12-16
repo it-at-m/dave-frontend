@@ -43,11 +43,11 @@ export interface LadeZaehldatenHeatmapDTO {
   /**
    *
    */
-  xaxisDataFirstChart: Array<string>;
+  xaxisDataSecondChart?: Array<string>;
   /**
    *
    */
-  xaxisDataSecondChart?: Array<string>;
+  xaxisDataFirstChart: Array<string>;
 }
 
 /**
@@ -94,11 +94,11 @@ export function LadeZaehldatenHeatmapDTOFromJSONTyped(
       json["seriesEntriesSecondChart"] == null
         ? undefined
         : json["seriesEntriesSecondChart"],
-    xaxisDataFirstChart: json["xaxisDataFirstChart"],
     xaxisDataSecondChart:
       json["xaxisDataSecondChart"] == null
         ? undefined
         : json["xaxisDataSecondChart"],
+    xaxisDataFirstChart: json["xaxisDataFirstChart"],
   };
 }
 
@@ -122,7 +122,7 @@ export function LadeZaehldatenHeatmapDTOToJSONTyped(
     rangeMax: value["rangeMax"],
     seriesEntriesFirstChart: value["seriesEntriesFirstChart"],
     seriesEntriesSecondChart: value["seriesEntriesSecondChart"],
-    xaxisDataFirstChart: value["xaxisDataFirstChart"],
     xaxisDataSecondChart: value["xaxisDataSecondChart"],
+    xaxisDataFirstChart: value["xaxisDataFirstChart"],
   };
 }
