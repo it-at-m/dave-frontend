@@ -4,6 +4,7 @@ import type {
   LadeMesswerteListenausgabeDTO,
   LadeProcessedMesswerteDTO,
   MapConfigurationDTO,
+  ReadMessstelleInfoDTO,
   TenantConfigurationDTO,
   ZaehlstelleConfigurationDTO,
 } from "@/api/client";
@@ -21,21 +22,25 @@ import type { ZaehlstelleTooltipDTO } from "@/api/client/models/ZaehlstelleToolt
 import type { ZeitauswahlDTO } from "@/api/client/models/ZeitauswahlDTO";
 import type MessstelleAuswertungOptions from "@/types/messstelle/auswertung/MessstelleAuswertungOptions";
 import type Messfaehigkeit from "@/types/messstelle/Messfaehigkeit";
-import type MessstelleInfoType from "@/types/messstelle/MessstelleInfoType";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
 import type LadeZaehlung from "@/types/zaehlung/LadeZaehlung";
 import type Options from "@/types/zaehlung/Options";
 import type { StartEndeUhrzeitIntervalls } from "@/types/zaehlung/StartEndeUhrzeitIntervalls";
 import type Verkehrsbeziehungen from "@/types/zaehlung/Verkehrsbeziehungen";
 
-import { Fahrzeugklasse, ZaehldatenIntervall, Zaehldauer } from "@/api/client";
+import {
+  Fahrzeugklasse,
+  Wetter,
+  Zaehlart,
+  ZaehldatenIntervall,
+  Zaehldauer,
+} from "@/api/client";
 import { Rounding } from "@/api/client/models/Rounding";
 import { TagesTyp } from "@/api/client/models/TagesTyp";
 import { Verkehrsart } from "@/api/client/models/Verkehrsart";
 import { Zeitblock } from "@/api/client/models/Zeitblock";
 import StartAndEndDate from "@/types/common/StartAndEndDate";
 import Quelle from "@/types/enum/Quelle";
-import Wetter from "@/types/enum/Wetter";
 import Zeitauswahl from "@/types/enum/Zeitauswahl";
 import Suggest from "@/types/suche/Suggest";
 
@@ -72,26 +77,23 @@ export default class DefaultObjectCreator {
     };
   }
 
-  public static createDefaultMessstelleInfoDTO(): MessstelleInfoType {
+  public static createDefaultReadMessstelleInfoDTO(): ReadMessstelleInfoDTO {
     return {
-      messfaehigkeiten: [],
-      detektierteVerkehrsart: Verkehrsart.Kfz,
-      fahrzeugklasse: "",
-      hersteller: "",
       id: "",
-      entityVersion: 0,
-      createdTime: "",
       mstId: "",
-      name: "",
       standort: "",
-      latitude: "",
-      longitude: "",
+      stadtbezirkNummer: 0,
+      fahrzeugklasse: Fahrzeugklasse.SummeKfz,
+      detektierteVerkehrsart: Verkehrsart.Kfz,
+      hersteller: "",
+      longitude: 0,
+      latitude: 0,
+      datumLetztePlausibleMessung: new Date(),
+      realisierungsdatum: new Date(),
+      abbaudatum: new Date(),
       kommentar: "",
-      sichtbarDatenportal: true,
       messquerschnitte: [],
-      datumLetztePlausibleMessung: "",
-      abbaudatum: "",
-      realisierungsdatum: "",
+      messfaehigkeiten: [],
       lageplanVorhanden: false,
     };
   }
@@ -166,6 +168,7 @@ export default class DefaultObjectCreator {
       id: "",
       nummer: "",
       name: "",
+      stadtbezirkNummer: 0,
       lat: 0,
       lng: 0,
       zaehlungen: [] as Array<LeseZaehlungDTO>,
@@ -202,7 +205,7 @@ export default class DefaultObjectCreator {
       zaehlsituation: "",
       zaehlsituationErweitert: "",
       zaehlIntervall: "",
-      wetter: Wetter.NO_INFORMATION,
+      wetter: Wetter.NoInformation,
       zaehldauer: Zaehldauer.Sonstige,
       quelle: Quelle.MANUALLY,
       schulZeiten: "",
@@ -285,6 +288,7 @@ export default class DefaultObjectCreator {
     return {
       ladeBelastungsplanMessquerschnittDataDTOList: [],
       strassenname: "",
+      stadtbezirkNummer: 0,
       mstId: "",
       totalKfz: 0,
       totalSv: 0,
@@ -319,8 +323,21 @@ export default class DefaultObjectCreator {
 
   public static createDefaultSearchAndFilterOptionsDTO(): SearchAndFilterOptionsDTO {
     return {
-      searchInMessstellen: true,
       searchInZaehlstellen: true,
+      searchInMessstellen: true,
+      kreisverkehr: false,
+      sonderzaehlung: false,
+      zaehlarten: null as Array<Zaehlart> | null,
+      zaehldauern: null as Array<Zaehldauer> | null,
+      stadtbezirkNummern: null as Array<number> | null,
+      zaehldatumVon: null as Date | null,
+      zaehldatumBis: null as Date | null,
+      zaehlJahreszeiten: null as Array<string> | null,
+      zaehlMonate: null as Array<number> | null,
+      tagesTypen: null as Array<TagesTyp> | null,
+      wetter: null as Array<Wetter> | null,
+      verkehrsarten: null as Array<Verkehrsart> | null,
+      fahrzeugklassen: null as Array<Fahrzeugklasse> | null,
       messstelleVerkehrsart: [Verkehrsart.Kfz, Verkehrsart.Rad],
     } as SearchAndFilterOptionsDTO;
   }

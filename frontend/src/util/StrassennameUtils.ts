@@ -55,6 +55,12 @@ export function useStrassennameUtils() {
       "bruecke",
       "brücke",
       "damm",
+      "tunnel",
+      "unterführung",
+      "unterfuehrung",
+      "gasse",
+      "pfad",
+      "steg",
     ];
     for (const suf of suffixes) {
       if (lower.endsWith(suf)) {

@@ -1,5 +1,8 @@
-import type { LeseZaehlstelleDTO, OptionsDTO } from "@/api/client";
-import type MessstelleInfoType from "@/types/messstelle/MessstelleInfoType";
+import type {
+  LeseZaehlstelleDTO,
+  OptionsDTO,
+  ReadMessstelleInfoDTO,
+} from "@/api/client";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
 import type LadeZaehlung from "@/types/zaehlung/LadeZaehlung";
 import type Options from "@/types/zaehlung/Options";
@@ -8,13 +11,12 @@ import DOMPurify from "dompurify";
 import _ from "lodash";
 import { computed } from "vue";
 
-import { BaseAssetTypeEnum } from "@/api/client";
+import { BaseAssetTypeEnum, Zaehlart } from "@/api/client";
 import { useMessstelleStore } from "@/store/MessstelleStore";
 import { usePdfReportStore } from "@/store/PdfReportStore";
 import { useSnackbarStore } from "@/store/SnackbarStore";
 import { useZaehlstelleStore } from "@/store/ZaehlstelleStore";
 import Erhebungsstelle from "@/types/enum/Erhebungsstelle";
-import Zaehlart from "@/types/enum/Zaehlart";
 import { useAssetUtil } from "@/util/AssetUtil";
 import { useDateUtils } from "@/util/DateUtils";
 
@@ -26,7 +28,7 @@ export function useReportTools() {
   const dateUtils = useDateUtils();
   const assetUtil = useAssetUtil();
 
-  const messstelle = computed<MessstelleInfoType>(() => {
+  const messstelle = computed<ReadMessstelleInfoDTO>(() => {
     return messstelleStore.getMessstelleInfo;
   });
   const messstelleOptions = computed<MessstelleOptions>(() => {
@@ -87,10 +89,12 @@ export function useReportTools() {
         ) {
           const titleHelper: Array<string> = [];
           messstelle.value.messquerschnitte
-            .filter((querschnitt) =>
-              messstelleOptions.value.messquerschnittIds.includes(
-                querschnitt.mqId
-              )
+            .filter(
+              (querschnitt) =>
+                querschnitt.mqId &&
+                messstelleOptions.value.messquerschnittIds.includes(
+                  querschnitt.mqId
+                )
             )
             .forEach((querschnitt) => {
               titleHelper.push(
@@ -102,9 +106,9 @@ export function useReportTools() {
         break;
       case Erhebungsstelle.ZAEHLSTELLE:
         if (
-          selectedZaehlung.value.zaehlart === Zaehlart.QJS ||
-          selectedZaehlung.value.zaehlart === Zaehlart.FJS ||
-          selectedZaehlung.value.zaehlart === Zaehlart.QU
+          selectedZaehlung.value.zaehlart === Zaehlart.Qjs ||
+          selectedZaehlung.value.zaehlart === Zaehlart.Fjs ||
+          selectedZaehlung.value.zaehlart === Zaehlart.Qu
         ) {
           if (
             (zaehlstelleOptions.value.chosenVerkehrsbeziehungen?.length ??

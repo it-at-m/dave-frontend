@@ -9,7 +9,14 @@
     fixed-header
     :height="height"
     :row-props="(item: any) => rowClasses(item.item)"
-  />
+  >
+    <template #[`item.anteilSchwerverkehrAnKfzProzent`]="{ value }">
+      {{ formatProzent(value) }}
+    </template>
+    <template #[`item.anteilGueterverkehrAnKfzProzent`]="{ value }">
+      {{ formatProzent(value) }}
+    </template>
+  </v-data-table>
 </template>
 
 <script setup lang="ts">
@@ -43,6 +50,14 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const zaehlstelleStore = useZaehlstelleStore();
+
+/**
+ * Formatierung der Prozentwerte, damit immer eine Nachkommastelle existiert, auch bei 1.0
+ * @param value
+ */
+function formatProzent(value: number): string {
+  return Number.isFinite(value) ? value.toFixed(1) : "0.0";
+}
 
 /**
  * Liefert die Anzahl der ausgewaehlten Fahrzeugtypen zurueck.

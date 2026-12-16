@@ -70,10 +70,10 @@
 </template>
 <script setup lang="ts">
 import type {
+  ReadMessstelleInfoDTO,
   ValidatedZeitraumAndTagestypDTO,
   ValidateZeitraumAndTagestypForMessstelleDTO,
 } from "@/api/client";
-import type MessstelleInfoType from "@/types/messstelle/MessstelleInfoType";
 
 import { cloneDeep, head, isEmpty, isNil } from "lodash";
 import { computed, ref, watch } from "vue";
@@ -124,7 +124,7 @@ const isZeitraumAndTagestypValid = ref(false);
 const userStore = useUserStore();
 const dateUtils = useDateUtils();
 
-const messstelle = computed<MessstelleInfoType>(() => {
+const messstelle = computed<ReadMessstelleInfoDTO>(() => {
   return messstelleStore.getMessstelleInfo;
 });
 
@@ -254,13 +254,17 @@ function setDefaultOptionsForMessstelle(): void {
     (date) => !isEmpty(date)
   );
   chosenOptions.value.messquerschnittIds = [];
-  messstelle.value.messquerschnitte.forEach((q) =>
-    chosenOptions.value.messquerschnittIds.push(q.mqId)
-  );
+  messstelle.value.messquerschnitte.forEach((q) => {
+    if (q.mqId) {
+      chosenOptions.value.messquerschnittIds.push(q.mqId);
+    }
+  });
   if (messstelle.value.messquerschnitte.length === 1) {
-    messstelleStore.setDirection(
-      messstelle.value.messquerschnitte[0].fahrtrichtung
-    );
+    if (messstelle.value.messquerschnitte[0].fahrtrichtung) {
+      messstelleStore.setDirection(
+        messstelle.value.messquerschnitte[0].fahrtrichtung
+      );
+    }
   } else {
     messstelleStore.setDirection(messstelleUtils.alleRichtungen);
   }

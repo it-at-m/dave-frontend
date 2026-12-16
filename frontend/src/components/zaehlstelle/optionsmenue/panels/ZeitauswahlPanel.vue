@@ -392,7 +392,8 @@ watch(isOnlyFussverkehrSelected, (isOnlyFuss, wasOnlyFuss) => {
   if (
     wasOnlyFuss &&
     !isOnlyFuss &&
-    chosenOptionsCopy.value.zeitauswahl !== Zeitauswahl.TAGESWERT &&
+    (chosenOptionsCopy.value.zeitauswahl === Zeitauswahl.BLOCK ||
+      chosenOptionsCopy.value.zeitauswahl === Zeitauswahl.STUNDE) &&
     isTeilzaehlung.value &&
     ((isSonderzaehldauer.value && isSonderzaehldauerKurzzeitzaehlung.value) ||
       !isSonderzaehldauer.value)
