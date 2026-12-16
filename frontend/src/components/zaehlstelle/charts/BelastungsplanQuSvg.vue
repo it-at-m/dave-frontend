@@ -3346,7 +3346,10 @@
                 y="84.662277"
               >
                 Stadtbezirk
-                {{ zaehlstelleStore.getZaehlstelleHeader.stadtbezirkNummer }}
+                {{
+                  zaehlstelleStore.getZaehlstelleHeader.stadtbezirkNummer ??
+                  "keine Angabe"
+                }}
               </tspan>
               <tspan
                 id="tspan40"

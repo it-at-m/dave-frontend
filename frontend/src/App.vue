@@ -83,6 +83,7 @@
 <script setup lang="ts">
 import type {
   ConfigurationDTO,
+  GebietseinheitenDTO,
   MessstelleAuswertungDTO,
   OptionsmenueSettingsDTO,
 } from "@/api/client";
@@ -96,6 +97,7 @@ import ConfigurationService from "@/api/service/ConfigurationService";
 import MessstelleAuswertungService from "@/api/service/MessstelleAuswertungService";
 import OptionsmenueSettingsService from "@/api/service/OptionsmenueSettingsService";
 import SsoUserInfoService from "@/api/service/SsoUserInfoService";
+import StadtbezirkService from "@/api/service/StadtbezirkService";
 import VersionInfoService from "@/api/service/VersionInfoService";
 import InfoMessage from "@/components/app/InfoMessage.vue";
 import VisitHistory from "@/components/app/VisitHistory.vue";
@@ -107,6 +109,7 @@ import { useMapOptionsStore } from "@/store/MapOptionsStore";
 import { useOptionsmenueSettingsStore } from "@/store/OptionsmenueSettingsStore";
 import { useSearchStore } from "@/store/SearchStore";
 import { useSnackbarStore } from "@/store/SnackbarStore";
+import { useStadtbezirkStore } from "@/store/StadtbezirkStore";
 import { useUserStore } from "@/store/UserStore";
 import SsoUserInfoResponse from "@/types/app/SsoUserInfoResponse";
 import VersionInfoResponse from "@/types/app/VersionInfoResponse";
@@ -126,6 +129,7 @@ const optionsmenueSettingsStore = useOptionsmenueSettingsStore();
 const mapOptionsStore = useMapOptionsStore();
 const configurationStore = useConfigurationStore();
 const gesamtauswertungStore = useGesamtauswertungStore();
+const stadtbezirkStore = useStadtbezirkStore();
 const route = useRoute();
 
 created();
@@ -164,6 +168,11 @@ function created() {
   ConfigurationService.getConfiguration().then(
     (configuration: ConfigurationDTO) => {
       configurationStore.setConfiguration(configuration);
+    }
+  );
+  StadtbezirkService.getGebietseinheiten().then(
+    (gebietseinheiten: GebietseinheitenDTO) => {
+      stadtbezirkStore.setGebietseinheiten(gebietseinheiten);
     }
   );
   MessstelleAuswertungService.getAllVisibleMessstellen().then(

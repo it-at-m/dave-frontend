@@ -13,7 +13,6 @@
           <messstelle-header-info
             :mst-id="messstelle.mstId"
             :stadtbezirk-nummer="messstelle.stadtbezirkNummer"
-            :stadtbezirk="messstelle.stadtbezirk"
             :standort="messstelle.standort"
             :height="headerHeightVh"
             :minheight="headerHeightVh"
