@@ -18,10 +18,10 @@ export default class GenerateCsvService {
     options: OptionsDTO
   ): Promise<CsvDTO> {
     return handleOpenApiError(
-      this.API.generateCSVRaw({
+      this.API.generateCSV({
         zaehlungId,
         optionsDTO: options as OptionsDTO,
-      }).then((response) => response.raw.json()),
+      }),
       "Beim Erzeugen der CSV ist ein Fehler aufgetreten."
     );
   }
@@ -31,10 +31,10 @@ export default class GenerateCsvService {
   ): Promise<CsvDTO> {
     const messstelleOptionsDTO = MessstelleOptionsMapper.toBackend(options);
     return handleOpenApiError(
-      this.API.generateCSVMessstelleRaw({
+      this.API.generateCSVMessstelle({
         messstelleId,
         messstelleOptionsDTO,
-      }).then((response) => response.raw.json()),
+      }),
       "Beim Erzeugen der CSV ist ein Fehler aufgetreten."
     );
   }

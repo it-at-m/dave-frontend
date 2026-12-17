@@ -14,8 +14,7 @@
             :minheight="headerHeightVh"
             :nummer="zaehlstelle.nummer"
             :kreuzungsname="kreuzungsname"
-            :stadtbezirk-nummer="`${zaehlstelle.stadtbezirkNummer}`"
-            :stadtbezirk="zaehlstelle.stadtbezirk"
+            :stadtbezirk-nummer="zaehlstelle.stadtbezirkNummer"
           />
           <!-- Information zur aktiven Zählung -->
           <zaehlung-info
@@ -189,7 +188,13 @@ onMounted(() => {
   // Die Informationen zur Zählstelle werden geladen
   ZaehlstellenService.getById(props.zaehlstelleId).then((loadedZaehlstelle) => {
     const zaehlungen = new Array<LadeZaehlung>();
-    Object.assign(zaehlungen, loadedZaehlstelle.zaehlungen);
+    Object.assign(
+      zaehlungen,
+      loadedZaehlstelle.zaehlungen.map((zaehlung) => ({
+        ...zaehlung,
+        datum: zaehlung.datum?.toISOString() ?? "",
+      }))
+    );
     // Die Zählungen und id der aktiven Zählung werden an den Store übergeben.
     // Dort werden die Daten weiter verarbeitet.
     zaehlstelleStore.setZaehlungen(zaehlungen);

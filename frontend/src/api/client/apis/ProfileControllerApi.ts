@@ -117,7 +117,7 @@ export class ProfileControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/profile/pkwEinheits`;
+    let urlPath = `/profile/stadtbezirkEntities`;
 
     return {
       path: urlPath,
@@ -159,7 +159,7 @@ export class ProfileControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/profile/unauffaelligerTags`;
+    let urlPath = `/profile/stadtbezirksviertelEntities`;
 
     return {
       path: urlPath,
@@ -201,7 +201,7 @@ export class ProfileControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/profile/zaehlstelleEntities`;
+    let urlPath = `/profile/unauffaelligerTags`;
 
     return {
       path: urlPath,
@@ -537,7 +537,7 @@ export class ProfileControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/profile/messstelleEntities`;
+    let urlPath = `/profile/messstelles`;
 
     return {
       path: urlPath,
@@ -579,7 +579,7 @@ export class ProfileControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/profile/messstelles`;
+    let urlPath = `/profile/optionsmenueSettingses`;
 
     return {
       path: urlPath,
@@ -621,7 +621,7 @@ export class ProfileControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/profile/optionsmenueSettingses`;
+    let urlPath = `/profile/pkwEinheits`;
 
     return {
       path: urlPath,

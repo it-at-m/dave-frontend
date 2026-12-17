@@ -7,7 +7,7 @@
   />
 </template>
 <script setup lang="ts">
-import type MessquerschnittInfo from "@/types/messstelle/MessquerschnittInfo";
+import type { ReadMessquerschnittDTO } from "@/api/client";
 
 import * as SVG from "@svgdotjs/svg.js";
 import { Svg } from "@svgdotjs/svg.js";
@@ -21,7 +21,7 @@ interface Props {
   width?: number;
   activeColor?: string;
   passiveColor?: string;
-  messquerschnitte: MessquerschnittInfo[];
+  messquerschnitte: ReadMessquerschnittDTO[];
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -49,8 +49,8 @@ onMounted(() => {
 const selectedMessquerschnitte = computed(() => {
   const messquerschnittIds =
     messstelleStore.getFilteroptions.messquerschnittIds;
-  return props.messquerschnitte.filter((value) =>
-    messquerschnittIds.includes(value.mqId)
+  return props.messquerschnitte.filter(
+    (value) => value.mqId && messquerschnittIds.includes(value.mqId)
   );
 });
 

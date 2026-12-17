@@ -587,7 +587,9 @@ function drawMessstelleInfo() {
         family: fontfamily,
       });
       add
-        .tspan(`Stadtbezirk: ${props.belastungsplanData.stadtbezirkNummer}`)
+        .tspan(
+          `Stadtbezirk: ${props.belastungsplanData.stadtbezirkNummer ?? "keine Angabe"}`
+        )
         .font({ size: defaultFontSize, family: fontfamily })
         .newLine();
       if (dateUtils.isDateRange(chosenOptionsCopy.value.zeitraum)) {

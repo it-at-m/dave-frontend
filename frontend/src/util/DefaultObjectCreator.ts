@@ -1,8 +1,10 @@
 import type {
   BelastungsplanMessquerschnitteDTO,
+  GebietseinheitenDTO,
   LadeMesswerteListenausgabeDTO,
   LadeProcessedMesswerteDTO,
   MapConfigurationDTO,
+  ReadMessstelleInfoDTO,
   TenantConfigurationDTO,
   ZaehlstelleConfigurationDTO,
 } from "@/api/client";
@@ -20,7 +22,6 @@ import type { ZaehlstelleTooltipDTO } from "@/api/client/models/ZaehlstelleToolt
 import type { ZeitauswahlDTO } from "@/api/client/models/ZeitauswahlDTO";
 import type MessstelleAuswertungOptions from "@/types/messstelle/auswertung/MessstelleAuswertungOptions";
 import type Messfaehigkeit from "@/types/messstelle/Messfaehigkeit";
-import type MessstelleInfoType from "@/types/messstelle/MessstelleInfoType";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
 import type LadeZaehlung from "@/types/zaehlung/LadeZaehlung";
 import type Options from "@/types/zaehlung/Options";
@@ -76,28 +77,23 @@ export default class DefaultObjectCreator {
     };
   }
 
-  public static createDefaultMessstelleInfoDTO(): MessstelleInfoType {
+  public static createDefaultReadMessstelleInfoDTO(): ReadMessstelleInfoDTO {
     return {
-      messfaehigkeiten: [],
-      detektierteVerkehrsart: Verkehrsart.Kfz,
-      fahrzeugklasse: "",
-      hersteller: "",
       id: "",
-      entityVersion: 0,
-      createdTime: "",
       mstId: "",
-      name: "",
-      stadtbezirkNummer: 0,
-      stadtbezirk: "",
       standort: "",
-      latitude: "",
-      longitude: "",
+      stadtbezirkNummer: 0,
+      fahrzeugklasse: Fahrzeugklasse.SummeKfz,
+      detektierteVerkehrsart: Verkehrsart.Kfz,
+      hersteller: "",
+      longitude: 0,
+      latitude: 0,
+      datumLetztePlausibleMessung: new Date(),
+      realisierungsdatum: new Date(),
+      abbaudatum: new Date(),
       kommentar: "",
-      sichtbarDatenportal: true,
       messquerschnitte: [],
-      datumLetztePlausibleMessung: "",
-      abbaudatum: "",
-      realisierungsdatum: "",
+      messfaehigkeiten: [],
       lageplanVorhanden: false,
     };
   }
@@ -172,7 +168,6 @@ export default class DefaultObjectCreator {
       id: "",
       nummer: "",
       name: "",
-      stadtbezirk: "",
       stadtbezirkNummer: 0,
       lat: 0,
       lng: 0,
@@ -188,6 +183,7 @@ export default class DefaultObjectCreator {
       id: "",
       gueltigVon: new Date(),
       gueltigBis: new Date(),
+      aktiv: false,
     };
   }
 
@@ -393,5 +389,12 @@ export default class DefaultObjectCreator {
       includedMeasuringDays: -1,
       tagesTyp: TagesTyp.Unspecified,
     } as LadeProcessedMesswerteDTO;
+  }
+
+  public static createDefaultGebietseinheitenDTO(): GebietseinheitenDTO {
+    return {
+      stadtbezirke: [],
+      stadtbezirksviertel: [],
+    };
   }
 }

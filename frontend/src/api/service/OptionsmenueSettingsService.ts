@@ -15,9 +15,7 @@ export default class OptionsmenueSettingsService {
     Array<OptionsmenueSettingsDTO>
   > {
     return handleOpenApiError(
-      this.API.getAllOptionsmenueSettingsForMessstellenRaw().then((response) =>
-        response.raw.json()
-      ),
+      this.API.getAllOptionsmenueSettingsForMessstellen(),
       "Beim Holen der Einstellungen des Optionsmenüs ist ein Fehler aufgetreten."
     );
   }

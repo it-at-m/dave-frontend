@@ -75,8 +75,7 @@
 </template>
 
 <script setup lang="ts">
-import type { BaseAsset } from "@/api/client";
-import type MessstelleInfoType from "@/types/messstelle/MessstelleInfoType";
+import type { BaseAsset, ReadMessstelleInfoDTO } from "@/api/client";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
 
 import { computed, ref } from "vue";
@@ -86,6 +85,7 @@ import PdfReportMenueListItem from "@/components/zaehlstelle/PdfReportMenueListI
 import { useMessstelleStore } from "@/store/MessstelleStore";
 import { usePdfReportStore } from "@/store/PdfReportStore";
 import { useSnackbarStore } from "@/store/SnackbarStore";
+import { useStadtbezirkStore } from "@/store/StadtbezirkStore";
 import { tagesTypText } from "@/types/enum/TagesTypText";
 import { useAssetUtil } from "@/util/AssetUtil";
 import { useDateUtils } from "@/util/DateUtils";
@@ -98,12 +98,13 @@ const pdfReportStore = usePdfReportStore();
 const snackbarStore = useSnackbarStore();
 const dateUtils = useDateUtils();
 const assetUtil = useAssetUtil();
+const stadtbezirkStore = useStadtbezirkStore();
 
 const messstelleninfo = ref(false);
 const messinfo = ref(false);
 const legende = ref(false);
 
-const messstelle = computed<MessstelleInfoType>(() => {
+const messstelle = computed<ReadMessstelleInfoDTO>(() => {
   return messstelleStore.getMessstelleInfo;
 });
 
@@ -157,7 +158,7 @@ function createMessstelleInfo(): void {
 
   const messquerschnittIds = options.value.messquerschnittIds;
   const messquerschnittInfoDTOS = messstelle.value.messquerschnitte.filter(
-    (value) => messquerschnittIds.includes(value.mqId)
+    (value) => value.mqId && messquerschnittIds.includes(value.mqId)
   );
   if (messquerschnittInfoDTOS.length > 0) {
     let text = "Messquerschnitt(e):<br/>";
@@ -171,7 +172,9 @@ function createMessstelleInfo(): void {
     assets.push(assetUtil.createTextAsset(text));
   }
   const stadtbezirk = assetUtil.createTextAsset(
-    `Stadtbezirk: ${messstelle.value.stadtbezirk} (${messstelle.value.stadtbezirkNummer})`
+    messstelle.value.stadtbezirkNummer
+      ? `Stadtbezirk: ${stadtbezirkStore.getStadtbezirkName(messstelle.value.stadtbezirkNummer)} (${messstelle.value.stadtbezirkNummer})`
+      : "Stadtbezirk: keine Angabe"
   );
   assets.push(stadtbezirk);
   const kommentar = assetUtil.createTextAsset(
