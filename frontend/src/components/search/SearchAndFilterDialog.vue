@@ -11,7 +11,7 @@
 
   <v-dialog
     v-model="isOpen"
-    max-width="900"
+    max-width="910"
     :max-height="contentSheetHeight"
     @after-enter="focusSuchfeld"
   >
@@ -308,6 +308,17 @@
                     />
 
                     <v-select
+                      v-model="searchAndFilterOptions.tagesTyp"
+                      :items="tagesTypItems"
+                      label="Tagestyp"
+                      :disabled="!searchAndFilterOptions.searchInZaehlstellen"
+                      hide-details
+                      clearable
+                      chips
+                      closable-chips
+                    />
+
+                    <v-select
                       v-model="searchAndFilterOptions.wetter"
                       :items="wetterDropDown"
                       label="Wetter"
@@ -337,17 +348,6 @@
                       label="Fahrzeugklassen"
                       :disabled="!searchAndFilterOptions.searchInMessstellen"
                       multiple
-                      hide-details
-                      clearable
-                      chips
-                      closable-chips
-                    />
-
-                    <v-select
-                      v-model="searchAndFilterOptions.tagesTyp"
-                      :items="tagesTypItems"
-                      label="Tagestyp"
-                      :disabled="!searchAndFilterOptions.searchInMessstellen"
                       hide-details
                       clearable
                       chips
