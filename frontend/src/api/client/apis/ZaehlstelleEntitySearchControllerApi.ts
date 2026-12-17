@@ -15,6 +15,7 @@ import type { CollectionModelEntityModelZaehlstelleEntity } from "../models/Coll
 import type { EntityModelZaehlstelleEntity } from "../models/EntityModelZaehlstelleEntity";
 import type { PagedModelEntityModelZaehlstelleEntity } from "../models/PagedModelEntityModelZaehlstelleEntity";
 import type { SearchAndFilterOptionsZaehlstelle } from "../models/SearchAndFilterOptionsZaehlstelle";
+import type { Status } from "../models/Status";
 
 import {
   CollectionModelEntityModelZaehlstelleEntityFromJSON,
@@ -32,6 +33,7 @@ import {
   SearchAndFilterOptionsZaehlstelleFromJSON,
   SearchAndFilterOptionsZaehlstelleToJSON,
 } from "../models/SearchAndFilterOptionsZaehlstelle";
+import { StatusFromJSON, StatusToJSON } from "../models/Status";
 import * as runtime from "../runtime";
 
 export interface ExecuteSearchZaehlstelleentityGetRequest {
@@ -49,7 +51,7 @@ export interface ExecuteSearchZaehlstelleentityGet1Request {
   /**
    *
    */
-  status?: Array<ExecuteSearchZaehlstelleentityGet1StatusEnum>;
+  status?: Array<Status>;
   /**
    * Zero-based page index (0..N)
    */
@@ -75,7 +77,7 @@ export interface ExecuteSearchZaehlstelleentityGet3Request {
   /**
    *
    */
-  status?: ExecuteSearchZaehlstelleentityGet3StatusEnum;
+  status?: Status;
 }
 
 export interface ExecuteSearchZaehlstelleentityGet6Request {
@@ -709,32 +711,3 @@ export class ZaehlstelleEntitySearchControllerApi extends runtime.BaseAPI {
     return await response.value();
   }
 }
-
-/**
- * @export
- */
-export const ExecuteSearchZaehlstelleentityGet1StatusEnum = {
-  Created: "CREATED",
-  Instructed: "INSTRUCTED",
-  Counting: "COUNTING",
-  Accomplished: "ACCOMPLISHED",
-  Correction: "CORRECTION",
-  Active: "ACTIVE",
-  Inactive: "INACTIVE",
-} as const;
-export type ExecuteSearchZaehlstelleentityGet1StatusEnum =
-  (typeof ExecuteSearchZaehlstelleentityGet1StatusEnum)[keyof typeof ExecuteSearchZaehlstelleentityGet1StatusEnum];
-/**
- * @export
- */
-export const ExecuteSearchZaehlstelleentityGet3StatusEnum = {
-  Created: "CREATED",
-  Instructed: "INSTRUCTED",
-  Counting: "COUNTING",
-  Accomplished: "ACCOMPLISHED",
-  Correction: "CORRECTION",
-  Active: "ACTIVE",
-  Inactive: "INACTIVE",
-} as const;
-export type ExecuteSearchZaehlstelleentityGet3StatusEnum =
-  (typeof ExecuteSearchZaehlstelleentityGet3StatusEnum)[keyof typeof ExecuteSearchZaehlstelleentityGet3StatusEnum];

@@ -13,9 +13,12 @@
  */
 
 import type { EmbeddablePkwEinheit } from "./EmbeddablePkwEinheit";
+import type { Fahrzeug } from "./Fahrzeug";
 import type { KnotenarmEntityResponse } from "./KnotenarmEntityResponse";
 import type { LaengsverkehrEntityResponse } from "./LaengsverkehrEntityResponse";
+import type { Quelle } from "./Quelle";
 import type { QuerungsverkehrEntityResponse } from "./QuerungsverkehrEntityResponse";
+import type { Status } from "./Status";
 import type { VerkehrsbeziehungEntityResponse } from "./VerkehrsbeziehungEntityResponse";
 import type { Wetter } from "./Wetter";
 import type { Zaehlart } from "./Zaehlart";
@@ -35,6 +38,12 @@ import {
   EmbeddablePkwEinheitToJSONTyped,
 } from "./EmbeddablePkwEinheit";
 import {
+  FahrzeugFromJSON,
+  FahrzeugFromJSONTyped,
+  FahrzeugToJSON,
+  FahrzeugToJSONTyped,
+} from "./Fahrzeug";
+import {
   KnotenarmEntityResponseFromJSON,
   KnotenarmEntityResponseFromJSONTyped,
   KnotenarmEntityResponseToJSON,
@@ -47,11 +56,23 @@ import {
   LaengsverkehrEntityResponseToJSONTyped,
 } from "./LaengsverkehrEntityResponse";
 import {
+  QuelleFromJSON,
+  QuelleFromJSONTyped,
+  QuelleToJSON,
+  QuelleToJSONTyped,
+} from "./Quelle";
+import {
   QuerungsverkehrEntityResponseFromJSON,
   QuerungsverkehrEntityResponseFromJSONTyped,
   QuerungsverkehrEntityResponseToJSON,
   QuerungsverkehrEntityResponseToJSONTyped,
 } from "./QuerungsverkehrEntityResponse";
+import {
+  StatusFromJSON,
+  StatusFromJSONTyped,
+  StatusToJSON,
+  StatusToJSONTyped,
+} from "./Status";
 import {
   VerkehrsbeziehungEntityResponseFromJSON,
   VerkehrsbeziehungEntityResponseFromJSONTyped,
@@ -150,7 +171,7 @@ export interface ZaehlungEntityResponse {
   /**
    *
    */
-  status?: ZaehlungEntityResponseStatusEnum;
+  status?: Status;
   /**
    *
    */
@@ -174,7 +195,7 @@ export interface ZaehlungEntityResponse {
   /**
    *
    */
-  quelle?: ZaehlungEntityResponseQuelleEnum;
+  quelle?: Quelle;
   /**
    *
    */
@@ -218,7 +239,7 @@ export interface ZaehlungEntityResponse {
   /**
    *
    */
-  kategorien?: Set<ZaehlungEntityResponseKategorienEnum>;
+  kategorien?: Set<Fahrzeug>;
   /**
    *
    */
@@ -244,54 +265,6 @@ export interface ZaehlungEntityResponse {
    */
   entityVersion?: number;
 }
-
-/**
- * @export
- */
-export const ZaehlungEntityResponseStatusEnum = {
-  Created: "CREATED",
-  Instructed: "INSTRUCTED",
-  Counting: "COUNTING",
-  Accomplished: "ACCOMPLISHED",
-  Correction: "CORRECTION",
-  Active: "ACTIVE",
-  Inactive: "INACTIVE",
-} as const;
-export type ZaehlungEntityResponseStatusEnum =
-  (typeof ZaehlungEntityResponseStatusEnum)[keyof typeof ZaehlungEntityResponseStatusEnum];
-
-/**
- * @export
- */
-export const ZaehlungEntityResponseQuelleEnum = {
-  Manually: "MANUALLY",
-  Detector: "DETECTOR",
-  Radar: "RADAR",
-  Video: "VIDEO",
-} as const;
-export type ZaehlungEntityResponseQuelleEnum =
-  (typeof ZaehlungEntityResponseQuelleEnum)[keyof typeof ZaehlungEntityResponseQuelleEnum];
-
-/**
- * @export
- */
-export const ZaehlungEntityResponseKategorienEnum = {
-  Kfz: "KFZ",
-  Sv: "SV",
-  Gv: "GV",
-  SvP: "SV_P",
-  GvP: "GV_P",
-  Pkw: "PKW",
-  Lkw: "LKW",
-  Lz: "LZ",
-  Bus: "BUS",
-  Krad: "KRAD",
-  Rad: "RAD",
-  Fuss: "FUSS",
-  PkwEinheit: "PKW_EINHEIT",
-} as const;
-export type ZaehlungEntityResponseKategorienEnum =
-  (typeof ZaehlungEntityResponseKategorienEnum)[keyof typeof ZaehlungEntityResponseKategorienEnum];
 
 /**
  * Check if a given object implements the ZaehlungEntityResponse interface.
@@ -340,7 +313,7 @@ export function ZaehlungEntityResponseFromJSONTyped(
       json["sonderzaehlung"] == null ? undefined : json["sonderzaehlung"],
     kreisverkehr:
       json["kreisverkehr"] == null ? undefined : json["kreisverkehr"],
-    status: json["status"] == null ? undefined : json["status"],
+    status: json["status"] == null ? undefined : StatusFromJSON(json["status"]),
     zaehlsituation:
       json["zaehlsituation"] == null ? undefined : json["zaehlsituation"],
     zaehlsituationErweitert:
@@ -354,7 +327,7 @@ export function ZaehlungEntityResponseFromJSONTyped(
       json["zaehldauer"] == null
         ? undefined
         : ZaehldauerFromJSON(json["zaehldauer"]),
-    quelle: json["quelle"] == null ? undefined : json["quelle"],
+    quelle: json["quelle"] == null ? undefined : QuelleFromJSON(json["quelle"]),
     kommentar: json["kommentar"] == null ? undefined : json["kommentar"],
     schulZeiten: json["schulZeiten"] == null ? undefined : json["schulZeiten"],
     sichtbarDatenportal:
@@ -380,7 +353,9 @@ export function ZaehlungEntityResponseFromJSONTyped(
       json["suchwoerterNeu"] == null ? undefined : json["suchwoerterNeu"],
     geographie: json["geographie"] == null ? undefined : json["geographie"],
     kategorien:
-      json["kategorien"] == null ? undefined : new Set(json["kategorien"]),
+      json["kategorien"] == null
+        ? undefined
+        : new Set((json["kategorien"] as Array<any>).map(FahrzeugFromJSON)),
     knotenarme:
       json["knotenarme"] == null
         ? undefined
@@ -449,13 +424,13 @@ export function ZaehlungEntityResponseToJSONTyped(
     kreuzungsname: value["kreuzungsname"],
     sonderzaehlung: value["sonderzaehlung"],
     kreisverkehr: value["kreisverkehr"],
-    status: value["status"],
+    status: StatusToJSON(value["status"]),
     zaehlsituation: value["zaehlsituation"],
     zaehlsituationErweitert: value["zaehlsituationErweitert"],
     zaehlIntervall: value["zaehlIntervall"],
     wetter: WetterToJSON(value["wetter"]),
     zaehldauer: ZaehldauerToJSON(value["zaehldauer"]),
-    quelle: value["quelle"],
+    quelle: QuelleToJSON(value["quelle"]),
     kommentar: value["kommentar"],
     schulZeiten: value["schulZeiten"],
     sichtbarDatenportal: value["sichtbarDatenportal"],
@@ -469,7 +444,7 @@ export function ZaehlungEntityResponseToJSONTyped(
     kategorien:
       value["kategorien"] == null
         ? undefined
-        : Array.from(value["kategorien"] as Set<any>),
+        : Array.from(value["kategorien"] as Set<any>).map(FahrzeugToJSON),
     knotenarme:
       value["knotenarme"] == null
         ? undefined

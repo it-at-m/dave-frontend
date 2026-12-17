@@ -16,7 +16,13 @@ import type { ExternalKnotenarmDTO } from "./ExternalKnotenarmDTO";
 import type { ExternalLaengsverkehrDTO } from "./ExternalLaengsverkehrDTO";
 import type { ExternalQuerungsverkehrDTO } from "./ExternalQuerungsverkehrDTO";
 import type { ExternalVerkehrsbeziehungDTO } from "./ExternalVerkehrsbeziehungDTO";
+import type { Fahrzeug } from "./Fahrzeug";
 import type { GeoPointDTOAdapter } from "./GeoPointDTOAdapter";
+import type { Quelle } from "./Quelle";
+import type { Status } from "./Status";
+import type { Wetter } from "./Wetter";
+import type { Zaehlart } from "./Zaehlart";
+import type { Zaehldauer } from "./Zaehldauer";
 
 import {
   mapValues,
@@ -50,11 +56,47 @@ import {
   ExternalVerkehrsbeziehungDTOToJSONTyped,
 } from "./ExternalVerkehrsbeziehungDTO";
 import {
+  FahrzeugFromJSON,
+  FahrzeugFromJSONTyped,
+  FahrzeugToJSON,
+  FahrzeugToJSONTyped,
+} from "./Fahrzeug";
+import {
   GeoPointDTOAdapterFromJSON,
   GeoPointDTOAdapterFromJSONTyped,
   GeoPointDTOAdapterToJSON,
   GeoPointDTOAdapterToJSONTyped,
 } from "./GeoPointDTOAdapter";
+import {
+  QuelleFromJSON,
+  QuelleFromJSONTyped,
+  QuelleToJSON,
+  QuelleToJSONTyped,
+} from "./Quelle";
+import {
+  StatusFromJSON,
+  StatusFromJSONTyped,
+  StatusToJSON,
+  StatusToJSONTyped,
+} from "./Status";
+import {
+  WetterFromJSON,
+  WetterFromJSONTyped,
+  WetterToJSON,
+  WetterToJSONTyped,
+} from "./Wetter";
+import {
+  ZaehlartFromJSON,
+  ZaehlartFromJSONTyped,
+  ZaehlartToJSON,
+  ZaehlartToJSONTyped,
+} from "./Zaehlart";
+import {
+  ZaehldauerFromJSON,
+  ZaehldauerFromJSONTyped,
+  ZaehldauerToJSON,
+  ZaehldauerToJSONTyped,
+} from "./Zaehldauer";
 
 /**
  *
@@ -73,7 +115,7 @@ export interface ExternalZaehlungDTO {
   /**
    *
    */
-  zaehlart?: string;
+  zaehlart?: Zaehlart;
   /**
    *
    */
@@ -101,7 +143,7 @@ export interface ExternalZaehlungDTO {
   /**
    *
    */
-  kategorien?: Array<ExternalZaehlungDTOKategorienEnum>;
+  kategorien?: Array<Fahrzeug>;
   /**
    *
    */
@@ -117,19 +159,19 @@ export interface ExternalZaehlungDTO {
   /**
    *
    */
-  wetter?: string;
+  wetter?: Wetter;
   /**
    *
    */
-  status?: string;
+  status?: Status;
   /**
    *
    */
-  quelle?: string;
+  quelle?: Quelle;
   /**
    *
    */
-  zaehldauer?: string;
+  zaehldauer?: Zaehldauer;
   /**
    *
    */
@@ -157,7 +199,7 @@ export interface ExternalZaehlungDTO {
   /**
    *
    */
-  zaehlstelleStadtbezirk?: string;
+  zaehlstelleStadtbezirkNummer?: number;
   /**
    *
    */
@@ -175,27 +217,6 @@ export interface ExternalZaehlungDTO {
    */
   dienstleisterkennung?: string;
 }
-
-/**
- * @export
- */
-export const ExternalZaehlungDTOKategorienEnum = {
-  Kfz: "KFZ",
-  Sv: "SV",
-  Gv: "GV",
-  SvP: "SV_P",
-  GvP: "GV_P",
-  Pkw: "PKW",
-  Lkw: "LKW",
-  Lz: "LZ",
-  Bus: "BUS",
-  Krad: "KRAD",
-  Rad: "RAD",
-  Fuss: "FUSS",
-  PkwEinheit: "PKW_EINHEIT",
-} as const;
-export type ExternalZaehlungDTOKategorienEnum =
-  (typeof ExternalZaehlungDTOKategorienEnum)[keyof typeof ExternalZaehlungDTOKategorienEnum];
 
 /**
  * Check if a given object implements the ExternalZaehlungDTO interface.
@@ -231,7 +252,8 @@ export function ExternalZaehlungDTOFromJSONTyped(
   return {
     id: json["id"] == null ? undefined : json["id"],
     datum: json["datum"] == null ? undefined : parseDate(json["datum"]),
-    zaehlart: json["zaehlart"] == null ? undefined : json["zaehlart"],
+    zaehlart:
+      json["zaehlart"] == null ? undefined : ZaehlartFromJSON(json["zaehlart"]),
     punkt:
       json["punkt"] == null
         ? undefined
@@ -243,7 +265,10 @@ export function ExternalZaehlungDTOFromJSONTyped(
       json["kreuzungsname"] == null ? undefined : json["kreuzungsname"],
     sonderzaehlung: json["sonderzaehlung"],
     kreisverkehr: json["kreisverkehr"],
-    kategorien: json["kategorien"] == null ? undefined : json["kategorien"],
+    kategorien:
+      json["kategorien"] == null
+        ? undefined
+        : (json["kategorien"] as Array<any>).map(FahrzeugFromJSON),
     zaehlsituation:
       json["zaehlsituation"] == null ? undefined : json["zaehlsituation"],
     zaehlsituationErweitert:
@@ -251,10 +276,13 @@ export function ExternalZaehlungDTOFromJSONTyped(
         ? undefined
         : json["zaehlsituationErweitert"],
     zaehlIntervall: json["zaehlIntervall"],
-    wetter: json["wetter"] == null ? undefined : json["wetter"],
-    status: json["status"] == null ? undefined : json["status"],
-    quelle: json["quelle"] == null ? undefined : json["quelle"],
-    zaehldauer: json["zaehldauer"] == null ? undefined : json["zaehldauer"],
+    wetter: json["wetter"] == null ? undefined : WetterFromJSON(json["wetter"]),
+    status: json["status"] == null ? undefined : StatusFromJSON(json["status"]),
+    quelle: json["quelle"] == null ? undefined : QuelleFromJSON(json["quelle"]),
+    zaehldauer:
+      json["zaehldauer"] == null
+        ? undefined
+        : ZaehldauerFromJSON(json["zaehldauer"]),
     kommentar: json["kommentar"] == null ? undefined : json["kommentar"],
     knotenarme:
       json["knotenarme"] == null
@@ -280,10 +308,10 @@ export function ExternalZaehlungDTOFromJSONTyped(
           ),
     zaehlstelleNummer:
       json["zaehlstelleNummer"] == null ? undefined : json["zaehlstelleNummer"],
-    zaehlstelleStadtbezirk:
-      json["zaehlstelleStadtbezirk"] == null
+    zaehlstelleStadtbezirkNummer:
+      json["zaehlstelleStadtbezirkNummer"] == null
         ? undefined
-        : json["zaehlstelleStadtbezirk"],
+        : json["zaehlstelleStadtbezirkNummer"],
     zaehlstellePunkt:
       json["zaehlstellePunkt"] == null
         ? undefined
@@ -316,21 +344,24 @@ export function ExternalZaehlungDTOToJSONTyped(
     id: value["id"],
     datum:
       value["datum"] == null ? value["datum"] : serializeDate(value["datum"]),
-    zaehlart: value["zaehlart"],
+    zaehlart: ZaehlartToJSON(value["zaehlart"]),
     punkt: GeoPointDTOAdapterToJSON(value["punkt"]),
     projektNummer: value["projektNummer"],
     projektName: value["projektName"],
     kreuzungsname: value["kreuzungsname"],
     sonderzaehlung: value["sonderzaehlung"],
     kreisverkehr: value["kreisverkehr"],
-    kategorien: value["kategorien"],
+    kategorien:
+      value["kategorien"] == null
+        ? undefined
+        : (value["kategorien"] as Array<any>).map(FahrzeugToJSON),
     zaehlsituation: value["zaehlsituation"],
     zaehlsituationErweitert: value["zaehlsituationErweitert"],
     zaehlIntervall: value["zaehlIntervall"],
-    wetter: value["wetter"],
-    status: value["status"],
-    quelle: value["quelle"],
-    zaehldauer: value["zaehldauer"],
+    wetter: WetterToJSON(value["wetter"]),
+    status: StatusToJSON(value["status"]),
+    quelle: QuelleToJSON(value["quelle"]),
+    zaehldauer: ZaehldauerToJSON(value["zaehldauer"]),
     kommentar: value["kommentar"],
     knotenarme:
       value["knotenarme"] == null
@@ -355,7 +386,7 @@ export function ExternalZaehlungDTOToJSONTyped(
             ExternalVerkehrsbeziehungDTOToJSON
           ),
     zaehlstelleNummer: value["zaehlstelleNummer"],
-    zaehlstelleStadtbezirk: value["zaehlstelleStadtbezirk"],
+    zaehlstelleStadtbezirkNummer: value["zaehlstelleStadtbezirkNummer"],
     zaehlstellePunkt: GeoPointDTOAdapterToJSON(value["zaehlstellePunkt"]),
     zaehlstelleKommentar: value["zaehlstelleKommentar"],
     unreadMessagesDienstleister: value["unreadMessagesDienstleister"],

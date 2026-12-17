@@ -12,7 +12,15 @@
  * Do not edit the class manually.
  */
 
+import type { Status } from "./Status";
+
 import { mapValues } from "../runtime";
+import {
+  StatusFromJSON,
+  StatusFromJSONTyped,
+  StatusToJSON,
+  StatusToJSONTyped,
+} from "./Status";
 
 /**
  *
@@ -27,27 +35,12 @@ export interface UpdateStatusDTO {
   /**
    *
    */
-  status?: UpdateStatusDTOStatusEnum;
+  status?: Status;
   /**
    *
    */
   dienstleisterkennung?: string;
 }
-
-/**
- * @export
- */
-export const UpdateStatusDTOStatusEnum = {
-  Created: "CREATED",
-  Instructed: "INSTRUCTED",
-  Counting: "COUNTING",
-  Accomplished: "ACCOMPLISHED",
-  Correction: "CORRECTION",
-  Active: "ACTIVE",
-  Inactive: "INACTIVE",
-} as const;
-export type UpdateStatusDTOStatusEnum =
-  (typeof UpdateStatusDTOStatusEnum)[keyof typeof UpdateStatusDTOStatusEnum];
 
 /**
  * Check if a given object implements the UpdateStatusDTO interface.
@@ -71,7 +64,7 @@ export function UpdateStatusDTOFromJSONTyped(
   }
   return {
     zaehlungId: json["zaehlungId"] == null ? undefined : json["zaehlungId"],
-    status: json["status"] == null ? undefined : json["status"],
+    status: json["status"] == null ? undefined : StatusFromJSON(json["status"]),
     dienstleisterkennung:
       json["dienstleisterkennung"] == null
         ? undefined
@@ -93,7 +86,7 @@ export function UpdateStatusDTOToJSONTyped(
 
   return {
     zaehlungId: value["zaehlungId"],
-    status: value["status"],
+    status: StatusToJSON(value["status"]),
     dienstleisterkennung: value["dienstleisterkennung"],
   };
 }
