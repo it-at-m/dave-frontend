@@ -14,7 +14,7 @@
 
 import type { Bewegungsrichtung } from "./Bewegungsrichtung";
 import type { Himmelsrichtung } from "./Himmelsrichtung";
-import type { Hochrechnungsfaktor } from "./Hochrechnungsfaktor";
+import type { HochrechnungsfaktorCopy } from "./HochrechnungsfaktorCopy";
 
 import {
   mapValues,
@@ -36,11 +36,11 @@ import {
   HimmelsrichtungToJSONTyped,
 } from "./Himmelsrichtung";
 import {
-  HochrechnungsfaktorFromJSON,
-  HochrechnungsfaktorFromJSONTyped,
-  HochrechnungsfaktorToJSON,
-  HochrechnungsfaktorToJSONTyped,
-} from "./Hochrechnungsfaktor";
+  HochrechnungsfaktorCopyFromJSON,
+  HochrechnungsfaktorCopyFromJSONTyped,
+  HochrechnungsfaktorCopyToJSON,
+  HochrechnungsfaktorCopyToJSONTyped,
+} from "./HochrechnungsfaktorCopy";
 
 /**
  *
@@ -63,7 +63,7 @@ export interface LaengsverkehrEntityResponse {
   /**
    *
    */
-  hochrechnungsfaktor?: Hochrechnungsfaktor;
+  hochrechnungsfaktor?: HochrechnungsfaktorCopy;
   /**
    *
    */
@@ -114,7 +114,7 @@ export function LaengsverkehrEntityResponseFromJSONTyped(
     hochrechnungsfaktor:
       json["hochrechnungsfaktor"] == null
         ? undefined
-        : HochrechnungsfaktorFromJSON(json["hochrechnungsfaktor"]),
+        : HochrechnungsfaktorCopyFromJSON(json["hochrechnungsfaktor"]),
     knotenarm: json["knotenarm"] == null ? undefined : json["knotenarm"],
     richtung:
       json["richtung"] == null
@@ -150,7 +150,7 @@ export function LaengsverkehrEntityResponseToJSONTyped(
         ? value["createdTime"]
         : serializeDateTime(value["createdTime"]),
     version: value["version"],
-    hochrechnungsfaktor: HochrechnungsfaktorToJSON(
+    hochrechnungsfaktor: HochrechnungsfaktorCopyToJSON(
       value["hochrechnungsfaktor"]
     ),
     knotenarm: value["knotenarm"],

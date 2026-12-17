@@ -86,6 +86,7 @@ models/CollectionModelEntityModelZaehlstelleEntity.ts
 models/CollectionModelEntityModelZeitintervall.ts
 models/CollectionModelObject.ts
 models/CollectionModelObjectEmbedded.ts
+models/Completion.ts
 models/ConfigurationDTO.ts
 models/CsvDTO.ts
 models/CustomSuggestRequestBody.ts
@@ -100,6 +101,7 @@ models/EditMessquerschnittDTO.ts
 models/EditMessstelleDTO.ts
 models/EmailAddressDTO.ts
 models/EmailAddressRequestBody.ts
+models/EmbeddablePkwEinheit.ts
 models/EntityModelChatMessage.ts
 models/EntityModelCustomSuggest.ts
 models/EntityModelDienstleister.ts
@@ -140,7 +142,7 @@ models/Heading4Asset.ts
 models/Heading5Asset.ts
 models/Himmelsrichtung.ts
 models/Hochrechnung.ts
-models/Hochrechnungsfaktor.ts
+models/HochrechnungsfaktorCopy.ts
 models/HochrechnungsfaktorDTO.ts
 models/HochrechnungsfaktorRequestBody.ts
 models/ImageAsset.ts

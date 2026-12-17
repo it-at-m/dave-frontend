@@ -13,7 +13,7 @@
  */
 
 import type { Himmelsrichtung } from "./Himmelsrichtung";
-import type { Hochrechnungsfaktor } from "./Hochrechnungsfaktor";
+import type { HochrechnungsfaktorCopy } from "./HochrechnungsfaktorCopy";
 
 import {
   mapValues,
@@ -29,11 +29,11 @@ import {
   HimmelsrichtungToJSONTyped,
 } from "./Himmelsrichtung";
 import {
-  HochrechnungsfaktorFromJSON,
-  HochrechnungsfaktorFromJSONTyped,
-  HochrechnungsfaktorToJSON,
-  HochrechnungsfaktorToJSONTyped,
-} from "./Hochrechnungsfaktor";
+  HochrechnungsfaktorCopyFromJSON,
+  HochrechnungsfaktorCopyFromJSONTyped,
+  HochrechnungsfaktorCopyToJSON,
+  HochrechnungsfaktorCopyToJSONTyped,
+} from "./HochrechnungsfaktorCopy";
 
 /**
  *
@@ -56,7 +56,7 @@ export interface VerkehrsbeziehungEntity {
   /**
    *
    */
-  hochrechnungsfaktor?: Hochrechnungsfaktor;
+  hochrechnungsfaktor?: HochrechnungsfaktorCopy;
   /**
    *
    */
@@ -151,7 +151,7 @@ export function VerkehrsbeziehungEntityFromJSONTyped(
     hochrechnungsfaktor:
       json["hochrechnungsfaktor"] == null
         ? undefined
-        : HochrechnungsfaktorFromJSON(json["hochrechnungsfaktor"]),
+        : HochrechnungsfaktorCopyFromJSON(json["hochrechnungsfaktor"]),
     isKreuzung: json["isKreuzung"] == null ? undefined : json["isKreuzung"],
     von: json["von"] == null ? undefined : json["von"],
     nach: json["nach"] == null ? undefined : json["nach"],
@@ -201,7 +201,7 @@ export function VerkehrsbeziehungEntityToJSONTyped(
         ? value["createdTime"]
         : serializeDateTime(value["createdTime"]),
     version: value["version"],
-    hochrechnungsfaktor: HochrechnungsfaktorToJSON(
+    hochrechnungsfaktor: HochrechnungsfaktorCopyToJSON(
       value["hochrechnungsfaktor"]
     ),
     isKreuzung: value["isKreuzung"],

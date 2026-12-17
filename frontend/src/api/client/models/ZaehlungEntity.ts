@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import type { EmbeddablePkwEinheit } from "./EmbeddablePkwEinheit";
 import type { KnotenarmEntity } from "./KnotenarmEntity";
 import type { LaengsverkehrEntity } from "./LaengsverkehrEntity";
 import type { QuerungsverkehrEntity } from "./QuerungsverkehrEntity";
@@ -27,6 +28,12 @@ import {
   serializeDate,
   serializeDateTime,
 } from "../runtime";
+import {
+  EmbeddablePkwEinheitFromJSON,
+  EmbeddablePkwEinheitFromJSONTyped,
+  EmbeddablePkwEinheitToJSON,
+  EmbeddablePkwEinheitToJSONTyped,
+} from "./EmbeddablePkwEinheit";
 import {
   KnotenarmEntityFromJSON,
   KnotenarmEntityFromJSONTyped,
@@ -231,6 +238,10 @@ export interface ZaehlungEntity {
   /**
    *
    */
+  pkwEinheit?: EmbeddablePkwEinheit;
+  /**
+   *
+   */
   entityVersion?: number;
 }
 
@@ -390,6 +401,10 @@ export function ZaehlungEntityFromJSONTyped(
         : (json["verkehrsbeziehungen"] as Array<any>).map(
             VerkehrsbeziehungEntityFromJSON
           ),
+    pkwEinheit:
+      json["pkwEinheit"] == null
+        ? undefined
+        : EmbeddablePkwEinheitFromJSON(json["pkwEinheit"]),
     entityVersion:
       json["entityVersion"] == null ? undefined : json["entityVersion"],
   };
@@ -471,6 +486,7 @@ export function ZaehlungEntityToJSONTyped(
         : (value["verkehrsbeziehungen"] as Array<any>).map(
             VerkehrsbeziehungEntityToJSON
           ),
+    pkwEinheit: EmbeddablePkwEinheitToJSON(value["pkwEinheit"]),
     entityVersion: value["entityVersion"],
   };
 }

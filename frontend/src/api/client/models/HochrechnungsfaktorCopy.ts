@@ -12,32 +12,18 @@
  * Do not edit the class manually.
  */
 
-import {
-  mapValues,
-  parseDate,
-  parseDateTime,
-  serializeDate,
-  serializeDateTime,
-} from "../runtime";
+import { mapValues } from "../runtime";
 
 /**
  *
  * @export
- * @interface Hochrechnungsfaktor
+ * @interface HochrechnungsfaktorCopy
  */
-export interface Hochrechnungsfaktor {
+export interface HochrechnungsfaktorCopy {
   /**
    *
    */
-  id?: string;
-  /**
-   *
-   */
-  createdTime?: Date;
-  /**
-   *
-   */
-  version?: number;
+  vorhanden?: boolean;
   /**
    *
    */
@@ -62,39 +48,32 @@ export interface Hochrechnungsfaktor {
    *
    */
   defaultFaktor?: boolean;
-  /**
-   *
-   */
-  entityVersion?: number;
 }
 
 /**
- * Check if a given object implements the Hochrechnungsfaktor interface.
+ * Check if a given object implements the HochrechnungsfaktorCopy interface.
  */
-export function instanceOfHochrechnungsfaktor(
+export function instanceOfHochrechnungsfaktorCopy(
   value: object
-): value is Hochrechnungsfaktor {
+): value is HochrechnungsfaktorCopy {
   return true;
 }
 
-export function HochrechnungsfaktorFromJSON(json: any): Hochrechnungsfaktor {
-  return HochrechnungsfaktorFromJSONTyped(json, false);
+export function HochrechnungsfaktorCopyFromJSON(
+  json: any
+): HochrechnungsfaktorCopy {
+  return HochrechnungsfaktorCopyFromJSONTyped(json, false);
 }
 
-export function HochrechnungsfaktorFromJSONTyped(
+export function HochrechnungsfaktorCopyFromJSONTyped(
   json: any,
   ignoreDiscriminator: boolean
-): Hochrechnungsfaktor {
+): HochrechnungsfaktorCopy {
   if (json == null) {
     return json;
   }
   return {
-    id: json["id"] == null ? undefined : json["id"],
-    createdTime:
-      json["createdTime"] == null
-        ? undefined
-        : parseDateTime(json["createdTime"]),
-    version: json["version"] == null ? undefined : json["version"],
+    vorhanden: json["vorhanden"] == null ? undefined : json["vorhanden"],
     matrix: json["matrix"] == null ? undefined : json["matrix"],
     kfz: json["kfz"] == null ? undefined : json["kfz"],
     sv: json["sv"] == null ? undefined : json["sv"],
@@ -102,17 +81,17 @@ export function HochrechnungsfaktorFromJSONTyped(
     active: json["active"] == null ? undefined : json["active"],
     defaultFaktor:
       json["defaultFaktor"] == null ? undefined : json["defaultFaktor"],
-    entityVersion:
-      json["entityVersion"] == null ? undefined : json["entityVersion"],
   };
 }
 
-export function HochrechnungsfaktorToJSON(json: any): Hochrechnungsfaktor {
-  return HochrechnungsfaktorToJSONTyped(json, false);
+export function HochrechnungsfaktorCopyToJSON(
+  json: any
+): HochrechnungsfaktorCopy {
+  return HochrechnungsfaktorCopyToJSONTyped(json, false);
 }
 
-export function HochrechnungsfaktorToJSONTyped(
-  value?: Hochrechnungsfaktor | null,
+export function HochrechnungsfaktorCopyToJSONTyped(
+  value?: HochrechnungsfaktorCopy | null,
   ignoreDiscriminator: boolean = false
 ): any {
   if (value == null) {
@@ -120,18 +99,12 @@ export function HochrechnungsfaktorToJSONTyped(
   }
 
   return {
-    id: value["id"],
-    createdTime:
-      value["createdTime"] == null
-        ? value["createdTime"]
-        : serializeDateTime(value["createdTime"]),
-    version: value["version"],
+    vorhanden: value["vorhanden"],
     matrix: value["matrix"],
     kfz: value["kfz"],
     sv: value["sv"],
     gv: value["gv"],
     active: value["active"],
     defaultFaktor: value["defaultFaktor"],
-    entityVersion: value["entityVersion"],
   };
 }
