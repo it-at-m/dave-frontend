@@ -11,24 +11,24 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { LadeAuswertungSpitzenstundeDTO } from "../models/LadeAuswertungSpitzenstundeDTO";
-import type { LadeAuswertungVisumDTO } from "../models/LadeAuswertungVisumDTO";
-import type { LadeAuswertungZaehlstelleKoordinateDTO } from "../models/LadeAuswertungZaehlstelleKoordinateDTO";
+import type { LadeAuswertungSpitzenstundeDto } from "../models/LadeAuswertungSpitzenstundeDto";
+import type { LadeAuswertungVisumDto } from "../models/LadeAuswertungVisumDto";
+import type { LadeAuswertungZaehlstelleKoordinateDto } from "../models/LadeAuswertungZaehlstelleKoordinateDto";
 import type { Zaehlart } from "../models/Zaehlart";
 import type { Zeitblock } from "../models/Zeitblock";
 
 import {
-  LadeAuswertungSpitzenstundeDTOFromJSON,
-  LadeAuswertungSpitzenstundeDTOToJSON,
-} from "../models/LadeAuswertungSpitzenstundeDTO";
+  LadeAuswertungSpitzenstundeDtoFromJSON,
+  LadeAuswertungSpitzenstundeDtoToJSON,
+} from "../models/LadeAuswertungSpitzenstundeDto";
 import {
-  LadeAuswertungVisumDTOFromJSON,
-  LadeAuswertungVisumDTOToJSON,
-} from "../models/LadeAuswertungVisumDTO";
+  LadeAuswertungVisumDtoFromJSON,
+  LadeAuswertungVisumDtoToJSON,
+} from "../models/LadeAuswertungVisumDto";
 import {
-  LadeAuswertungZaehlstelleKoordinateDTOFromJSON,
-  LadeAuswertungZaehlstelleKoordinateDTOToJSON,
-} from "../models/LadeAuswertungZaehlstelleKoordinateDTO";
+  LadeAuswertungZaehlstelleKoordinateDtoFromJSON,
+  LadeAuswertungZaehlstelleKoordinateDtoToJSON,
+} from "../models/LadeAuswertungZaehlstelleKoordinateDto";
 import { ZaehlartFromJSON, ZaehlartToJSON } from "../models/Zaehlart";
 import { ZeitblockFromJSON, ZeitblockToJSON } from "../models/Zeitblock";
 import * as runtime from "../runtime";
@@ -154,13 +154,13 @@ export class EaiControllerApi extends runtime.BaseAPI {
   async ladeAuswertungSpitzenstundeRaw(
     requestParameters: LadeAuswertungSpitzenstundeRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<Array<LadeAuswertungSpitzenstundeDTO>>> {
+  ): Promise<runtime.ApiResponse<Array<LadeAuswertungSpitzenstundeDto>>> {
     const requestOptions =
       await this.ladeAuswertungSpitzenstundeRequestOpts(requestParameters);
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      jsonValue.map(LadeAuswertungSpitzenstundeDTOFromJSON)
+      jsonValue.map(LadeAuswertungSpitzenstundeDtoFromJSON)
     );
   }
 
@@ -169,7 +169,7 @@ export class EaiControllerApi extends runtime.BaseAPI {
   async ladeAuswertungSpitzenstunde(
     requestParameters: LadeAuswertungSpitzenstundeRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<Array<LadeAuswertungSpitzenstundeDTO>> {
+  ): Promise<Array<LadeAuswertungSpitzenstundeDto>> {
     const response = await this.ladeAuswertungSpitzenstundeRaw(
       requestParameters,
       initOverrides
@@ -224,13 +224,13 @@ export class EaiControllerApi extends runtime.BaseAPI {
   async ladeAuswertungVisumRaw(
     requestParameters: LadeAuswertungVisumRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<LadeAuswertungVisumDTO>> {
+  ): Promise<runtime.ApiResponse<LadeAuswertungVisumDto>> {
     const requestOptions =
       await this.ladeAuswertungVisumRequestOpts(requestParameters);
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      LadeAuswertungVisumDTOFromJSON(jsonValue)
+      LadeAuswertungVisumDtoFromJSON(jsonValue)
     );
   }
 
@@ -239,7 +239,7 @@ export class EaiControllerApi extends runtime.BaseAPI {
   async ladeAuswertungVisum(
     requestParameters: LadeAuswertungVisumRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<LadeAuswertungVisumDTO> {
+  ): Promise<LadeAuswertungVisumDto> {
     const response = await this.ladeAuswertungVisumRaw(
       requestParameters,
       initOverrides
@@ -270,14 +270,14 @@ export class EaiControllerApi extends runtime.BaseAPI {
   async ladeAuswertungZaehlstellenKoordinateRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
   ): Promise<
-    runtime.ApiResponse<Array<LadeAuswertungZaehlstelleKoordinateDTO>>
+    runtime.ApiResponse<Array<LadeAuswertungZaehlstelleKoordinateDto>>
   > {
     const requestOptions =
       await this.ladeAuswertungZaehlstellenKoordinateRequestOpts();
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      jsonValue.map(LadeAuswertungZaehlstelleKoordinateDTOFromJSON)
+      jsonValue.map(LadeAuswertungZaehlstelleKoordinateDtoFromJSON)
     );
   }
 
@@ -285,7 +285,7 @@ export class EaiControllerApi extends runtime.BaseAPI {
    */
   async ladeAuswertungZaehlstellenKoordinate(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<Array<LadeAuswertungZaehlstelleKoordinateDTO>> {
+  ): Promise<Array<LadeAuswertungZaehlstelleKoordinateDto>> {
     const response =
       await this.ladeAuswertungZaehlstellenKoordinateRaw(initOverrides);
     return await response.value();

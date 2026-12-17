@@ -12,7 +12,13 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from "../runtime";
+import {
+  mapValues,
+  parseDate,
+  parseDateTime,
+  serializeDate,
+  serializeDateTime,
+} from "../runtime";
 
 /**
  *
@@ -20,6 +26,18 @@ import { mapValues } from "../runtime";
  * @interface Hochrechnungsfaktor
  */
 export interface Hochrechnungsfaktor {
+  /**
+   *
+   */
+  id?: string;
+  /**
+   *
+   */
+  createdTime?: Date;
+  /**
+   *
+   */
+  version?: number;
   /**
    *
    */
@@ -40,6 +58,14 @@ export interface Hochrechnungsfaktor {
    *
    */
   active?: boolean;
+  /**
+   *
+   */
+  defaultFaktor?: boolean;
+  /**
+   *
+   */
+  entityVersion?: number;
 }
 
 /**
@@ -63,11 +89,21 @@ export function HochrechnungsfaktorFromJSONTyped(
     return json;
   }
   return {
+    id: json["id"] == null ? undefined : json["id"],
+    createdTime:
+      json["createdTime"] == null
+        ? undefined
+        : parseDateTime(json["createdTime"]),
+    version: json["version"] == null ? undefined : json["version"],
     matrix: json["matrix"] == null ? undefined : json["matrix"],
     kfz: json["kfz"] == null ? undefined : json["kfz"],
     sv: json["sv"] == null ? undefined : json["sv"],
     gv: json["gv"] == null ? undefined : json["gv"],
     active: json["active"] == null ? undefined : json["active"],
+    defaultFaktor:
+      json["defaultFaktor"] == null ? undefined : json["defaultFaktor"],
+    entityVersion:
+      json["entityVersion"] == null ? undefined : json["entityVersion"],
   };
 }
 
@@ -84,10 +120,18 @@ export function HochrechnungsfaktorToJSONTyped(
   }
 
   return {
+    id: value["id"],
+    createdTime:
+      value["createdTime"] == null
+        ? value["createdTime"]
+        : serializeDateTime(value["createdTime"]),
+    version: value["version"],
     matrix: value["matrix"],
     kfz: value["kfz"],
     sv: value["sv"],
     gv: value["gv"],
     active: value["active"],
+    defaultFaktor: value["defaultFaktor"],
+    entityVersion: value["entityVersion"],
   };
 }

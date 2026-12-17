@@ -11,12 +11,12 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { PkwEinheitDTO } from "../models/PkwEinheitDTO";
+import type { PkwEinheitDto } from "../models/PkwEinheitDto";
 
 import {
-  PkwEinheitDTOFromJSON,
-  PkwEinheitDTOToJSON,
-} from "../models/PkwEinheitDTO";
+  PkwEinheitDtoFromJSON,
+  PkwEinheitDtoToJSON,
+} from "../models/PkwEinheitDto";
 import * as runtime from "../runtime";
 
 /**
@@ -45,12 +45,12 @@ export class PkwEinheitControllerApi extends runtime.BaseAPI {
    */
   async getLatestPkwEinheitenRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<PkwEinheitDTO>> {
+  ): Promise<runtime.ApiResponse<PkwEinheitDto>> {
     const requestOptions = await this.getLatestPkwEinheitenRequestOpts();
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      PkwEinheitDTOFromJSON(jsonValue)
+      PkwEinheitDtoFromJSON(jsonValue)
     );
   }
 
@@ -58,7 +58,7 @@ export class PkwEinheitControllerApi extends runtime.BaseAPI {
    */
   async getLatestPkwEinheiten(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<PkwEinheitDTO> {
+  ): Promise<PkwEinheitDto> {
     const response = await this.getLatestPkwEinheitenRaw(initOverrides);
     return await response.value();
   }

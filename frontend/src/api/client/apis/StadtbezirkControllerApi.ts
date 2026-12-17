@@ -11,12 +11,12 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { GebietseinheitenDTO } from "../models/GebietseinheitenDTO";
+import type { GebietseinheitenDto } from "../models/GebietseinheitenDto";
 
 import {
-  GebietseinheitenDTOFromJSON,
-  GebietseinheitenDTOToJSON,
-} from "../models/GebietseinheitenDTO";
+  GebietseinheitenDtoFromJSON,
+  GebietseinheitenDtoToJSON,
+} from "../models/GebietseinheitenDto";
 import * as runtime from "../runtime";
 
 /**
@@ -45,12 +45,12 @@ export class StadtbezirkControllerApi extends runtime.BaseAPI {
    */
   async getGebietseinheitenRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<GebietseinheitenDTO>> {
+  ): Promise<runtime.ApiResponse<GebietseinheitenDto>> {
     const requestOptions = await this.getGebietseinheitenRequestOpts();
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      GebietseinheitenDTOFromJSON(jsonValue)
+      GebietseinheitenDtoFromJSON(jsonValue)
     );
   }
 
@@ -58,7 +58,7 @@ export class StadtbezirkControllerApi extends runtime.BaseAPI {
    */
   async getGebietseinheiten(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<GebietseinheitenDTO> {
+  ): Promise<GebietseinheitenDto> {
     const response = await this.getGebietseinheitenRaw(initOverrides);
     return await response.value();
   }

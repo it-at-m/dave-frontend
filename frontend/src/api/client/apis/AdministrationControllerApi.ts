@@ -11,19 +11,19 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { ResetAuffaelligkeitenDTO } from "../models/ResetAuffaelligkeitenDTO";
+import type { ResetAuffaelligkeitenDto } from "../models/ResetAuffaelligkeitenDto";
 
 import {
-  ResetAuffaelligkeitenDTOFromJSON,
-  ResetAuffaelligkeitenDTOToJSON,
-} from "../models/ResetAuffaelligkeitenDTO";
+  ResetAuffaelligkeitenDtoFromJSON,
+  ResetAuffaelligkeitenDtoToJSON,
+} from "../models/ResetAuffaelligkeitenDto";
 import * as runtime from "../runtime";
 
 export interface ResetUnauffaelligerTagRequest {
   /**
    *
    */
-  resetAuffaelligkeitenDTO: ResetAuffaelligkeitenDTO;
+  resetAuffaelligkeitenDto: ResetAuffaelligkeitenDto;
 }
 
 /**
@@ -36,10 +36,10 @@ export class AdministrationControllerApi extends runtime.BaseAPI {
   async resetUnauffaelligerTagRequestOpts(
     requestParameters: ResetUnauffaelligerTagRequest
   ): Promise<runtime.RequestOpts> {
-    if (requestParameters["resetAuffaelligkeitenDTO"] == null) {
+    if (requestParameters["resetAuffaelligkeitenDto"] == null) {
       throw new runtime.RequiredError(
-        "resetAuffaelligkeitenDTO",
-        'Required parameter "resetAuffaelligkeitenDTO" was null or undefined when calling resetUnauffaelligerTag().'
+        "resetAuffaelligkeitenDto",
+        'Required parameter "resetAuffaelligkeitenDto" was null or undefined when calling resetUnauffaelligerTag().'
       );
     }
 
@@ -56,8 +56,8 @@ export class AdministrationControllerApi extends runtime.BaseAPI {
       method: "POST",
       headers: headerParameters,
       query: queryParameters,
-      body: ResetAuffaelligkeitenDTOToJSON(
-        requestParameters["resetAuffaelligkeitenDTO"]
+      body: ResetAuffaelligkeitenDtoToJSON(
+        requestParameters["resetAuffaelligkeitenDto"]
       ),
     };
   }
