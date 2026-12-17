@@ -1,8 +1,8 @@
 import type {
   AuswertungsZeitraum,
-  FahrzeugOptionsDTO,
-  MessstelleAuswertungIdDTO,
-  MessstelleAuswertungOptionsDTO,
+  FahrzeugOptionsDto,
+  MessstelleAuswertungIdDto,
+  MessstelleAuswertungOptionsDto,
   TagesTyp,
 } from "@/api/client";
 
@@ -11,9 +11,9 @@ export class MessstelleAuswertungOptionsMapper {
     jahre: string[]; // oder number[], je nach Frontend
     tagesTyp: TagesTyp;
     zeitraum: Array<AuswertungsZeitraum>;
-    messstelleAuswertungIds: Array<MessstelleAuswertungIdDTO>;
-    fahrzeuge: FahrzeugOptionsDTO;
-  }): MessstelleAuswertungOptionsDTO {
+    messstelleAuswertungIds: Array<MessstelleAuswertungIdDto>;
+    fahrzeuge: FahrzeugOptionsDto;
+  }): MessstelleAuswertungOptionsDto {
     return {
       jahre: frontendData.jahre.map((jahr) => parseInt(jahr, 10)), // falls jahre als string
       tagesTyp: frontendData.tagesTyp,

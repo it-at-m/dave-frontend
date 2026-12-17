@@ -35,14 +35,14 @@
 </template>
 
 <script setup lang="ts">
-import type { ReadMessstelleInfoDTO } from "@/api/client";
+import type { ReadMessstelleInfoDto } from "@/api/client";
 
 import FahrspurenAnzeige from "@/components/messstelle/FahrspurenAnzeige.vue";
 import FahrtrichtungIcon from "@/components/messstelle/icons/FahrtrichtungIcon.vue";
 import { useAlternateRowColor } from "@/util/AlternateRowColorUtil";
 
 interface Props {
-  messstelle: ReadMessstelleInfoDTO;
+  messstelle: ReadMessstelleInfoDto;
 }
 
 const props = defineProps<Props>();

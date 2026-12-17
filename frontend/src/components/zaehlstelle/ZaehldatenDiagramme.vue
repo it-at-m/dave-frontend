@@ -69,7 +69,7 @@
                 !isQUZaehlung
               "
               :dimension="contentHeight"
-              :data="belastungsplanDTO as LadeBelastungsplanDTO"
+              :data="belastungsplanDTO as LadeBelastungsplanDto"
               @print="storeSvg($event)"
             />
 
@@ -77,7 +77,7 @@
               v-if="belastungsplanDTO.kreisverkehr"
               ref="belastungsplanCard"
               :dimension="contentHeight"
-              :belastungsplan-data="belastungsplanDTO as LadeBelastungsplanDTO"
+              :belastungsplan-data="belastungsplanDTO as LadeBelastungsplanDto"
               :loaded="false"
               :zaehlung-id="zaehlungsId"
             />
@@ -91,21 +91,21 @@
                 !isQUZaehlung
               "
               :dimension="contentHeight"
-              :data="belastungsplanDTO as LadeBelastungsplanQjsDTO"
+              :data="belastungsplanDTO as LadeBelastungsplanQjsDto"
               :is-active-tab="activeTab === TAB_BELASTUNGSPLAN"
               @print="storeSvg($event)"
             />
 
             <belastungsplan-fjs-svg
               v-if="
-                !(belastungsplanDTO as LadeBelastungsplanDTO).kreisverkehr &&
+                !(belastungsplanDTO as LadeBelastungsplanDto).kreisverkehr &&
                 !isQJSZaehlung &&
                 !isQUZaehlung &&
                 isFJSZaehlung &&
                 isFjsBelastungsplan(belastungsplanDTO)
               "
               :dimension="contentHeight"
-              :data="belastungsplanDTO as LadeBelastungsplanFjsDTO"
+              :data="belastungsplanDTO as LadeBelastungsplanFjsDto"
               @print="storeSvg($event)"
             />
 
@@ -118,7 +118,7 @@
                 !isFJSZaehlung
               "
               :dimension="contentHeight"
-              :data="belastungsplanDTO as LadeBelastungsplanQuDTO"
+              :data="belastungsplanDTO as LadeBelastungsplanQuDto"
               @print="storeSvg($event)"
             />
           </div>
@@ -210,26 +210,26 @@
       :draw-schematische-uebersicht="drawSchematischeUebersicht"
       :dimension="contentHeight"
       :options="options"
-      :data="belastungsplanDTO as LadeBelastungsplanDTO"
+      :data="belastungsplanDTO as LadeBelastungsplanDto"
       @print="storeSvgSchematischeUebersicht($event)"
     />
   </v-sheet>
 </template>
 <script setup lang="ts">
 import type {
-  BelastungsplanDataDTO,
-  CsvDTO,
-  LadeBelastungsplanDTO,
-  LadeBelastungsplanFjsDTO,
-  LadeBelastungsplanQjsDTO,
-  LadeBelastungsplanQuDTO,
-  LadeProcessedZaehldatenDTO,
-  LadeZaehldatenHeatmapDTO,
-  LadeZaehldatenSteplineDTO,
-  LadeZaehldatenZeitreiheDTO,
-  LadeZaehldatumDTO,
-  LeseZaehlstelleDTO,
-  OptionsDTO,
+  BelastungsplanDataDto,
+  CsvDto,
+  LadeBelastungsplanDto,
+  LadeBelastungsplanFjsDto,
+  LadeBelastungsplanQjsDto,
+  LadeBelastungsplanQuDto,
+  LadeProcessedZaehldatenDto,
+  LadeZaehldatenHeatmapDto,
+  LadeZaehldatenStepLineDto,
+  LadeZaehldatenZeitreiheDto,
+  LadeZaehldatumDto,
+  LeseZaehlstelleDto,
+  OptionsDto,
 } from "@/api/client";
 import type LadeZaehlung from "@/types/zaehlung/LadeZaehlung";
 import type Options from "@/types/zaehlung/Options";
@@ -294,25 +294,25 @@ const pdfReportDialog = ref(false);
 
 // Belastungsplan Kreuzung
 const belastungsplanDTO = ref<
-  | LadeBelastungsplanDTO
-  | LadeBelastungsplanQjsDTO
-  | LadeBelastungsplanFjsDTO
-  | LadeBelastungsplanQuDTO
->({} as LadeBelastungsplanDTO);
+  | LadeBelastungsplanDto
+  | LadeBelastungsplanQjsDto
+  | LadeBelastungsplanFjsDto
+  | LadeBelastungsplanQuDto
+>({} as LadeBelastungsplanDto);
 const belastungsplanSvg = ref<Blob>();
 const belastungsplanPngBase64 = ref("");
 const belastungsplanSchematischeUebersichtSvg = ref<Blob>();
 const belastungsplanSchematischeUebersichtPngBase64 = ref("");
 
-const zaehldatenSteplineDTO = ref<LadeZaehldatenSteplineDTO>(
-  {} as LadeZaehldatenSteplineDTO
+const zaehldatenSteplineDTO = ref<LadeZaehldatenStepLineDto>(
+  {} as LadeZaehldatenStepLineDto
 );
-const listenausgabeDTO = ref<Array<LadeZaehldatumDTO>>([]);
-const zaehldatenHeatmap = ref<LadeZaehldatenHeatmapDTO>(
-  {} as LadeZaehldatenHeatmapDTO
+const listenausgabeDTO = ref<Array<LadeZaehldatumDto>>([]);
+const zaehldatenHeatmap = ref<LadeZaehldatenHeatmapDto>(
+  {} as LadeZaehldatenHeatmapDto
 );
-const zaehldatenZeitreihe = ref<LadeZaehldatenZeitreiheDTO>(
-  {} as LadeZaehldatenZeitreiheDTO
+const zaehldatenZeitreihe = ref<LadeZaehldatenZeitreiheDto>(
+  {} as LadeZaehldatenZeitreiheDto
 );
 
 const activeTab = ref(0);
@@ -367,7 +367,7 @@ const selectedZaehlung = computed<LadeZaehlung>(() => {
   return zaehlstelleStore.getAktiveZaehlung;
 });
 
-const zaehlstelle = computed<LeseZaehlstelleDTO>(() => {
+const zaehlstelle = computed<LeseZaehlstelleDto>(() => {
   return zaehlstelleStore.getZaehlstelleHeader;
 });
 const isTabListenausgabe = computed<boolean>(() => {
@@ -491,7 +491,7 @@ watch(belastungsplanSchematischeUebersichtSvg, () => {
 });
 
 function loadData(): void {
-  const o = Object.assign({}, options.value) as OptionsDTO;
+  const o = Object.assign({}, options.value) as OptionsDto;
   o.zaehldauer = selectedZaehlung.value.zaehldauer;
   // requests abschicken
   loadProcessedChartData(o);
@@ -510,14 +510,14 @@ function loadData(): void {
   }
 }
 
-function loadProcessedChartData(options: OptionsDTO) {
+function loadProcessedChartData(options: OptionsDto) {
   resetStartEndeUhrzeitIntervallsInStore();
   chartDataLoading.value = true;
   LadeZaehldatenService.ladeZaehldatenProcessed(
     selectedZaehlung.value.id,
-    options as OptionsDTO
+    options as OptionsDto
   )
-    .then((processedZaehldaten: LadeProcessedZaehldatenDTO) => {
+    .then((processedZaehldaten: LadeProcessedZaehldatenDto) => {
       storeStartAndEndeUhrzeitOfIntervalls(
         processedZaehldaten.zaehldatenTable.zaehldaten
       );
@@ -559,15 +559,15 @@ function storeSvgSchematischeUebersicht(svg: Blob) {
  * @param listenausgabeData
  */
 function storeStartAndEndeUhrzeitOfIntervalls(
-  listenausgabeData: Array<LadeZaehldatumDTO>
+  listenausgabeData: Array<LadeZaehldatumDto>
 ): void {
-  const intervalls: Array<LadeZaehldatumDTO> = listenausgabeData.filter(
+  const intervalls: Array<LadeZaehldatumDto> = listenausgabeData.filter(
     (zaehldatum) => {
       return isEmpty(zaehldatum.type);
     }
   );
-  const firstIntervall: LadeZaehldatumDTO | undefined = first(intervalls);
-  const lastIntervall: LadeZaehldatumDTO | undefined = last(intervalls);
+  const firstIntervall: LadeZaehldatumDto | undefined = first(intervalls);
+  const lastIntervall: LadeZaehldatumDto | undefined = last(intervalls);
   if (!isEmpty(firstIntervall) && !isEmpty(lastIntervall)) {
     const startEndeUhrzeitIntervalls: StartEndeUhrzeitIntervalls = {
       startUhrzeitIntervalls: firstIntervall?.startUhrzeit,
@@ -764,7 +764,7 @@ function generatePdf() {
   const formData = new FormData();
   loadingFile.value = true;
 
-  const o = Object.assign({}, options.value) as OptionsDTO;
+  const o = Object.assign({}, options.value) as OptionsDto;
   o.zaehldauer = selectedZaehlung.value.zaehldauer;
 
   formData.append(
@@ -862,11 +862,11 @@ function fetchPdf(formData: FormData, type: string) {
 
 function generateCsv() {
   loadingFile.value = true;
-  const optionsDTO = Object.assign({}, options.value) as OptionsDTO;
+  const optionsDTO = Object.assign({}, options.value) as OptionsDto;
   optionsDTO.zaehldauer = selectedZaehlung.value.zaehldauer;
 
   GenerateCsvService.generateCsv(selectedZaehlung.value.id, optionsDTO)
-    .then((result: CsvDTO) => {
+    .then((result: CsvDto) => {
       // Beispiel: 251101K_15-11-2020_Listenausgabe.csv
       const filename = `${reportTools.getFileName(
         Erhebungsstelle.ZAEHLSTELLE,
@@ -905,21 +905,21 @@ const drawSchematischeUebersicht = computed(() => {
     );
   } else
     return (
-      (belastungsplanDTO.value.value1 as BelastungsplanDataDTO).values &&
-      (belastungsplanDTO.value.value1 as BelastungsplanDataDTO).values.length >
+      (belastungsplanDTO.value.value1 as BelastungsplanDataDto).values &&
+      (belastungsplanDTO.value.value1 as BelastungsplanDataDto).values.length >
         0
     );
 });
 
-function isQjsBelastungsplan(data: any): data is LadeBelastungsplanQjsDTO {
+function isQjsBelastungsplan(data: any): data is LadeBelastungsplanQjsDto {
   return !!data && data.belastungsplanTyp === BelastungsplanTyp.QJS;
 }
 
-function isFjsBelastungsplan(data: any): data is LadeBelastungsplanFjsDTO {
+function isFjsBelastungsplan(data: any): data is LadeBelastungsplanFjsDto {
   return !!data && data.belastungsplanTyp === BelastungsplanTyp.FJS;
 }
 
-function isQuBelastungsplan(data: any): data is LadeBelastungsplanQuDTO {
+function isQuBelastungsplan(data: any): data is LadeBelastungsplanQuDto {
   return !!data && data.belastungsplanTyp === BelastungsplanTyp.QU;
 }
 </script>

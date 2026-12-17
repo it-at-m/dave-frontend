@@ -1,5 +1,5 @@
 // Hilfsfunktion für die Darstellung von Qjs-Zählungen
-import type { BearbeiteKnotenarmDTO } from "@/api/client";
+import type { BearbeiteKnotenarmDto } from "@/api/client";
 import type LadeZaehlung from "@/types/zaehlung/LadeZaehlung";
 import type Verkehrsbeziehung from "@/types/zaehlung/Verkehrsbeziehung";
 import type { ComputedRef, Ref } from "vue";
@@ -122,11 +122,11 @@ export function useQjs() {
 
   function computeAvailableKnotenarme(
     activeZaehlung: LadeZaehlung
-  ): BearbeiteKnotenarmDTO[] {
+  ): BearbeiteKnotenarmDto[] {
     const knotenarmeByNumber = new Map(
       activeZaehlung.knotenarme.map((kn) => [kn.nummer, kn] as const)
     );
-    const nodes = new Map<number, BearbeiteKnotenarmDTO>();
+    const nodes = new Map<number, BearbeiteKnotenarmDto>();
     activeZaehlung.verkehrsbeziehungen.forEach((vb) => {
       const kn = knotenarmeByNumber.get(vb.von);
       if (kn) {

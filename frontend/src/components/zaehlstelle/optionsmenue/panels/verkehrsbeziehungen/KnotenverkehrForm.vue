@@ -1489,7 +1489,7 @@
 </template>
 
 <script setup lang="ts">
-import type { BearbeiteKnotenarmDTO } from "@/api/client";
+import type { BearbeiteKnotenarmDto } from "@/api/client";
 import type LadeZaehlung from "@/types/zaehlung/LadeZaehlung";
 import type Laengsverkehr from "@/types/zaehlung/Laengsverkehr";
 import type Options from "@/types/zaehlung/Options";
@@ -1521,7 +1521,7 @@ const activeZaehlung = computed<LadeZaehlung>(() => {
 
 const availableKnotenarme = computed(() => {
   return (activeZaehlung.value.knotenarme ?? []).map(
-    (arm: BearbeiteKnotenarmDTO) => arm.nummer
+    (arm: BearbeiteKnotenarmDto) => arm.nummer
   );
 });
 const hasAvailableKnotenarme = computed(() => {

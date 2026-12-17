@@ -53,12 +53,12 @@
 
 <script lang="ts" setup>
 import type {
-  ErhebungsstelleKarteDTO,
-  ErhebungsstelleTooltipDTO,
-  MessstelleKarteDTO,
-  MessstelleTooltipDTO,
-  ZaehlstelleKarteDTO,
-  ZaehlstelleTooltipDTO,
+  ErhebungsstelleKarteDto,
+  ErhebungsstelleTooltipDto,
+  MessstelleKarteDto,
+  MessstelleTooltipDto,
+  ZaehlstelleKarteDto,
+  ZaehlstelleTooltipDto,
 } from "@/api/client";
 
 import html2canvas from "html2canvas";
@@ -122,16 +122,16 @@ function takePicture() {
  */
 function printSearchResult(): void {
   printingSearchResult.value = true;
-  const searchResult: Array<ErhebungsstelleKarteDTO> = getSearchResult.value;
+  const searchResult: Array<ErhebungsstelleKarteDto> = getSearchResult.value;
   const searchQuery: string = getSearchQuery.value;
 
   const zaehlstellenResult = [...searchResult].filter(
-    (value: ErhebungsstelleKarteDTO) => value.type === "zaehlstelle"
-  ) as Array<ZaehlstelleKarteDTO>;
+    (value: ErhebungsstelleKarteDto) => value.type === "zaehlstelle"
+  ) as Array<ZaehlstelleKarteDto>;
 
   const messstellenResult = [...searchResult].filter(
-    (value: ErhebungsstelleKarteDTO) => value.type === "messstelle"
-  ) as Array<MessstelleKarteDTO>;
+    (value: ErhebungsstelleKarteDto) => value.type === "messstelle"
+  ) as Array<MessstelleKarteDto>;
 
   if (zaehlstellenResult.length > 0) {
     printZaehlstellenOfSearchResult(zaehlstellenResult, searchQuery);
@@ -144,7 +144,7 @@ function printSearchResult(): void {
 }
 
 function printMessstellenOfSearchResult(
-  searchResult: Array<MessstelleKarteDTO>,
+  searchResult: Array<MessstelleKarteDto>,
   searchQuery: string
 ): void {
   let filenamePrefix = "Alle_Messstellen";
@@ -162,10 +162,10 @@ function printMessstellenOfSearchResult(
   );
 
   // Baut für jede Zählstelle auf der karte eine eigene Zeile in der CSV zusammen
-  searchResult.forEach((element: MessstelleKarteDTO) => {
-    const tooltip: ErhebungsstelleTooltipDTO = element.tooltip;
+  searchResult.forEach((element: MessstelleKarteDto) => {
+    const tooltip: ErhebungsstelleTooltipDto = element.tooltip;
     const elementAsCsvString: Array<string> = [];
-    elementAsCsvString.push((tooltip as MessstelleTooltipDTO).mstId);
+    elementAsCsvString.push((tooltip as MessstelleTooltipDto).mstId);
     elementAsCsvString.push(`${element.longitude}`);
     elementAsCsvString.push(`${element.latitude}`);
     elementAsCsvString.push(`${tooltip.stadtbezirknummer ?? "keine Angabe"}`);
@@ -175,7 +175,7 @@ function printMessstellenOfSearchResult(
             "nicht gefunden")
         : "keine Angabe"
     );
-    elementAsCsvString.push((tooltip as MessstelleTooltipDTO).standort);
+    elementAsCsvString.push((tooltip as MessstelleTooltipDto).standort);
     const statusAsText = messstelleStatusText.get(element.status);
     if (statusAsText) {
       elementAsCsvString.push(statusAsText);
@@ -183,11 +183,11 @@ function printMessstellenOfSearchResult(
       elementAsCsvString.push(element.status);
     }
     elementAsCsvString.push(
-      (tooltip as MessstelleTooltipDTO).realisierungsdatum
+      (tooltip as MessstelleTooltipDto).realisierungsdatum
     );
-    elementAsCsvString.push((tooltip as MessstelleTooltipDTO).abbaudatum);
+    elementAsCsvString.push((tooltip as MessstelleTooltipDto).abbaudatum);
     elementAsCsvString.push(
-      (tooltip as MessstelleTooltipDTO).datumLetztePlausibleMessung
+      (tooltip as MessstelleTooltipDto).datumLetztePlausibleMessung
     );
     searchResultAsCsvString.push(elementAsCsvString.join(";"));
   });
@@ -195,7 +195,7 @@ function printMessstellenOfSearchResult(
 }
 
 function printZaehlstellenOfSearchResult(
-  searchResult: Array<ZaehlstelleKarteDTO>,
+  searchResult: Array<ZaehlstelleKarteDto>,
   searchQuery: string
 ): void {
   let filenamePrefix = "Alle_Zaehlstellen";
@@ -213,11 +213,11 @@ function printZaehlstellenOfSearchResult(
   );
 
   // Baut für jede Zählstelle auf der karte eine eigene Zeile in der CSV zusammen
-  searchResult.forEach((element: ZaehlstelleKarteDTO) => {
-    const tooltip: ErhebungsstelleTooltipDTO = element.tooltip;
+  searchResult.forEach((element: ZaehlstelleKarteDto) => {
+    const tooltip: ErhebungsstelleTooltipDto = element.tooltip;
     const elementAsCsvString: Array<string> = [];
     elementAsCsvString.push(
-      (tooltip as ZaehlstelleTooltipDTO).zaehlstellennnummer
+      (tooltip as ZaehlstelleTooltipDto).zaehlstellennnummer
     );
     elementAsCsvString.push(element.longitude.toString());
     elementAsCsvString.push(element.latitude.toString());
@@ -228,12 +228,12 @@ function printZaehlstellenOfSearchResult(
             "nicht gefunden")
         : "keine Angabe"
     );
-    elementAsCsvString.push((tooltip as ZaehlstelleTooltipDTO).kreuzungsname);
+    elementAsCsvString.push((tooltip as ZaehlstelleTooltipDto).kreuzungsname);
     elementAsCsvString.push(
-      `${(tooltip as ZaehlstelleTooltipDTO).anzahlZaehlungen}`
+      `${(tooltip as ZaehlstelleTooltipDto).anzahlZaehlungen}`
     );
     elementAsCsvString.push(
-      (tooltip as ZaehlstelleTooltipDTO).datumLetzteZaehlung
+      (tooltip as ZaehlstelleTooltipDto).datumLetzteZaehlung
     );
     searchResultAsCsvString.push(elementAsCsvString.join(";"));
   });

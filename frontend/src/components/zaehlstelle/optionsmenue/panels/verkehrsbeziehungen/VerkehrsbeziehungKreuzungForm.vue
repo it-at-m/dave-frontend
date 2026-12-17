@@ -54,7 +54,7 @@
 </template>
 
 <script setup lang="ts">
-import type { BearbeiteKnotenarmDTO } from "@/api/client";
+import type { BearbeiteKnotenarmDto } from "@/api/client";
 import type KnotenarmVerbindungen from "@/types/zaehlung/KnotenarmVerbindungen";
 import type LadeVerkehrsbeziehung from "@/types/zaehlung/LadeVerkehrsbeziehung";
 import type LadeZaehlung from "@/types/zaehlung/LadeZaehlung";
@@ -104,7 +104,7 @@ const activeZaehlung = computed<LadeZaehlung>(() => {
 });
 
 // Lädt die "von" Knotenarme für den aktuell gewählten "nach" Knotenarm
-const vonKnotenarme = computed<Array<BearbeiteKnotenarmDTO>>(() => {
+const vonKnotenarme = computed<Array<BearbeiteKnotenarmDto>>(() => {
   const k = moeglicheBeziehungenNach.value.get(nach.value);
   if (k) {
     return k.moeglicheVerbindungen.sort(LadeKnotenarmComperator.sortByNumber);
@@ -113,7 +113,7 @@ const vonKnotenarme = computed<Array<BearbeiteKnotenarmDTO>>(() => {
   }
 });
 // Lädt die "nach" Knotenarme für den aktuell gewählten "von" Knotenarm
-const nachKnotenarme = computed<Array<BearbeiteKnotenarmDTO>>(() => {
+const nachKnotenarme = computed<Array<BearbeiteKnotenarmDto>>(() => {
   const k = moeglicheBeziehungenVon.value.get(von.value);
   if (k) {
     return k.moeglicheVerbindungen.sort(LadeKnotenarmComperator.sortByNumber);
@@ -211,10 +211,10 @@ function initVerkehrsbeziehungen(): void {
   );
 
   // Wird für die Erstellung der Zielknotenarme und eingehenden Knotenarme bei Auswahl "alle" benötigt.
-  const alleZielknotenarmeVon: Set<BearbeiteKnotenarmDTO> =
-    new Set<BearbeiteKnotenarmDTO>();
-  const alleEingehendeKnotenarmeNach: Set<BearbeiteKnotenarmDTO> =
-    new Set<BearbeiteKnotenarmDTO>();
+  const alleZielknotenarmeVon: Set<BearbeiteKnotenarmDto> =
+    new Set<BearbeiteKnotenarmDto>();
+  const alleEingehendeKnotenarmeNach: Set<BearbeiteKnotenarmDto> =
+    new Set<BearbeiteKnotenarmDto>();
 
   // Befüllung der wählbaren von-Knotenarme mit den möglichen nach-Knotenarmen
   // sowie Befüllung der wählbaren nach-Knotenarme mit den möglichen von-Knotenarmen
@@ -313,7 +313,7 @@ function initVerkehrsbeziehungen(): void {
  */
 function addVonKnotenarmWithPossibleNachKnotenarm(
   verkehrsbeziehung: LadeVerkehrsbeziehung,
-  alleZielknotenarmeVon: Set<BearbeiteKnotenarmDTO>,
+  alleZielknotenarmeVon: Set<BearbeiteKnotenarmDto>,
   knotenarme: Map<number, string>
 ): void {
   if (moeglicheBeziehungenVon.value.has(verkehrsbeziehung.von)) {
@@ -369,7 +369,7 @@ function addVonKnotenarmWithPossibleNachKnotenarm(
  */
 function addNachKnotenarmWithPossibleVonKnotenarm(
   verkehrsbeziehung: LadeVerkehrsbeziehung,
-  alleEingehendeKnotenarmeNach: Set<BearbeiteKnotenarmDTO>,
+  alleEingehendeKnotenarmeNach: Set<BearbeiteKnotenarmDto>,
   knotenarme: Map<number, string>
 ): void {
   if (moeglicheBeziehungenNach.value.has(verkehrsbeziehung.nach)) {

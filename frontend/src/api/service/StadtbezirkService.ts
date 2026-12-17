@@ -1,4 +1,4 @@
-import type { GebietseinheitenDTO } from "@/api/client";
+import type { GebietseinheitenDto } from "@/api/client";
 
 import { StadtbezirkControllerApi } from "@/api/client/apis";
 import createBackendApiConfiguration from "@/api/util/BackendApiConfiguration";
@@ -11,7 +11,7 @@ export default class StadtbezirkService {
     createBackendApiConfiguration(this.ENDPOINT)
   );
 
-  static getGebietseinheiten(): Promise<GebietseinheitenDTO> {
+  static getGebietseinheiten(): Promise<GebietseinheitenDto> {
     return handleOpenApiError(
       this.API.getGebietseinheiten().then((response) => response),
       "Beim Laden der Gebietseinheiten ist ein Fehler aufgetreten."

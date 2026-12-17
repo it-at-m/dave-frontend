@@ -1,7 +1,7 @@
 import type {
-  LeseZaehlstelleDTO,
-  OptionsDTO,
-  ReadMessstelleInfoDTO,
+  LeseZaehlstelleDto,
+  OptionsDto,
+  ReadMessstelleInfoDto,
 } from "@/api/client";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
 import type LadeZaehlung from "@/types/zaehlung/LadeZaehlung";
@@ -28,13 +28,13 @@ export function useReportTools() {
   const dateUtils = useDateUtils();
   const assetUtil = useAssetUtil();
 
-  const messstelle = computed<ReadMessstelleInfoDTO>(() => {
+  const messstelle = computed<ReadMessstelleInfoDto>(() => {
     return messstelleStore.getMessstelleInfo;
   });
   const messstelleOptions = computed<MessstelleOptions>(() => {
     return messstelleStore.getFilteroptions;
   });
-  const zaehlstelle = computed<LeseZaehlstelleDTO>(() => {
+  const zaehlstelle = computed<LeseZaehlstelleDto>(() => {
     return zaehlstelleStore.getZaehlstelleHeader;
   });
   const selectedZaehlung = computed<LadeZaehlung>(() => {
@@ -191,7 +191,7 @@ export function useReportTools() {
       case Erhebungsstelle.ZAEHLSTELLE:
         pdfReportStore.addAsset(
           assetUtil.createDatatableAsset(
-            _.cloneDeep(zaehlstelleOptions.value) as OptionsDTO,
+            _.cloneDeep(zaehlstelleOptions.value) as OptionsDto,
             selectedZaehlung.value.id,
             createCaption(erhebungsstelle, "Datentabelle")
           )

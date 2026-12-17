@@ -164,9 +164,9 @@
 </template>
 <script setup lang="ts">
 import type {
-  CsvDTO,
-  LadeProcessedMesswerteDTO,
-  ReadMessstelleInfoDTO,
+  CsvDto,
+  LadeProcessedMesswerteDto,
+  ReadMessstelleInfoDto,
 } from "@/api/client";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
 
@@ -340,7 +340,7 @@ function loadData(): void {
   loadProcessedChartData();
 
   if (!messstelleStore.isInHistory) {
-    const messstelle: ReadMessstelleInfoDTO = messstelleStore.getMessstelleInfo;
+    const messstelle: ReadMessstelleInfoDto = messstelleStore.getMessstelleInfo;
     historyStore.addHistoryItem(
       new MessstelleHistoryItem(
         messstelle.id,
@@ -356,7 +356,7 @@ function loadProcessedChartData() {
   chartDataLoading.value = true;
   resetData();
   LadeMessdatenService.ladeMessdatenProcessed(messstelleId.value, options.value)
-    .then((processedZaehldaten: LadeProcessedMesswerteDTO) => {
+    .then((processedZaehldaten: LadeProcessedMesswerteDto) => {
       processedMessdatenDTO.value = processedZaehldaten;
       messstelleStore.setIncludedMeasuringDays(
         processedZaehldaten.includedMeasuringDays ?? 0
@@ -486,7 +486,7 @@ function generateCsv() {
   const optionsDTO = cloneDeep(options.value);
 
   GenerateCsvService.generateCsvMst(messstelleId.value, optionsDTO)
-    .then((result: CsvDTO) => {
+    .then((result: CsvDto) => {
       const filename = `${reportTools.getFileName(
         Erhebungsstelle.MESSSTELLE,
         "Listenausgabe",

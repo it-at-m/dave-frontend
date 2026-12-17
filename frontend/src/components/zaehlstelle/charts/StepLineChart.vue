@@ -10,8 +10,8 @@
 
 <script setup lang="ts">
 import type {
-  LadeZaehldatenSteplineDTO,
-  StepLineSeriesEntryBigDecimalDTO,
+  LadeZaehldatenStepLineDto,
+  StepLineSeriesEntryBigDecimalDto,
 } from "@/api/client";
 
 import { BarChart, LineChart } from "echarts/charts";
@@ -48,7 +48,7 @@ const SYMBOL_SIZE = 5;
 
 provide(THEME_KEY, "default");
 interface Props {
-  zaehldatenStepline: LadeZaehldatenSteplineDTO;
+  zaehldatenStepline: LadeZaehldatenStepLineDto;
   isGesamtAuswertung?: boolean;
 }
 
@@ -328,7 +328,7 @@ const options2x4 = computed(() => {
 });
 
 function checkTwoChartsNeeded(
-  zaehldatenStepline: LadeZaehldatenSteplineDTO
+  zaehldatenStepline: LadeZaehldatenStepLineDto
 ): boolean {
   return (
     (zaehldatenStepline.xaxisDataSecondChart?.length ?? 0) > 0 &&
@@ -337,7 +337,7 @@ function checkTwoChartsNeeded(
 }
 
 function createSeriesDataForChart(
-  seriesEntriesChart: Array<StepLineSeriesEntryBigDecimalDTO>
+  seriesEntriesChart: Array<StepLineSeriesEntryBigDecimalDto>
 ): Array<unknown> {
   const seriesEntries: Array<unknown> = [];
   seriesEntriesChart.forEach((seriesEntryChart, index) => {
@@ -414,7 +414,7 @@ function formatYAxisLabel(params: Array<any>): string {
 
 watch(
   () => props.zaehldatenStepline,
-  (zaehldatenStepline: LadeZaehldatenSteplineDTO) => {
+  (zaehldatenStepline: LadeZaehldatenStepLineDto) => {
     resetData();
     twoChartsNeeded.value = checkTwoChartsNeeded(zaehldatenStepline);
     chartLegend.value = zaehldatenStepline.legend;

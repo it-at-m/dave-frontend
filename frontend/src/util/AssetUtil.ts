@@ -8,7 +8,7 @@ import type {
   ImageAsset,
   MessstelleDatatableAsset,
   NewlineAsset,
-  OptionsDTO,
+  OptionsDto,
   PagebreakAsset,
   TextAsset,
   ZaehlungskenngroessenAsset,
@@ -50,7 +50,7 @@ export function useAssetUtil() {
   }
 
   function createDatatableAsset(
-    options: OptionsDTO,
+    options: OptionsDto,
     zaehlungId: string,
     text: string
   ): DatatableAsset {

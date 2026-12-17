@@ -1,25 +1,25 @@
 import type {
-  BelastungsplanMessquerschnitteDTO,
-  GebietseinheitenDTO,
-  LadeMesswerteListenausgabeDTO,
-  LadeProcessedMesswerteDTO,
-  MapConfigurationDTO,
-  ReadMessstelleInfoDTO,
-  TenantConfigurationDTO,
-  ZaehlstelleConfigurationDTO,
+  BelastungsplanMessquerschnitteDto,
+  GebietseinheitenDto,
+  LadeMesswerteListenausgabeDto,
+  LadeProcessedMesswerteDto,
+  MapConfigurationDto,
+  ReadMessstelleInfoDto,
+  TenantConfigurationDto,
+  ZaehlstelleConfigurationDto,
 } from "@/api/client";
-import type { ConfigurationDTO } from "@/api/client/models/ConfigurationDTO";
-import type { FahrzeugOptionsDTO } from "@/api/client/models/FahrzeugOptionsDTO";
-import type { InfoMessageDTO } from "@/api/client/models/InfoMessageDTO";
-import type { LadeZaehldatenHeatmapDTO } from "@/api/client/models/LadeZaehldatenHeatmapDTO";
-import type { LadeZaehldatenSteplineDTO } from "@/api/client/models/LadeZaehldatenSteplineDTO";
-import type { LadeZaehldatenTableDTO } from "@/api/client/models/LadeZaehldatenTableDTO";
-import type { LeseZaehlstelleDTO } from "@/api/client/models/LeseZaehlstelleDTO";
-import type { LeseZaehlungDTO } from "@/api/client/models/LeseZaehlungDTO";
-import type { SearchAndFilterOptionsDTO } from "@/api/client/models/SearchAndFilterOptionsDTO";
-import type { ZaehlstelleKarteDTO } from "@/api/client/models/ZaehlstelleKarteDTO";
-import type { ZaehlstelleTooltipDTO } from "@/api/client/models/ZaehlstelleTooltipDTO";
-import type { ZeitauswahlDTO } from "@/api/client/models/ZeitauswahlDTO";
+import type { ConfigurationDto } from "@/api/client/models/ConfigurationDto";
+import type { FahrzeugOptionsDto } from "@/api/client/models/FahrzeugOptionsDto";
+import type { InfoMessageDto } from "@/api/client/models/InfoMessageDto";
+import type { LadeZaehldatenHeatmapDto } from "@/api/client/models/LadeZaehldatenHeatmapDto";
+import type { LadeZaehldatenStepLineDto } from "@/api/client/models/LadeZaehldatenStepLineDto";
+import type { LadeZaehldatenTableDto } from "@/api/client/models/LadeZaehldatenTableDto";
+import type { LeseZaehlstelleDto } from "@/api/client/models/LeseZaehlstelleDto";
+import type { LeseZaehlungDto } from "@/api/client/models/LeseZaehlungDto";
+import type { SearchAndFilterOptionsDto } from "@/api/client/models/SearchAndFilterOptionsDto";
+import type { ZaehlstelleKarteDto } from "@/api/client/models/ZaehlstelleKarteDto";
+import type { ZaehlstelleTooltipDto } from "@/api/client/models/ZaehlstelleTooltipDto";
+import type { ZeitauswahlDto } from "@/api/client/models/ZeitauswahlDto";
 import type MessstelleAuswertungOptions from "@/types/messstelle/auswertung/MessstelleAuswertungOptions";
 import type Messfaehigkeit from "@/types/messstelle/Messfaehigkeit";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
@@ -45,13 +45,13 @@ import Zeitauswahl from "@/types/enum/Zeitauswahl";
 import Suggest from "@/types/suche/Suggest";
 
 export default class DefaultObjectCreator {
-  public static createDefaultZaehlstelleKarte(): ZaehlstelleKarteDTO {
+  public static createDefaultZaehlstelleKarte(): ZaehlstelleKarteDto {
     return {
       fachId: "",
       type: "",
       id: "",
       letzteZaehlungId: "",
-      tooltip: {} as ZaehlstelleTooltipDTO,
+      tooltip: {} as ZaehlstelleTooltipDto,
       latitude: 0,
       longitude: 0,
       zaehlartenKarte: new Set(),
@@ -77,7 +77,7 @@ export default class DefaultObjectCreator {
     };
   }
 
-  public static createDefaultReadMessstelleInfoDTO(): ReadMessstelleInfoDTO {
+  public static createDefaultReadMessstelleInfoDTO(): ReadMessstelleInfoDto {
     return {
       id: "",
       mstId: "",
@@ -98,7 +98,7 @@ export default class DefaultObjectCreator {
     };
   }
 
-  public static createDefaultFahrzeugOptions(): FahrzeugOptionsDTO {
+  public static createDefaultFahrzeugOptions(): FahrzeugOptionsDto {
     return {
       kraftfahrzeugverkehr: false,
       schwerverkehr: false,
@@ -113,7 +113,7 @@ export default class DefaultObjectCreator {
       kraftraeder: false,
       personenkraftwagen: false,
       lieferwagen: false,
-    } as FahrzeugOptionsDTO;
+    } as FahrzeugOptionsDto;
   }
 
   public static createDefaultMessstelleOptions(): MessstelleOptions {
@@ -158,12 +158,12 @@ export default class DefaultObjectCreator {
         kraftraeder: false,
         personenkraftwagen: false,
         lieferwagen: false,
-      } as FahrzeugOptionsDTO,
+      } as FahrzeugOptionsDto,
       verfuegbareVerkehrsarten: [],
     };
   }
 
-  public static createDefaultZaehlstelleHeaderDTO(): LeseZaehlstelleDTO {
+  public static createDefaultZaehlstelleHeaderDTO(): LeseZaehlstelleDto {
     return {
       id: "",
       nummer: "",
@@ -171,12 +171,12 @@ export default class DefaultObjectCreator {
       stadtbezirkNummer: 0,
       lat: 0,
       lng: 0,
-      zaehlungen: [] as Array<LeseZaehlungDTO>,
+      zaehlungen: [] as Array<LeseZaehlungDto>,
       kommentar: "",
     };
   }
 
-  public static createDefaultInfoMessageDto(): InfoMessageDTO {
+  public static createDefaultInfoMessageDto(): InfoMessageDto {
     return {
       content: "",
       gueltig: false,
@@ -213,7 +213,7 @@ export default class DefaultObjectCreator {
       knotenarme: [],
       verkehrsbeziehungen: [],
       auswaehlbareVerkehrsbeziehungen: {} as Verkehrsbeziehungen,
-      zeitauswahl: {} as ZeitauswahlDTO,
+      zeitauswahl: {} as ZeitauswahlDto,
       kategorien: [],
       pkwEinheit: [],
       id: "",
@@ -284,7 +284,7 @@ export default class DefaultObjectCreator {
     } as Messfaehigkeit;
   }
 
-  public static createDefaultBelastungsplanMessquerschnitteDTO(): BelastungsplanMessquerschnitteDTO {
+  public static createDefaultBelastungsplanMessquerschnitteDTO(): BelastungsplanMessquerschnitteDto {
     return {
       ladeBelastungsplanMessquerschnittDataDTOList: [],
       strassenname: "",
@@ -298,30 +298,30 @@ export default class DefaultObjectCreator {
       totalPercentGv: 0,
       startUhrzeitSpitzenstunde: "",
       endeUhrzeitSpitzenstunde: "",
-    } as BelastungsplanMessquerschnitteDTO;
+    } as BelastungsplanMessquerschnitteDto;
   }
 
-  public static createDefaultLadeZaehldatenSteplineDTO(): LadeZaehldatenSteplineDTO {
+  public static createDefaultLadeZaehldatenSteplineDTO(): LadeZaehldatenStepLineDto {
     return {
       legend: [],
       rangeMax: 0,
       rangeMaxPercent: 0,
       xaxisDataFirstChart: [],
       seriesEntriesFirstChart: [],
-    } as LadeZaehldatenSteplineDTO;
+    } as LadeZaehldatenStepLineDto;
   }
 
-  public static createDefaultLadeZaehldatenHeatmapDTO(): LadeZaehldatenHeatmapDTO {
+  public static createDefaultLadeZaehldatenHeatmapDTO(): LadeZaehldatenHeatmapDto {
     return {
       legend: [],
       rangeMin: 0,
       rangeMax: 0,
       xaxisDataFirstChart: [],
       seriesEntriesFirstChart: [],
-    } as LadeZaehldatenHeatmapDTO;
+    } as LadeZaehldatenHeatmapDto;
   }
 
-  public static createDefaultSearchAndFilterOptionsDTO(): SearchAndFilterOptionsDTO {
+  public static createDefaultSearchAndFilterOptionsDTO(): SearchAndFilterOptionsDto {
     return {
       searchInZaehlstellen: true,
       searchInMessstellen: true,
@@ -339,23 +339,23 @@ export default class DefaultObjectCreator {
       verkehrsarten: null as Array<Verkehrsart> | null,
       fahrzeugklassen: null as Array<Fahrzeugklasse> | null,
       messstelleVerkehrsart: [Verkehrsart.Kfz, Verkehrsart.Rad],
-    } as SearchAndFilterOptionsDTO;
+    } as SearchAndFilterOptionsDto;
   }
 
-  public static createDefaultConfigurationDTO(): ConfigurationDTO {
+  public static createDefaultConfigurationDTO(): ConfigurationDto {
     return {
       zaehlstelle: this.createDefaultZaehlstelleConfigurationDTO(),
       tenant: this.createDefaultTenantConfigurationDTO(),
     };
   }
 
-  public static createDefaultZaehlstelleConfigurationDTO(): ZaehlstelleConfigurationDTO {
+  public static createDefaultZaehlstelleConfigurationDTO(): ZaehlstelleConfigurationDto {
     return {
       automaticNumberAssignment: true,
     };
   }
 
-  public static createDefaultMapConfigurationDTO(): MapConfigurationDTO {
+  public static createDefaultMapConfigurationDTO(): MapConfigurationDto {
     return {
       // München Zentrum
       lat: "48.137227",
@@ -366,21 +366,21 @@ export default class DefaultObjectCreator {
     };
   }
 
-  public static createDefaultLadeZaehldatenTableDTO(): LadeZaehldatenTableDTO {
-    return { zaehldaten: [] } as LadeZaehldatenTableDTO;
+  public static createDefaultLadeZaehldatenTableDTO(): LadeZaehldatenTableDto {
+    return { zaehldaten: [] } as LadeZaehldatenTableDto;
   }
 
-  public static createDefaultTenantConfigurationDTO(): TenantConfigurationDTO {
+  public static createDefaultTenantConfigurationDTO(): TenantConfigurationDto {
     return {
       datenportalHeader: "Datenportal",
       mapConfiguration: this.createDefaultMapConfigurationDTO(),
     };
   }
 
-  public static createDefaultLadeProcessedMessdatenDTO(): LadeProcessedMesswerteDTO {
+  public static createDefaultLadeProcessedMessdatenDTO(): LadeProcessedMesswerteDto {
     return {
       zaehldatenTable:
-        this.createDefaultLadeZaehldatenTableDTO() as unknown as LadeMesswerteListenausgabeDTO,
+        this.createDefaultLadeZaehldatenTableDTO() as unknown as LadeMesswerteListenausgabeDto,
       zaehldatenStepline: this.createDefaultLadeZaehldatenSteplineDTO(),
       zaehldatenHeatmap: this.createDefaultLadeZaehldatenHeatmapDTO(),
       belastungsplanMessquerschnitte:
@@ -388,10 +388,10 @@ export default class DefaultObjectCreator {
       requestedMeasuringDays: -1,
       includedMeasuringDays: -1,
       tagesTyp: TagesTyp.Unspecified,
-    } as LadeProcessedMesswerteDTO;
+    } as LadeProcessedMesswerteDto;
   }
 
-  public static createDefaultGebietseinheitenDTO(): GebietseinheitenDTO {
+  public static createDefaultGebietseinheitenDTO(): GebietseinheitenDto {
     return {
       stadtbezirke: [],
       stadtbezirksviertel: [],

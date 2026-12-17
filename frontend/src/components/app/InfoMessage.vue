@@ -53,14 +53,14 @@
 </template>
 
 <script lang="ts" setup>
-import type { InfoMessageDTO } from "@/api/client";
+import type { InfoMessageDto } from "@/api/client";
 
 import { computed, onMounted, ref } from "vue";
 
 import InfoMessageService from "@/api/service/InfoMessageService";
 import DefaultObjectCreator from "@/util/DefaultObjectCreator";
 
-const infomessage = ref<InfoMessageDTO>(
+const infomessage = ref<InfoMessageDto>(
   DefaultObjectCreator.createDefaultInfoMessageDto()
 );
 
@@ -71,7 +71,7 @@ onMounted(() => {
 });
 
 function loadInfoMessage(): void {
-  InfoMessageService.getActiveInfoMessage().then((message: InfoMessageDTO) => {
+  InfoMessageService.getActiveInfoMessage().then((message: InfoMessageDto) => {
     infomessage.value = message;
   });
 }

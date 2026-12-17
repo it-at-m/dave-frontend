@@ -83,8 +83,8 @@
 <script setup lang="ts">
 import type {
   BaseAsset,
-  MessstelleAuswertungIdDTO,
-  ReadMessstelleInfoDTO,
+  MessstelleAuswertungIdDto,
+  ReadMessstelleInfoDto,
 } from "@/api/client";
 import type MessstelleAuswertungOptions from "@/types/messstelle/auswertung/MessstelleAuswertungOptions";
 
@@ -116,7 +116,7 @@ const messstelleninfo = ref(false);
 const messinfo = ref(false);
 const legende = ref(false);
 const statistik = ref(false);
-const selectedMessstelle = ref<ReadMessstelleInfoDTO | undefined>(undefined);
+const selectedMessstelle = ref<ReadMessstelleInfoDto | undefined>(undefined);
 
 const isSingeleMessstelleSelected = computed(() => {
   return options.value.messstelleAuswertungIds.length === 1;
@@ -177,7 +177,7 @@ function saveItems(): void {
 }
 
 function loadMessstelleInfo(
-  selectedAuswertungId: MessstelleAuswertungIdDTO
+  selectedAuswertungId: MessstelleAuswertungIdDto
 ): void {
   MessstelleService.getMessstelleByMstId(selectedAuswertungId.mstId)
     .then((messstelle) => {
@@ -189,7 +189,7 @@ function loadMessstelleInfo(
 }
 
 function createMessstelleInfo(
-  selectedAuswertungId: MessstelleAuswertungIdDTO
+  selectedAuswertungId: MessstelleAuswertungIdDto
 ): void {
   if (selectedMessstelle.value) {
     const assets: Array<BaseAsset> = [];
