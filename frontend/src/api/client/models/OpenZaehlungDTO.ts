@@ -41,7 +41,7 @@ export interface OpenZaehlungDTO {
   /**
    *
    */
-  stadtbezirkNummer?: number;
+  stadtbezirk?: string;
   /**
    *
    */
@@ -92,8 +92,7 @@ export function OpenZaehlungDTOFromJSONTyped(
         : json["zaehlstellenNummer"],
     zaehlstellenId:
       json["zaehlstellenId"] == null ? undefined : json["zaehlstellenId"],
-    stadtbezirkNummer:
-      json["stadtbezirkNummer"] == null ? undefined : json["stadtbezirkNummer"],
+    stadtbezirk: json["stadtbezirk"] == null ? undefined : json["stadtbezirk"],
     datum: json["datum"] == null ? undefined : parseDateTime(json["datum"]),
     zaehlart: json["zaehlart"] == null ? undefined : json["zaehlart"],
     projektNummer:
@@ -119,7 +118,7 @@ export function OpenZaehlungDTOToJSONTyped(
     id: value["id"],
     zaehlstellenNummer: value["zaehlstellenNummer"],
     zaehlstellenId: value["zaehlstellenId"],
-    stadtbezirkNummer: value["stadtbezirkNummer"],
+    stadtbezirk: value["stadtbezirk"],
     datum:
       value["datum"] == null
         ? value["datum"]

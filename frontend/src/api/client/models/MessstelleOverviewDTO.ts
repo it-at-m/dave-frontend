@@ -47,7 +47,11 @@ export interface MessstelleOverviewDTO {
   /**
    *
    */
-  stadtbezirkNummer?: number;
+  stadtbezirk?: string;
+  /**
+   *
+   */
+  stadtbezirkNummer?: string;
   /**
    *
    */
@@ -87,6 +91,7 @@ export function MessstelleOverviewDTOFromJSONTyped(
         ? undefined
         : json["sichtbarDatenportal"],
     geprueft: json["geprueft"] == null ? undefined : json["geprueft"],
+    stadtbezirk: json["stadtbezirk"] == null ? undefined : json["stadtbezirk"],
     stadtbezirkNummer:
       json["stadtbezirkNummer"] == null ? undefined : json["stadtbezirkNummer"],
     lageplanVorhanden:
@@ -113,6 +118,7 @@ export function MessstelleOverviewDTOToJSONTyped(
     status: value["status"],
     sichtbarDatenportal: value["sichtbarDatenportal"],
     geprueft: value["geprueft"],
+    stadtbezirk: value["stadtbezirk"],
     stadtbezirkNummer: value["stadtbezirkNummer"],
     lageplanVorhanden: value["lageplanVorhanden"],
   };
