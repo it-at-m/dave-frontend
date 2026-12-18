@@ -11,14 +11,14 @@
 
   <v-dialog
     v-model="isOpen"
-    max-width="900"
-    :max-height="getContentSheetHeight"
+    max-width="910"
+    :max-height="contentSheetHeight"
     @after-enter="focusSuchfeld"
   >
     <v-card
       class="d-flex flex-column"
-      :height="getContentSheetHeight"
-      :max-height="getContentSheetHeight"
+      :height="contentSheetHeight"
+      :max-height="contentSheetHeight"
     >
       <v-card-title
         class="d-flex justify-space-between align-center bg-primary text-white"
@@ -75,6 +75,7 @@
                   <span>
                     <b>Beispiele, wonach gesucht werden kann:</b><br />
                     * Zählstellnummer (123456, ...)<br />
+                    * Kommentare, Zählsituation<br />
                     * Schlagwörter (Bahn, Isar, Tunnel, Brücke, ...)<br />
                     * Projektname / -nummer (U1022, VZ Stadtgrenzen 2019,
                     ...)<br />
@@ -308,6 +309,17 @@
                     />
 
                     <v-select
+                      v-model="searchAndFilterOptions.tagesTyp"
+                      :items="tagesTypItems"
+                      label="Tagestyp"
+                      :disabled="!searchAndFilterOptions.searchInZaehlstellen"
+                      hide-details
+                      clearable
+                      chips
+                      closable-chips
+                    />
+
+                    <v-select
                       v-model="searchAndFilterOptions.wetter"
                       :items="wetterDropDown"
                       label="Wetter"
@@ -335,18 +347,6 @@
                       v-model="searchAndFilterOptions.fahrzeugklassen"
                       :items="fahrzeugklassenItems"
                       label="Fahrzeugklassen"
-                      :disabled="!searchAndFilterOptions.searchInMessstellen"
-                      multiple
-                      hide-details
-                      clearable
-                      chips
-                      closable-chips
-                    />
-
-                    <v-select
-                      v-model="searchAndFilterOptions.tagesTypen"
-                      :items="tagesTypItems"
-                      label="Tagestypen"
                       :disabled="!searchAndFilterOptions.searchInMessstellen"
                       multiple
                       hide-details
@@ -395,19 +395,17 @@ import type {
   SucheZaehlstelleSuggestDTO,
   SucheZaehlungSuggestDTO,
 } from "@/api/client";
-import type KeyVal from "@/types/common/KeyVal";
 
 import { cloneDeep, isEqual, isNil } from "lodash";
 import { computed, ref, useTemplateRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useDisplay } from "vuetify";
 
-import { Fahrzeugklasse, TagesTyp, Verkehrsart } from "@/api/client";
+import { Fahrzeugklasse, Verkehrsart } from "@/api/client";
 import SucheService from "@/api/service/SucheService";
 import { useMapOptionsStore } from "@/store/MapOptionsStore";
 import { useSearchStore } from "@/store/SearchStore";
 import { useSnackbarStore } from "@/store/SnackbarStore";
-import tagesTypText from "@/types/enum/TagesTypText";
 import { wetterDropDown } from "@/types/enum/WetterText";
 import { zaehlartenDropDown } from "@/types/enum/ZaehlartText";
 import { zaehldauerDropDown } from "@/types/enum/ZaehldauerText";
@@ -420,7 +418,7 @@ const SUGGESTION_TYPE_ZAEHLSTELLE = "zaehlstelle";
 const SUGGESTION_TYPE_ZAEHLUNG = "zaehlung";
 const SUGGESTION_TYPE_MESSSTELLE = "messstelle";
 
-const { xl } = useDisplay();
+const { height: viewportHeight, xl } = useDisplay();
 const suchfeld = useTemplateRef("suchfeld");
 
 const searchQuery = ref<string>(""); // getippter text (über v-model zugewiesen)
@@ -486,18 +484,18 @@ const fahrzeugklassenItems = [
 const jahreszeitItems = ["Frühling", "Sommer", "Herbst", "Winter"];
 
 const monatItems = [
-  { title: "Jan", value: 1 },
-  { title: "Feb", value: 2 },
-  { title: "Mär", value: 3 },
-  { title: "Apr", value: 4 },
-  { title: "Mai", value: 5 },
-  { title: "Jun", value: 6 },
-  { title: "Jul", value: 7 },
-  { title: "Aug", value: 8 },
-  { title: "Sep", value: 9 },
-  { title: "Okt", value: 10 },
-  { title: "Nov", value: 11 },
-  { title: "Dez", value: 12 },
+  { title: "Jan", value: "Januar" },
+  { title: "Feb", value: "Februar" },
+  { title: "Mär", value: "März" },
+  { title: "Apr", value: "April" },
+  { title: "Mai", value: "Mai" },
+  { title: "Jun", value: "Juni" },
+  { title: "Jul", value: "Juli" },
+  { title: "Aug", value: "August" },
+  { title: "Sep", value: "September" },
+  { title: "Okt", value: "Oktober" },
+  { title: "Nov", value: "November" },
+  { title: "Dez", value: "Dezember" },
 ];
 
 // TODO (FV-714): create dynamically
@@ -544,18 +542,7 @@ const formattedRange = computed(() => {
   return start === end ? start : `${start} – ${end}`;
 });
 
-const tagesTypItems = computed(() => {
-  const tagestypen: Array<KeyVal> = [];
-  tagesTypText.forEach((value, key) => {
-    if (key !== TagesTyp.Unspecified) {
-      tagestypen.push({
-        title: value,
-        value: key,
-      });
-    }
-  });
-  return tagestypen;
-});
+const tagesTypItems = ["Werktag", "Wochenende"];
 
 let searchDebounceTimer: ReturnType<typeof setTimeout> | null = null;
 const DEBOUNCE_MS = 500;
@@ -574,7 +561,7 @@ function focusSuchfeld() {
 function suggest() {
   const query = searchQuery.value.trim();
 
-  if (query) {
+  if (query || !isDefaultFilter.value) {
     lastSuggestQuery.value = query;
     loadingSuggestions.value = true;
     SucheService.getSuggestions(query, searchAndFilterOptions.value)
@@ -743,7 +730,10 @@ function deleteChar() {
 function debounceSuggest(query: string) {
   if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
   searchDebounceTimer = setTimeout(() => {
-    if (query.trim().length >= 3) {
+    if (
+      query.trim().length >= 3 ||
+      (query.trim().length === 0 && !isDefaultFilter.value)
+    ) {
       suggest();
     }
   }, DEBOUNCE_MS);
@@ -841,11 +831,11 @@ function openSearchDialog() {
   isOpen.value = true;
 }
 
-const getContentSheetHeight = computed(() => {
-  if (xl.value) {
-    return "775px";
-  }
-  return "400px";
+const contentSheetHeight = computed(() => {
+  const preferredHeight = xl.value ? 775 : 580;
+  const availableHeight = Math.max(0, viewportHeight.value - 48);
+
+  return `${Math.min(preferredHeight, availableHeight)}px`;
 });
 
 /**

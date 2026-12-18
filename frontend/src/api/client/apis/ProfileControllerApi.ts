@@ -117,7 +117,7 @@ export class ProfileControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/profile/stadtbezirkEntities`;
+    let urlPath = `/profile/pkwEinheits`;
 
     return {
       path: urlPath,
@@ -159,7 +159,7 @@ export class ProfileControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/profile/stadtbezirksviertelEntities`;
+    let urlPath = `/profile/stadtbezirkEntities`;
 
     return {
       path: urlPath,
@@ -201,7 +201,7 @@ export class ProfileControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/profile/unauffaelligerTags`;
+    let urlPath = `/profile/stadtbezirksviertelEntities`;
 
     return {
       path: urlPath,
@@ -243,7 +243,7 @@ export class ProfileControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/profile/zaehlstelles`;
+    let urlPath = `/profile/unauffaelligerTags`;
 
     return {
       path: urlPath,
@@ -285,7 +285,7 @@ export class ProfileControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/profile/zeitintervalls`;
+    let urlPath = `/profile/zaehlstelleEntities`;
 
     return {
       path: urlPath,
@@ -316,6 +316,90 @@ export class ProfileControllerApi extends runtime.BaseAPI {
     initOverrides?: RequestInit | runtime.InitOverrideFunction
   ): Promise<string> {
     const response = await this.descriptor14Raw(initOverrides);
+    return await response.value();
+  }
+
+  /**
+   * Creates request options for descriptor15 without sending the request
+   */
+  async descriptor15RequestOpts(): Promise<runtime.RequestOpts> {
+    const queryParameters: any = {};
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    let urlPath = `/profile/zaehlstelles`;
+
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters,
+    };
+  }
+
+  /**
+   */
+  async descriptor15Raw(
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<runtime.ApiResponse<string>> {
+    const requestOptions = await this.descriptor15RequestOpts();
+    const response = await this.request(requestOptions, initOverrides);
+
+    if (this.isJsonMime(response.headers.get("content-type"))) {
+      return new runtime.JSONApiResponse<string>(response);
+    } else {
+      return new runtime.TextApiResponse(response) as any;
+    }
+  }
+
+  /**
+   */
+  async descriptor15(
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<string> {
+    const response = await this.descriptor15Raw(initOverrides);
+    return await response.value();
+  }
+
+  /**
+   * Creates request options for descriptor16 without sending the request
+   */
+  async descriptor16RequestOpts(): Promise<runtime.RequestOpts> {
+    const queryParameters: any = {};
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    let urlPath = `/profile/zeitintervalls`;
+
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters,
+    };
+  }
+
+  /**
+   */
+  async descriptor16Raw(
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<runtime.ApiResponse<string>> {
+    const requestOptions = await this.descriptor16RequestOpts();
+    const response = await this.request(requestOptions, initOverrides);
+
+    if (this.isJsonMime(response.headers.get("content-type"))) {
+      return new runtime.JSONApiResponse<string>(response);
+    } else {
+      return new runtime.TextApiResponse(response) as any;
+    }
+  }
+
+  /**
+   */
+  async descriptor16(
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<string> {
+    const response = await this.descriptor16Raw(initOverrides);
     return await response.value();
   }
 
@@ -537,7 +621,7 @@ export class ProfileControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/profile/messstelles`;
+    let urlPath = `/profile/messstelleEntities`;
 
     return {
       path: urlPath,
@@ -579,7 +663,7 @@ export class ProfileControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/profile/optionsmenueSettingses`;
+    let urlPath = `/profile/messstelles`;
 
     return {
       path: urlPath,
@@ -621,7 +705,7 @@ export class ProfileControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/profile/pkwEinheits`;
+    let urlPath = `/profile/optionsmenueSettingses`;
 
     return {
       path: urlPath,

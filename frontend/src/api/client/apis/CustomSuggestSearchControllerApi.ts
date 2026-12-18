@@ -12,11 +12,16 @@
  * Do not edit the class manually.
  */
 import type { CollectionModelEntityModelCustomSuggest } from "../models/CollectionModelEntityModelCustomSuggest";
+import type { PagedModelEntityModelCustomSuggest } from "../models/PagedModelEntityModelCustomSuggest";
 
 import {
   CollectionModelEntityModelCustomSuggestFromJSON,
   CollectionModelEntityModelCustomSuggestToJSON,
 } from "../models/CollectionModelEntityModelCustomSuggest";
+import {
+  PagedModelEntityModelCustomSuggestFromJSON,
+  PagedModelEntityModelCustomSuggestToJSON,
+} from "../models/PagedModelEntityModelCustomSuggest";
 import * as runtime from "../runtime";
 
 export interface ExecuteSearchCustomsuggestGetRequest {
@@ -35,6 +40,25 @@ export interface ExecuteSearchCustomsuggestGet1Request {
    *
    */
   fkid?: string;
+}
+
+export interface ExecuteSearchCustomsuggestGet2Request {
+  /**
+   *
+   */
+  prefix?: string;
+  /**
+   * Zero-based page index (0..N)
+   */
+  page?: number;
+  /**
+   * The size of the page to be returned
+   */
+  size?: number;
+  /**
+   * Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+   */
+  sort?: Array<string>;
 }
 
 /**
@@ -140,6 +164,70 @@ export class CustomSuggestSearchControllerApi extends runtime.BaseAPI {
     initOverrides?: RequestInit | runtime.InitOverrideFunction
   ): Promise<CollectionModelEntityModelCustomSuggest> {
     const response = await this.executeSearchCustomsuggestGet1Raw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
+  }
+
+  /**
+   * Creates request options for executeSearchCustomsuggestGet2 without sending the request
+   */
+  async executeSearchCustomsuggestGet2RequestOpts(
+    requestParameters: ExecuteSearchCustomsuggestGet2Request
+  ): Promise<runtime.RequestOpts> {
+    const queryParameters: any = {};
+
+    if (requestParameters["prefix"] != null) {
+      queryParameters["prefix"] = requestParameters["prefix"];
+    }
+
+    if (requestParameters["page"] != null) {
+      queryParameters["page"] = requestParameters["page"];
+    }
+
+    if (requestParameters["size"] != null) {
+      queryParameters["size"] = requestParameters["size"];
+    }
+
+    if (requestParameters["sort"] != null) {
+      queryParameters["sort"] = requestParameters["sort"];
+    }
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    let urlPath = `/customSuggests/search/findSuggestionsStartingWith`;
+
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters,
+    };
+  }
+
+  /**
+   */
+  async executeSearchCustomsuggestGet2Raw(
+    requestParameters: ExecuteSearchCustomsuggestGet2Request,
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<runtime.ApiResponse<PagedModelEntityModelCustomSuggest>> {
+    const requestOptions =
+      await this.executeSearchCustomsuggestGet2RequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      PagedModelEntityModelCustomSuggestFromJSON(jsonValue)
+    );
+  }
+
+  /**
+   */
+  async executeSearchCustomsuggestGet2(
+    requestParameters: ExecuteSearchCustomsuggestGet2Request = {},
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<PagedModelEntityModelCustomSuggest> {
+    const response = await this.executeSearchCustomsuggestGet2Raw(
       requestParameters,
       initOverrides
     );

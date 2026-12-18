@@ -33,11 +33,11 @@ export interface ChatMessageDTO {
   /**
    *
    */
-  zaehlungId: string;
+  zaehlungId?: string;
   /**
    *
    */
-  content: string;
+  content?: string;
   /**
    *
    */
@@ -45,11 +45,11 @@ export interface ChatMessageDTO {
   /**
    *
    */
-  timestamp?: Date;
+  timestamp: Date;
   /**
    *
    */
-  type: string;
+  type?: string;
   /**
    *
    */
@@ -66,12 +66,9 @@ export interface ChatMessageDTO {
 export function instanceOfChatMessageDTO(
   value: object
 ): value is ChatMessageDTO {
-  if (!("zaehlungId" in value) || value["zaehlungId"] === undefined)
-    return false;
-  if (!("content" in value) || value["content"] === undefined) return false;
   if (!("participantId" in value) || value["participantId"] === undefined)
     return false;
-  if (!("type" in value) || value["type"] === undefined) return false;
+  if (!("timestamp" in value) || value["timestamp"] === undefined) return false;
   if (!("uploaded" in value) || value["uploaded"] === undefined) return false;
   if (!("viewed" in value) || value["viewed"] === undefined) return false;
   return true;
@@ -90,12 +87,14 @@ export function ChatMessageDTOFromJSONTyped(
   }
   return {
     id: json["id"] == null ? undefined : json["id"],
-    zaehlungId: json["zaehlungId"],
-    content: json["content"],
+    zaehlungId: json["zaehlungId"] == null ? undefined : json["zaehlungId"],
+    content: json["content"] == null ? undefined : json["content"],
     participantId: json["participantId"],
     timestamp:
-      json["timestamp"] == null ? undefined : parseDateTime(json["timestamp"]),
-    type: json["type"],
+      json["timestamp"] == null
+        ? json["timestamp"]
+        : parseDateTime(json["timestamp"]),
+    type: json["type"] == null ? undefined : json["type"],
     uploaded: json["uploaded"],
     viewed: json["viewed"],
   };
