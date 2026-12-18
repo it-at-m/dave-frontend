@@ -75,6 +75,7 @@
                   <span>
                     <b>Beispiele, wonach gesucht werden kann:</b><br />
                     * Zählstellnummer (123456, ...)<br />
+                    * Kommentare, Zählsituation<br />
                     * Schlagwörter (Bahn, Isar, Tunnel, Brücke, ...)<br />
                     * Projektname / -nummer (U1022, VZ Stadtgrenzen 2019,
                     ...)<br />
