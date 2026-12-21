@@ -1,4 +1,4 @@
-import type { ReadMessstelleInfoDTO } from "@/api/client";
+import type { ReadMessstelleInfoDto } from "@/api/client";
 import type Messfaehigkeit from "@/types/messstelle/Messfaehigkeit";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
 
@@ -11,7 +11,7 @@ import { Verkehrsart } from "@/api/client";
 import DefaultObjectCreator from "@/util/DefaultObjectCreator";
 
 export const useMessstelleStore = defineStore("messstelleStore", () => {
-  const messstelleInfo = ref<ReadMessstelleInfoDTO>(
+  const messstelleInfo = ref<ReadMessstelleInfoDto>(
     DefaultObjectCreator.createDefaultReadMessstelleInfoDTO()
   );
   const activeTab = ref(0);
@@ -61,7 +61,7 @@ export const useMessstelleStore = defineStore("messstelleStore", () => {
   function setActiveTab(payload: number) {
     activeTab.value = payload;
   }
-  function setMessstelleInfo(payload: ReadMessstelleInfoDTO) {
+  function setMessstelleInfo(payload: ReadMessstelleInfoDto) {
     messstelleInfo.value = payload;
   }
   function setFilteroptions(payload: MessstelleOptions) {

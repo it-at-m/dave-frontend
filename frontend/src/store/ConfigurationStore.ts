@@ -1,4 +1,4 @@
-import type { ConfigurationDTO } from "@/api/client";
+import type { ConfigurationDto } from "@/api/client";
 
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
@@ -6,7 +6,7 @@ import { computed, ref } from "vue";
 import DefaultObjectCreator from "@/util/DefaultObjectCreator";
 
 export const useConfigurationStore = defineStore("configurationStore", () => {
-  const configuration = ref<ConfigurationDTO>(
+  const configuration = ref<ConfigurationDto>(
     DefaultObjectCreator.createDefaultConfigurationDTO()
   );
 
@@ -16,7 +16,7 @@ export const useConfigurationStore = defineStore("configurationStore", () => {
 
   const getTenantConfiguration = computed(() => configuration.value.tenant);
 
-  function setConfiguration(payload: ConfigurationDTO) {
+  function setConfiguration(payload: ConfigurationDto) {
     configuration.value = payload;
   }
 

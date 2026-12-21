@@ -1,4 +1,4 @@
-import type { BearbeiteKnotenarmDTO } from "@/api/client";
+import type { BearbeiteKnotenarmDto } from "@/api/client";
 import type LadeVerkehrsbeziehung from "@/types/zaehlung/LadeVerkehrsbeziehung";
 
 import { unionBy } from "lodash";
@@ -9,8 +9,8 @@ export function useVergleichszaehlungenUtils() {
    * und gibt das Ergebnis zurück.
    */
   function mergeKnotenarmeOfVergleichszaehlungen(
-    knotenarmeOfZaehlung: BearbeiteKnotenarmDTO[],
-    knotenarmeOfVergleichszaehlung?: BearbeiteKnotenarmDTO[]
+    knotenarmeOfZaehlung: BearbeiteKnotenarmDto[],
+    knotenarmeOfVergleichszaehlung?: BearbeiteKnotenarmDto[]
   ) {
     return unionBy(
       knotenarmeOfZaehlung,

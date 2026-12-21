@@ -1,4 +1,4 @@
-import type { BearbeiteKnotenarmDTO, LeseZaehlstelleDTO } from "@/api/client";
+import type { BearbeiteKnotenarmDto, LeseZaehlstelleDto } from "@/api/client";
 import type LadeZaehlung from "@/types/zaehlung/LadeZaehlung";
 import type Options from "@/types/zaehlung/Options";
 import type { StartEndeUhrzeitIntervalls } from "@/types/zaehlung/StartEndeUhrzeitIntervalls";
@@ -15,7 +15,7 @@ import DefaultObjectCreator from "@/util/DefaultObjectCreator";
 export const useZaehlstelleStore = defineStore("zaehlstelleStore", () => {
   const route = useRoute();
 
-  const zaehlstelleHeader = ref<LeseZaehlstelleDTO>(
+  const zaehlstelleHeader = ref<LeseZaehlstelleDto>(
     DefaultObjectCreator.createDefaultZaehlstelleHeaderDTO()
   );
   const activeTab = ref(0);
@@ -38,7 +38,7 @@ export const useZaehlstelleStore = defineStore("zaehlstelleStore", () => {
   );
   const zaehlungen = ref<Array<LadeZaehlung>>([]);
   const inaktiveZaehlungen = ref<Array<LadeZaehlung>>([]);
-  const sortedKnotenarme = ref<Array<BearbeiteKnotenarmDTO>>([]);
+  const sortedKnotenarme = ref<Array<BearbeiteKnotenarmDto>>([]);
   const inaktiveZaehlungenVorhanden = ref(false);
   const startEndeUhrzeitIntervalls = ref<StartEndeUhrzeitIntervalls>(
     DefaultObjectCreator.createDefaultStartEndeUhrzeitIntervalls()
@@ -88,7 +88,7 @@ export const useZaehlstelleStore = defineStore("zaehlstelleStore", () => {
     () => startEndeUhrzeitIntervalls.value
   );
 
-  function setZaehlstelleHeader(payload: LeseZaehlstelleDTO) {
+  function setZaehlstelleHeader(payload: LeseZaehlstelleDto) {
     payload.zaehlungen = [];
     zaehlstelleHeader.value = payload;
   }

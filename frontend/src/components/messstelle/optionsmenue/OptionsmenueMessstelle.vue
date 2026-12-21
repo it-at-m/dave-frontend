@@ -70,9 +70,9 @@
 </template>
 <script setup lang="ts">
 import type {
-  ReadMessstelleInfoDTO,
-  ValidatedZeitraumAndTagestypDTO,
-  ValidateZeitraumAndTagestypForMessstelleDTO,
+  ReadMessstelleInfoDto,
+  ValidatedZeitraumAndTagestypDto,
+  ValidateZeitraumAndTagestypForMessstelleDto,
 } from "@/api/client";
 
 import { cloneDeep, head, isEmpty, isNil } from "lodash";
@@ -124,7 +124,7 @@ const isZeitraumAndTagestypValid = ref(false);
 const userStore = useUserStore();
 const dateUtils = useDateUtils();
 
-const messstelle = computed<ReadMessstelleInfoDTO>(() => {
+const messstelle = computed<ReadMessstelleInfoDto>(() => {
   return messstelleStore.getMessstelleInfo;
 });
 
@@ -378,10 +378,10 @@ watch(
         tagesTyp: instanceOfTagesTyp(chosenOptions.value.tagesTyp)
           ? (chosenOptions.value.tagesTyp as TagesTyp)
           : TagesTyp.Unspecified,
-      } as ValidateZeitraumAndTagestypForMessstelleDTO;
+      } as ValidateZeitraumAndTagestypForMessstelleDto;
 
       MessstelleOptionsmenuService.validateZeitraumAndTagestyp(request)
-        .then((response: ValidatedZeitraumAndTagestypDTO) => {
+        .then((response: ValidatedZeitraumAndTagestypDto) => {
           isZeitraumAndTagestypValid.value = response.isValid;
         })
         .catch((error) => useSnackbarStore().showApiError(error));

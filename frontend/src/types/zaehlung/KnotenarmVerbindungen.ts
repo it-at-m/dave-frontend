@@ -1,7 +1,7 @@
-import type { BearbeiteKnotenarmDTO } from "@/api/client";
+import type { BearbeiteKnotenarmDto } from "@/api/client";
 
 export default interface KnotenarmVerbindungen {
-  knotenarm: BearbeiteKnotenarmDTO;
-  moeglicheVerbindungen: Array<BearbeiteKnotenarmDTO>;
+  knotenarm: BearbeiteKnotenarmDto;
+  moeglicheVerbindungen: Array<BearbeiteKnotenarmDto>;
   moeglicheVerbindungenIds: Array<number>;
 }

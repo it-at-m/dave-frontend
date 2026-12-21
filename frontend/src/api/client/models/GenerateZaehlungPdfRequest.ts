@@ -12,15 +12,15 @@
  * Do not edit the class manually.
  */
 
-import type { OptionsDTO } from "./OptionsDTO";
+import type { OptionsDto } from "./OptionsDto";
 
 import { mapValues } from "../runtime";
 import {
-  OptionsDTOFromJSON,
-  OptionsDTOFromJSONTyped,
-  OptionsDTOToJSON,
-  OptionsDTOToJSONTyped,
-} from "./OptionsDTO";
+  OptionsDtoFromJSON,
+  OptionsDtoFromJSONTyped,
+  OptionsDtoToJSON,
+  OptionsDtoToJSONTyped,
+} from "./OptionsDto";
 
 /**
  *
@@ -35,7 +35,7 @@ export interface GenerateZaehlungPdfRequest {
   /**
    *
    */
-  options: OptionsDTO;
+  options: OptionsDto;
   /**
    *
    */
@@ -73,7 +73,7 @@ export function GenerateZaehlungPdfRequestFromJSONTyped(
   }
   return {
     department: json["department"],
-    options: OptionsDTOFromJSON(json["options"]),
+    options: OptionsDtoFromJSON(json["options"]),
     chartAsBase64Png:
       json["chartAsBase64Png"] == null ? undefined : json["chartAsBase64Png"],
     schematischeUebersichtAsBase64Png:
@@ -99,7 +99,7 @@ export function GenerateZaehlungPdfRequestToJSONTyped(
 
   return {
     department: value["department"],
-    options: OptionsDTOToJSON(value["options"]),
+    options: OptionsDtoToJSON(value["options"]),
     chartAsBase64Png: value["chartAsBase64Png"],
     schematischeUebersichtAsBase64Png:
       value["schematischeUebersichtAsBase64Png"],

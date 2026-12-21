@@ -82,10 +82,10 @@
 
 <script setup lang="ts">
 import type {
-  ConfigurationDTO,
-  GebietseinheitenDTO,
-  MessstelleAuswertungDTO,
-  OptionsmenueSettingsDTO,
+  ConfigurationDto,
+  GebietseinheitenDto,
+  MessstelleAuswertungDto,
+  OptionsmenueSettingsDto,
 } from "@/api/client";
 
 import { ref } from "vue";
@@ -159,24 +159,24 @@ function created() {
       backendVersion.value = "error";
     });
   OptionsmenueSettingsService.getAllOptionsmenueSettingsForMessstellen().then(
-    (optionsmenueSettings: Array<OptionsmenueSettingsDTO>) => {
+    (optionsmenueSettings: Array<OptionsmenueSettingsDto>) => {
       optionsmenueSettingsStore.setOptionsmenueSettingsByIntervallAndFahrzeugklasse(
         optionsmenueSettings
       );
     }
   );
   ConfigurationService.getConfiguration().then(
-    (configuration: ConfigurationDTO) => {
+    (configuration: ConfigurationDto) => {
       configurationStore.setConfiguration(configuration);
     }
   );
   StadtbezirkService.getGebietseinheiten().then(
-    (gebietseinheiten: GebietseinheitenDTO) => {
+    (gebietseinheiten: GebietseinheitenDto) => {
       stadtbezirkStore.setGebietseinheiten(gebietseinheiten);
     }
   );
   MessstelleAuswertungService.getAllVisibleMessstellen().then(
-    (messstellen: Array<MessstelleAuswertungDTO>) => {
+    (messstellen: Array<MessstelleAuswertungDto>) => {
       showGesamtauswertung.value = messstellen.length > 0;
     }
   );

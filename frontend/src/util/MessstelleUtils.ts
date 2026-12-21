@@ -1,4 +1,4 @@
-import type { FahrzeugOptionsDTO } from "@/api/client";
+import type { FahrzeugOptionsDto } from "@/api/client";
 
 import Zeitauswahl from "@/types/enum/Zeitauswahl";
 
@@ -13,7 +13,7 @@ export function useMessstelleUtils() {
     );
   }
 
-  function hasSelectedVerkehrsarten(fahrzeugOptions: FahrzeugOptionsDTO) {
+  function hasSelectedVerkehrsarten(fahrzeugOptions: FahrzeugOptionsDto) {
     return (
       fahrzeugOptions.kraftfahrzeugverkehr ||
       fahrzeugOptions.schwerverkehr ||
@@ -25,7 +25,7 @@ export function useMessstelleUtils() {
     );
   }
 
-  function hasSelectedFahrzeugkategorie(fahrzeugOptions: FahrzeugOptionsDTO) {
+  function hasSelectedFahrzeugkategorie(fahrzeugOptions: FahrzeugOptionsDto) {
     return (
       fahrzeugOptions.kraftraeder ||
       fahrzeugOptions.lastzuege ||
@@ -36,7 +36,7 @@ export function useMessstelleUtils() {
     );
   }
 
-  function getSelectedVerkehrsartAsText(fahrzeugOptions: FahrzeugOptionsDTO) {
+  function getSelectedVerkehrsartAsText(fahrzeugOptions: FahrzeugOptionsDto) {
     let selectedVerkehrsartAsText = "unbekannt";
     if (fahrzeugOptions.busse) {
       selectedVerkehrsartAsText = "Bus";

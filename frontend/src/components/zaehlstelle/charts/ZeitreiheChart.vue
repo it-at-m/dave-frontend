@@ -9,7 +9,7 @@
 </template>
 
 <script setup lang="ts">
-import type { LadeZaehldatenZeitreiheDTO } from "@/api/client";
+import type { LadeZaehldatenZeitreiheDto } from "@/api/client";
 import type LadeZaehlung from "@/types/zaehlung/LadeZaehlung";
 import type Options from "@/types/zaehlung/Options";
 
@@ -65,7 +65,7 @@ const GESAMT = "Summe aller Verkehrsarten";
 
 provide(THEME_KEY, "default");
 interface Props {
-  zeitreiheDaten: LadeZaehldatenZeitreiheDTO;
+  zeitreiheDaten: LadeZaehldatenZeitreiheDto;
 }
 
 const props = defineProps<Props>();
@@ -333,7 +333,7 @@ const showSecondYAxis = computed(() => {
  * Wenn in den Optionen ausgewählt:
  * Kraftfahrzeugverkehr, Schwerverkehr, Güterverkehr, Radverkehr, Fußverkehr, Schwerverkehr Anteil in Prozent, Gesamt
  **/
-function createSeriesEntries(zeitreiheDaten: LadeZaehldatenZeitreiheDTO) {
+function createSeriesEntries(zeitreiheDaten: LadeZaehldatenZeitreiheDto) {
   const series: Array<unknown> = [];
 
   if (filterOptions.value.kraftfahrzeugverkehr) {
@@ -648,7 +648,7 @@ const isNotTagesWert = computed(() => {
 
 watch(
   () => props.zeitreiheDaten,
-  (zeitreiheDaten: LadeZaehldatenZeitreiheDTO) => {
+  (zeitreiheDaten: LadeZaehldatenZeitreiheDto) => {
     seriesEntriesChart.value = [];
     seriesEntriesChart.value = createSeriesEntries(zeitreiheDaten);
   },

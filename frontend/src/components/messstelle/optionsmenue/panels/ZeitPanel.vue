@@ -46,7 +46,7 @@
 </template>
 
 <script setup lang="ts">
-import type { AuffaelligeTageDTO, ReadMessstelleInfoDTO } from "@/api/client";
+import type { AuffaelligeTageDto, ReadMessstelleInfoDto } from "@/api/client";
 import type MessstelleOptions from "@/types/messstelle/MessstelleOptions";
 
 import { computed, onMounted, ref, watch } from "vue";
@@ -88,13 +88,13 @@ onMounted(() => {
   MessstelleOptionsmenuService.getAuffaelligeTage(
     messstelleInfo.value.mstId
   ).then(
-    (response: AuffaelligeTageDTO) =>
+    (response: AuffaelligeTageDto) =>
       (auffaelligeTage.value =
         response.auffaelligeTage?.map((date) => new Date(date)) ?? [])
   );
 });
 
-const messstelleInfo = computed<ReadMessstelleInfoDTO>(() => {
+const messstelleInfo = computed<ReadMessstelleInfoDto>(() => {
   return messstelleStore.getMessstelleInfo;
 });
 

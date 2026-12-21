@@ -388,12 +388,12 @@
 
 <script setup lang="ts">
 import type {
-  SearchAndFilterOptionsDTO,
-  SucheComplexSuggestsDTO,
-  SucheMessstelleSuggestDTO,
-  SucheWordSuggestDTO,
-  SucheZaehlstelleSuggestDTO,
-  SucheZaehlungSuggestDTO,
+  SearchAndFilterOptionsDto,
+  SucheComplexSuggestsDto,
+  SucheMessstelleSuggestDto,
+  SucheWordSuggestDto,
+  SucheZaehlstelleSuggestDto,
+  SucheZaehlungSuggestDto,
 } from "@/api/client";
 import type KeyVal from "@/types/common/KeyVal";
 
@@ -578,17 +578,17 @@ function suggest() {
     lastSuggestQuery.value = query;
     loadingSuggestions.value = true;
     SucheService.getSuggestions(query, searchAndFilterOptions.value)
-      .then((response: SucheComplexSuggestsDTO) => {
+      .then((response: SucheComplexSuggestsDto) => {
         suggestions.value = [];
 
-        response.wordSuggests.forEach((word: SucheWordSuggestDTO) => {
+        response.wordSuggests.forEach((word: SucheWordSuggestDto) => {
           suggestions.value.push(
             new Suggest(word.text, SUGGESTION_TYPE_WORTVORSCHLAG, "", "", "")
           );
         });
 
         response.zaehlungenSuggests.forEach(
-          (zaehlung: SucheZaehlungSuggestDTO) => {
+          (zaehlung: SucheZaehlungSuggestDto) => {
             suggestions.value.push(
               new Suggest(
                 zaehlung.text,
@@ -602,7 +602,7 @@ function suggest() {
         );
 
         response.zaehlstellenSuggests.forEach(
-          (zaehlstelle: SucheZaehlstelleSuggestDTO) => {
+          (zaehlstelle: SucheZaehlstelleSuggestDto) => {
             suggestions.value.push(
               new Suggest(
                 zaehlstelle.text,
@@ -616,7 +616,7 @@ function suggest() {
         );
 
         response.messstellenSuggests.forEach(
-          (messstelle: SucheMessstelleSuggestDTO) => {
+          (messstelle: SucheMessstelleSuggestDto) => {
             suggestions.value.push(
               new Suggest(
                 messstelle.text,
@@ -784,7 +784,7 @@ const searchAndFilterOptionsStored = computed({
   get() {
     return cloneDeep(searchStore.getSearchAndFilterOptions);
   },
-  set(payload: SearchAndFilterOptionsDTO) {
+  set(payload: SearchAndFilterOptionsDto) {
     searchStore.setSearchAndFilterOptions(cloneDeep(payload));
   },
 });

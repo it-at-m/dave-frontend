@@ -7,7 +7,7 @@
   />
 </template>
 <script setup lang="ts">
-import type { ReadMessquerschnittDTO } from "@/api/client";
+import type { ReadMessquerschnittDto } from "@/api/client";
 
 import * as SVG from "@svgdotjs/svg.js";
 import { Svg } from "@svgdotjs/svg.js";
@@ -21,7 +21,7 @@ interface Props {
   width?: number;
   activeColor?: string;
   passiveColor?: string;
-  messquerschnitte: ReadMessquerschnittDTO[];
+  messquerschnitte: ReadMessquerschnittDto[];
 }
 
 const props = withDefaults(defineProps<Props>(), {

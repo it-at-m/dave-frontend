@@ -46,7 +46,7 @@
   </v-sheet>
 </template>
 <script setup lang="ts">
-import type { ReadMessstelleInfoDTO } from "@/api/client";
+import type { ReadMessstelleInfoDto } from "@/api/client";
 
 import { computed, onMounted, ref } from "vue";
 import { useDisplay } from "vuetify";
@@ -66,7 +66,7 @@ import { useSnackbarStore } from "@/store/SnackbarStore";
 import { useDateUtils } from "@/util/DateUtils";
 import DefaultObjectCreator from "@/util/DefaultObjectCreator";
 
-const messstelle = ref<ReadMessstelleInfoDTO>(
+const messstelle = ref<ReadMessstelleInfoDto>(
   DefaultObjectCreator.createDefaultReadMessstelleInfoDTO()
 );
 const display = useDisplay();

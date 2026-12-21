@@ -184,7 +184,7 @@
 </template>
 
 <script setup lang="ts">
-import type { LadeBelastungsplanQjsDTO } from "@/api/client";
+import type { LadeBelastungsplanQjsDto } from "@/api/client";
 import type LadeVerkehrsbeziehung from "@/types/zaehlung/LadeVerkehrsbeziehung";
 import type LadeZaehlung from "@/types/zaehlung/LadeZaehlung";
 import type Options from "@/types/zaehlung/Options";
@@ -197,7 +197,7 @@ import { useZaehlstelleStore } from "@/store/ZaehlstelleStore";
 import { useQjs } from "@/util/QjsUtils";
 
 interface Props {
-  data: LadeBelastungsplanQjsDTO;
+  data: LadeBelastungsplanQjsDto;
   dimension: string;
   options: Options;
 }

@@ -12,22 +12,22 @@
  * Do not edit the class manually.
  */
 
-import type { LadeProcessedMesswerteDTO } from "./LadeProcessedMesswerteDTO";
-import type { MessstelleOptionsDTO } from "./MessstelleOptionsDTO";
+import type { LadeProcessedMesswerteDto } from "./LadeProcessedMesswerteDto";
+import type { MessstelleOptionsDto } from "./MessstelleOptionsDto";
 
 import { mapValues } from "../runtime";
 import {
-  LadeProcessedMesswerteDTOFromJSON,
-  LadeProcessedMesswerteDTOFromJSONTyped,
-  LadeProcessedMesswerteDTOToJSON,
-  LadeProcessedMesswerteDTOToJSONTyped,
-} from "./LadeProcessedMesswerteDTO";
+  LadeProcessedMesswerteDtoFromJSON,
+  LadeProcessedMesswerteDtoFromJSONTyped,
+  LadeProcessedMesswerteDtoToJSON,
+  LadeProcessedMesswerteDtoToJSONTyped,
+} from "./LadeProcessedMesswerteDto";
 import {
-  MessstelleOptionsDTOFromJSON,
-  MessstelleOptionsDTOFromJSONTyped,
-  MessstelleOptionsDTOToJSON,
-  MessstelleOptionsDTOToJSONTyped,
-} from "./MessstelleOptionsDTO";
+  MessstelleOptionsDtoFromJSON,
+  MessstelleOptionsDtoFromJSONTyped,
+  MessstelleOptionsDtoToJSON,
+  MessstelleOptionsDtoToJSONTyped,
+} from "./MessstelleOptionsDto";
 
 /**
  *
@@ -42,11 +42,11 @@ export interface GenerateMessstellePdfRequest {
   /**
    *
    */
-  options: MessstelleOptionsDTO;
+  options: MessstelleOptionsDto;
   /**
    *
    */
-  messswerte: LadeProcessedMesswerteDTO;
+  messswerte: LadeProcessedMesswerteDto;
   /**
    *
    */
@@ -86,8 +86,8 @@ export function GenerateMessstellePdfRequestFromJSONTyped(
   }
   return {
     department: json["department"],
-    options: MessstelleOptionsDTOFromJSON(json["options"]),
-    messswerte: LadeProcessedMesswerteDTOFromJSON(json["messswerte"]),
+    options: MessstelleOptionsDtoFromJSON(json["options"]),
+    messswerte: LadeProcessedMesswerteDtoFromJSON(json["messswerte"]),
     chartAsBase64Png:
       json["chartAsBase64Png"] == null ? undefined : json["chartAsBase64Png"],
     schematischeUebersichtAsBase64Png:
@@ -113,8 +113,8 @@ export function GenerateMessstellePdfRequestToJSONTyped(
 
   return {
     department: value["department"],
-    options: MessstelleOptionsDTOToJSON(value["options"]),
-    messswerte: LadeProcessedMesswerteDTOToJSON(value["messswerte"]),
+    options: MessstelleOptionsDtoToJSON(value["options"]),
+    messswerte: LadeProcessedMesswerteDtoToJSON(value["messswerte"]),
     chartAsBase64Png: value["chartAsBase64Png"],
     schematischeUebersichtAsBase64Png:
       value["schematischeUebersichtAsBase64Png"],

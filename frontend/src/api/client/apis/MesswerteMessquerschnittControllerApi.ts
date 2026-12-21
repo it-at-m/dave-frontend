@@ -11,17 +11,17 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { LadeProcessedMesswerteDTO } from "../models/LadeProcessedMesswerteDTO";
-import type { MessstelleOptionsDTO } from "../models/MessstelleOptionsDTO";
+import type { LadeProcessedMesswerteDto } from "../models/LadeProcessedMesswerteDto";
+import type { MessstelleOptionsDto } from "../models/MessstelleOptionsDto";
 
 import {
-  LadeProcessedMesswerteDTOFromJSON,
-  LadeProcessedMesswerteDTOToJSON,
-} from "../models/LadeProcessedMesswerteDTO";
+  LadeProcessedMesswerteDtoFromJSON,
+  LadeProcessedMesswerteDtoToJSON,
+} from "../models/LadeProcessedMesswerteDto";
 import {
-  MessstelleOptionsDTOFromJSON,
-  MessstelleOptionsDTOToJSON,
-} from "../models/MessstelleOptionsDTO";
+  MessstelleOptionsDtoFromJSON,
+  MessstelleOptionsDtoToJSON,
+} from "../models/MessstelleOptionsDto";
 import * as runtime from "../runtime";
 
 export interface LadeMesswerteRequest {
@@ -32,7 +32,7 @@ export interface LadeMesswerteRequest {
   /**
    *
    */
-  messstelleOptionsDTO: MessstelleOptionsDTO;
+  messstelleOptionsDto: MessstelleOptionsDto;
 }
 
 /**
@@ -52,10 +52,10 @@ export class MesswerteMessquerschnittControllerApi extends runtime.BaseAPI {
       );
     }
 
-    if (requestParameters["messstelleOptionsDTO"] == null) {
+    if (requestParameters["messstelleOptionsDto"] == null) {
       throw new runtime.RequiredError(
-        "messstelleOptionsDTO",
-        'Required parameter "messstelleOptionsDTO" was null or undefined when calling ladeMesswerte().'
+        "messstelleOptionsDto",
+        'Required parameter "messstelleOptionsDto" was null or undefined when calling ladeMesswerte().'
       );
     }
 
@@ -76,8 +76,8 @@ export class MesswerteMessquerschnittControllerApi extends runtime.BaseAPI {
       method: "POST",
       headers: headerParameters,
       query: queryParameters,
-      body: MessstelleOptionsDTOToJSON(
-        requestParameters["messstelleOptionsDTO"]
+      body: MessstelleOptionsDtoToJSON(
+        requestParameters["messstelleOptionsDto"]
       ),
     };
   }
@@ -87,13 +87,13 @@ export class MesswerteMessquerschnittControllerApi extends runtime.BaseAPI {
   async ladeMesswerteRaw(
     requestParameters: LadeMesswerteRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<LadeProcessedMesswerteDTO>> {
+  ): Promise<runtime.ApiResponse<LadeProcessedMesswerteDto>> {
     const requestOptions =
       await this.ladeMesswerteRequestOpts(requestParameters);
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      LadeProcessedMesswerteDTOFromJSON(jsonValue)
+      LadeProcessedMesswerteDtoFromJSON(jsonValue)
     );
   }
 
@@ -102,7 +102,7 @@ export class MesswerteMessquerschnittControllerApi extends runtime.BaseAPI {
   async ladeMesswerte(
     requestParameters: LadeMesswerteRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<LadeProcessedMesswerteDTO> {
+  ): Promise<LadeProcessedMesswerteDto> {
     const response = await this.ladeMesswerteRaw(
       requestParameters,
       initOverrides

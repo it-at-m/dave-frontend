@@ -111,7 +111,7 @@
 <script setup lang="ts">
 import type {
   Himmelsrichtung,
-  ReadMessstelleInfoDTO,
+  ReadMessstelleInfoDto,
   Zeitblock,
 } from "@/api/client";
 import type KeyVal from "@/types/common/KeyVal";
@@ -144,7 +144,7 @@ const display = useDisplay();
 const enumUtils = useEnumUtils();
 
 interface Props {
-  messstelle: ReadMessstelleInfoDTO;
+  messstelle: ReadMessstelleInfoDto;
 }
 
 defineProps<Props>();

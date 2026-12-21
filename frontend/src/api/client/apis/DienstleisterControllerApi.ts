@@ -11,12 +11,12 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { DienstleisterDTO } from "../models/DienstleisterDTO";
+import type { DienstleisterDto } from "../models/DienstleisterDto";
 
 import {
-  DienstleisterDTOFromJSON,
-  DienstleisterDTOToJSON,
-} from "../models/DienstleisterDTO";
+  DienstleisterDtoFromJSON,
+  DienstleisterDtoToJSON,
+} from "../models/DienstleisterDto";
 import * as runtime from "../runtime";
 
 export interface DeleteDienstleisterRequest {
@@ -30,14 +30,14 @@ export interface SaveDienstleisterRequest {
   /**
    *
    */
-  dienstleisterDTO: DienstleisterDTO;
+  dienstleisterDto: DienstleisterDto;
 }
 
 export interface SaveDienstleister1Request {
   /**
    *
    */
-  dienstleisterDTO: DienstleisterDTO;
+  dienstleisterDto: DienstleisterDto;
 }
 
 /**
@@ -119,12 +119,12 @@ export class DienstleisterControllerApi extends runtime.BaseAPI {
    */
   async getAllActiveDienstleisterRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<Array<DienstleisterDTO>>> {
+  ): Promise<runtime.ApiResponse<Array<DienstleisterDto>>> {
     const requestOptions = await this.getAllActiveDienstleisterRequestOpts();
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      jsonValue.map(DienstleisterDTOFromJSON)
+      jsonValue.map(DienstleisterDtoFromJSON)
     );
   }
 
@@ -132,7 +132,7 @@ export class DienstleisterControllerApi extends runtime.BaseAPI {
    */
   async getAllActiveDienstleister(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<Array<DienstleisterDTO>> {
+  ): Promise<Array<DienstleisterDto>> {
     const response = await this.getAllActiveDienstleisterRaw(initOverrides);
     return await response.value();
   }
@@ -159,12 +159,12 @@ export class DienstleisterControllerApi extends runtime.BaseAPI {
    */
   async getAllDienstleisterRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<Array<DienstleisterDTO>>> {
+  ): Promise<runtime.ApiResponse<Array<DienstleisterDto>>> {
     const requestOptions = await this.getAllDienstleisterRequestOpts();
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      jsonValue.map(DienstleisterDTOFromJSON)
+      jsonValue.map(DienstleisterDtoFromJSON)
     );
   }
 
@@ -172,7 +172,7 @@ export class DienstleisterControllerApi extends runtime.BaseAPI {
    */
   async getAllDienstleister(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<Array<DienstleisterDTO>> {
+  ): Promise<Array<DienstleisterDto>> {
     const response = await this.getAllDienstleisterRaw(initOverrides);
     return await response.value();
   }
@@ -183,10 +183,10 @@ export class DienstleisterControllerApi extends runtime.BaseAPI {
   async saveDienstleisterRequestOpts(
     requestParameters: SaveDienstleisterRequest
   ): Promise<runtime.RequestOpts> {
-    if (requestParameters["dienstleisterDTO"] == null) {
+    if (requestParameters["dienstleisterDto"] == null) {
       throw new runtime.RequiredError(
-        "dienstleisterDTO",
-        'Required parameter "dienstleisterDTO" was null or undefined when calling saveDienstleister().'
+        "dienstleisterDto",
+        'Required parameter "dienstleisterDto" was null or undefined when calling saveDienstleister().'
       );
     }
 
@@ -203,7 +203,7 @@ export class DienstleisterControllerApi extends runtime.BaseAPI {
       method: "POST",
       headers: headerParameters,
       query: queryParameters,
-      body: DienstleisterDTOToJSON(requestParameters["dienstleisterDTO"]),
+      body: DienstleisterDtoToJSON(requestParameters["dienstleisterDto"]),
     };
   }
 
@@ -212,13 +212,13 @@ export class DienstleisterControllerApi extends runtime.BaseAPI {
   async saveDienstleisterRaw(
     requestParameters: SaveDienstleisterRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<DienstleisterDTO>> {
+  ): Promise<runtime.ApiResponse<DienstleisterDto>> {
     const requestOptions =
       await this.saveDienstleisterRequestOpts(requestParameters);
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      DienstleisterDTOFromJSON(jsonValue)
+      DienstleisterDtoFromJSON(jsonValue)
     );
   }
 
@@ -227,7 +227,7 @@ export class DienstleisterControllerApi extends runtime.BaseAPI {
   async saveDienstleister(
     requestParameters: SaveDienstleisterRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<DienstleisterDTO> {
+  ): Promise<DienstleisterDto> {
     const response = await this.saveDienstleisterRaw(
       requestParameters,
       initOverrides
@@ -241,10 +241,10 @@ export class DienstleisterControllerApi extends runtime.BaseAPI {
   async saveDienstleister1RequestOpts(
     requestParameters: SaveDienstleister1Request
   ): Promise<runtime.RequestOpts> {
-    if (requestParameters["dienstleisterDTO"] == null) {
+    if (requestParameters["dienstleisterDto"] == null) {
       throw new runtime.RequiredError(
-        "dienstleisterDTO",
-        'Required parameter "dienstleisterDTO" was null or undefined when calling saveDienstleister1().'
+        "dienstleisterDto",
+        'Required parameter "dienstleisterDto" was null or undefined when calling saveDienstleister1().'
       );
     }
 
@@ -261,7 +261,7 @@ export class DienstleisterControllerApi extends runtime.BaseAPI {
       method: "PUT",
       headers: headerParameters,
       query: queryParameters,
-      body: DienstleisterDTOToJSON(requestParameters["dienstleisterDTO"]),
+      body: DienstleisterDtoToJSON(requestParameters["dienstleisterDto"]),
     };
   }
 
@@ -270,13 +270,13 @@ export class DienstleisterControllerApi extends runtime.BaseAPI {
   async saveDienstleister1Raw(
     requestParameters: SaveDienstleister1Request,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<DienstleisterDTO>> {
+  ): Promise<runtime.ApiResponse<DienstleisterDto>> {
     const requestOptions =
       await this.saveDienstleister1RequestOpts(requestParameters);
     const response = await this.request(requestOptions, initOverrides);
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      DienstleisterDTOFromJSON(jsonValue)
+      DienstleisterDtoFromJSON(jsonValue)
     );
   }
 
@@ -285,7 +285,7 @@ export class DienstleisterControllerApi extends runtime.BaseAPI {
   async saveDienstleister1(
     requestParameters: SaveDienstleister1Request,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<DienstleisterDTO> {
+  ): Promise<DienstleisterDto> {
     const response = await this.saveDienstleister1Raw(
       requestParameters,
       initOverrides

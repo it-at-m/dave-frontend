@@ -1,8 +1,8 @@
 import type {
-  AuffaelligeTageDTO,
-  ValidateZeitraumAndTagestypForMessstelleDTO as GeneratedValidateZeitraumAndTagestypForMessstelleDTO,
-  ValidatedZeitraumAndTagestypDTO,
-  ValidateZeitraumAndTagestypForMessstelleDTO,
+  AuffaelligeTageDto,
+  ValidateZeitraumAndTagestypForMessstelleDto as GeneratedValidateZeitraumAndTagestypForMessstelleDto,
+  ValidatedZeitraumAndTagestypDto,
+  ValidateZeitraumAndTagestypForMessstelleDto,
 } from "@/api/client";
 
 import { MessstelleOptionsmenuControllerApi } from "@/api/client/apis";
@@ -16,7 +16,7 @@ export default class MessstelleOptionsmenuService {
     createBackendApiConfiguration(this.ENDPOINT)
   );
 
-  static getAuffaelligeTage(mstId: string): Promise<AuffaelligeTageDTO> {
+  static getAuffaelligeTage(mstId: string): Promise<AuffaelligeTageDto> {
     return handleOpenApiError(
       this.API.getAuffaelligeTage({ mstId }),
       "Beim Laden der auffälligen Tage ist ein Fehler aufgetreten."
@@ -24,12 +24,12 @@ export default class MessstelleOptionsmenuService {
   }
 
   static validateZeitraumAndTagestyp(
-    data: ValidateZeitraumAndTagestypForMessstelleDTO
-  ): Promise<ValidatedZeitraumAndTagestypDTO> {
+    data: ValidateZeitraumAndTagestypForMessstelleDto
+  ): Promise<ValidatedZeitraumAndTagestypDto> {
     return handleOpenApiError(
       this.API.validateZeitraumAndTagestyp({
-        validateZeitraumAndTagestypForMessstelleDTO:
-          data as unknown as GeneratedValidateZeitraumAndTagestypForMessstelleDTO,
+        validateZeitraumAndTagestypForMessstelleDto:
+          data as unknown as GeneratedValidateZeitraumAndTagestypForMessstelleDto,
       }),
       "Beim Validieren des Zeitraums und Tagestyps ist ein Fehler aufgetreten."
     );

@@ -14,7 +14,7 @@
   </v-card>
 </template>
 <script setup lang="ts">
-import type { LadeZaehldatenHeatmapDTO } from "@/api/client";
+import type { LadeZaehldatenHeatmapDto } from "@/api/client";
 import type { ResizeOpts } from "echarts/core";
 
 import { onMounted, ref } from "vue";
@@ -22,7 +22,7 @@ import { onMounted, ref } from "vue";
 import HeatmapChart from "@/components/zaehlstelle/charts/HeatmapChart.vue";
 
 interface Props {
-  zaehldatenHeatmap: LadeZaehldatenHeatmapDTO;
+  zaehldatenHeatmap: LadeZaehldatenHeatmapDto;
 }
 
 defineProps<Props>();

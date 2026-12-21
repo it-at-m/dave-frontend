@@ -3425,8 +3425,8 @@
 
 <script setup lang="ts">
 import type {
-  BearbeiteKnotenarmDTO,
-  LadeBelastungsplanQuDTO,
+  BearbeiteKnotenarmDto,
+  LadeBelastungsplanQuDto,
 } from "@/api/client";
 import type LadeZaehlung from "@/types/zaehlung/LadeZaehlung";
 import type Options from "@/types/zaehlung/Options";
@@ -3451,7 +3451,7 @@ import { useQu } from "@/util/QuUtils";
 import { useStrassennameUtils } from "@/util/StrassennameUtils";
 
 interface Props {
-  data: LadeBelastungsplanQuDTO;
+  data: LadeBelastungsplanQuDto;
   dimension?: string;
 }
 
@@ -3537,7 +3537,7 @@ const availableKnotenarme = computed(() => {
 });
 
 /**
- * Auslesen des Zählwertes aus dem {@link LadeBelastungsplanQuDTO} für den angegebenen Knotenarm und Richtung.
+ * Auslesen des Zählwertes aus dem {@link LadeBelastungsplanQuDto} für den angegebenen Knotenarm und Richtung.
  * Wird eines davon nicht gefunden, wird 0 als anzuzeigender Wert zurückgegeben.
  *
  * @return Gefundener Zählwert oder 0
@@ -3557,7 +3557,7 @@ function getArrowZaehlwertOrZero(knotenarm: number, richtung: Himmelsrichtung) {
 }
 
 /**
- * Auslesen der Zählwert-Summe aus dem {@link LadeBelastungsplanQuDTO} für den angegebenen Knotenarm.
+ * Auslesen der Zählwert-Summe aus dem {@link LadeBelastungsplanQuDto} für den angegebenen Knotenarm.
  * Wird dieser nicht gefunden, wird 0 als anzuzeigender Wert zurückgegeben.
  *
  * @return Gefundene Summe oder 0
@@ -3797,42 +3797,42 @@ function serializeSvgElement(svgEl: SVGSVGElement): string {
 function setStreetnameNodes() {
   streetnameNode1.value = strassennameUtils.getStreetLines(
     availableKnotenarme.value.find(
-      (kn: BearbeiteKnotenarmDTO) => kn.nummer === 1
+      (kn: BearbeiteKnotenarmDto) => kn.nummer === 1
     )
   );
   streetnameNode2.value = strassennameUtils.getStreetLines(
     availableKnotenarme.value.find(
-      (kn: BearbeiteKnotenarmDTO) => kn.nummer === 2
+      (kn: BearbeiteKnotenarmDto) => kn.nummer === 2
     )
   );
   streetnameNode3.value = strassennameUtils.getStreetLines(
     availableKnotenarme.value.find(
-      (kn: BearbeiteKnotenarmDTO) => kn.nummer === 3
+      (kn: BearbeiteKnotenarmDto) => kn.nummer === 3
     )
   );
   streetnameNode4.value = strassennameUtils.getStreetLines(
     availableKnotenarme.value.find(
-      (kn: BearbeiteKnotenarmDTO) => kn.nummer === 4
+      (kn: BearbeiteKnotenarmDto) => kn.nummer === 4
     )
   );
   streetnameNode5.value = strassennameUtils.getStreetLines(
     availableKnotenarme.value.find(
-      (kn: BearbeiteKnotenarmDTO) => kn.nummer === 5
+      (kn: BearbeiteKnotenarmDto) => kn.nummer === 5
     )
   );
   streetnameNode6.value = strassennameUtils.getStreetLines(
     availableKnotenarme.value.find(
-      (kn: BearbeiteKnotenarmDTO) => kn.nummer === 6
+      (kn: BearbeiteKnotenarmDto) => kn.nummer === 6
     )
   );
   streetnameNode7.value = strassennameUtils.getStreetLines(
     availableKnotenarme.value.find(
-      (kn: BearbeiteKnotenarmDTO) => kn.nummer === 7
+      (kn: BearbeiteKnotenarmDto) => kn.nummer === 7
     )
   );
   streetnameNode8.value = strassennameUtils.getStreetLines(
     availableKnotenarme.value.find(
-      (kn: BearbeiteKnotenarmDTO) => kn.nummer === 8
+      (kn: BearbeiteKnotenarmDto) => kn.nummer === 8
     )
   );
 }
@@ -3862,7 +3862,7 @@ watch(
   { deep: true, immediate: true }
 );
 
-function isQuBelastungsplan(data: any): data is LadeBelastungsplanQuDTO {
+function isQuBelastungsplan(data: any): data is LadeBelastungsplanQuDto {
   return !!data && data.belastungsplanTyp === BelastungsplanTyp.QU;
 }
 </script>

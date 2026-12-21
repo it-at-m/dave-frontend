@@ -7,8 +7,8 @@
 </template>
 <script setup lang="ts">
 import type {
-  BelastungsplanMessquerschnitteDTO,
-  LadeBelastungsplanMessquerschnittDataDTO,
+  BelastungsplanMessquerschnitteDto,
+  LadeBelastungsplanMessquerschnittDataDto,
 } from "@/api/client";
 import type { Ref } from "vue";
 
@@ -23,7 +23,7 @@ import { useMessstelleStore } from "@/store/MessstelleStore";
 import { useBelastungsplanAnzeigeUtils } from "@/util/BelastungsplanAnzeigeUtils";
 
 interface Props {
-  belastungsplanData: BelastungsplanMessquerschnitteDTO;
+  belastungsplanData: BelastungsplanMessquerschnitteDto;
   dimension?: string;
 }
 
@@ -152,7 +152,7 @@ function drawStreetName() {
 
 function drawArrowsPointingSouth(
   groupedByDirection: {
-    data: LadeBelastungsplanMessquerschnittDataDTO[];
+    data: LadeBelastungsplanMessquerschnittDataDto[];
     direction: string;
   }[]
 ) {
@@ -190,7 +190,7 @@ function drawArrowsPointingSouth(
 
 function drawArrowsPointingNorth(
   groupedByDirection: {
-    data: LadeBelastungsplanMessquerschnittDataDTO[];
+    data: LadeBelastungsplanMessquerschnittDataDto[];
     direction: string;
   }[]
 ) {

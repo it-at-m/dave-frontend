@@ -1,4 +1,4 @@
-import type { GebietseinheitenDTO } from "@/api/client";
+import type { GebietseinheitenDto } from "@/api/client";
 
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
@@ -6,7 +6,7 @@ import { computed, ref } from "vue";
 import DefaultObjectCreator from "@/util/DefaultObjectCreator";
 
 export const useStadtbezirkStore = defineStore("stadtbezirkStore", () => {
-  const gebietseinheiten = ref<GebietseinheitenDTO>(
+  const gebietseinheiten = ref<GebietseinheitenDto>(
     DefaultObjectCreator.createDefaultGebietseinheitenDTO()
   );
 
@@ -24,7 +24,7 @@ export const useStadtbezirkStore = defineStore("stadtbezirkStore", () => {
     )?.name;
   }
 
-  function setGebietseinheiten(payload: GebietseinheitenDTO) {
+  function setGebietseinheiten(payload: GebietseinheitenDto) {
     gebietseinheiten.value = payload;
   }
 
