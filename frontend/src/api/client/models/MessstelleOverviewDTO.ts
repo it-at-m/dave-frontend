@@ -47,7 +47,7 @@ export interface MessstelleOverviewDTO {
   /**
    *
    */
-  stadtbezirkNummer?: number;
+  stadtbezirkNummer?: string;
   /**
    *
    */
