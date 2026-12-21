@@ -160,7 +160,7 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/zaehlung/getZaehlungenForExternal`;
+    let urlPath = `/zaehlung/get-zaehlungen-for-external`;
 
     return {
       path: urlPath,
@@ -200,7 +200,7 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/zaehlung/loadAllOpenZaehlungen`;
+    let urlPath = `/zaehlung/load-all-open-zaehlungen`;
 
     return {
       path: urlPath,
@@ -251,7 +251,7 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
 
     headerParameters["Content-Type"] = "application/json";
 
-    let urlPath = `/zaehlung/saveExternal`;
+    let urlPath = `/zaehlung/save-external`;
 
     return {
       path: urlPath,
@@ -391,7 +391,7 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
 
     headerParameters["Content-Type"] = "application/json";
 
-    let urlPath = `/zaehlung/updateDienstleisterkennung`;
+    let urlPath = `/zaehlung/update-dienstleisterkennung`;
 
     return {
       path: urlPath,
@@ -449,7 +449,7 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
 
     headerParameters["Content-Type"] = "application/json";
 
-    let urlPath = `/zaehlung/updateStatus`;
+    let urlPath = `/zaehlung/update-status`;
 
     return {
       path: urlPath,
