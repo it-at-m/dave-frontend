@@ -31,7 +31,11 @@ export interface MessstelleTooltipDTO {
   /**
    *
    */
-  stadtbezirknummer?: number;
+  stadtbezirk: string;
+  /**
+   *
+   */
+  stadtbezirknummer: number;
   /**
    *
    */
@@ -58,6 +62,13 @@ export function instanceOfMessstelleTooltipDTO(
 ): value is MessstelleTooltipDTO {
   if (!("mstId" in value) || value["mstId"] === undefined) return false;
   if (!("standort" in value) || value["standort"] === undefined) return false;
+  if (!("stadtbezirk" in value) || value["stadtbezirk"] === undefined)
+    return false;
+  if (
+    !("stadtbezirknummer" in value) ||
+    value["stadtbezirknummer"] === undefined
+  )
+    return false;
   if (
     !("realisierungsdatum" in value) ||
     value["realisierungsdatum"] === undefined
@@ -92,8 +103,8 @@ export function MessstelleTooltipDTOFromJSONTyped(
   return {
     mstId: json["mstId"],
     standort: json["standort"],
-    stadtbezirknummer:
-      json["stadtbezirknummer"] == null ? undefined : json["stadtbezirknummer"],
+    stadtbezirk: json["stadtbezirk"],
+    stadtbezirknummer: json["stadtbezirknummer"],
     realisierungsdatum: json["realisierungsdatum"],
     abbaudatum: json["abbaudatum"],
     datumLetztePlausibleMessung: json["datumLetztePlausibleMessung"],
@@ -116,6 +127,7 @@ export function MessstelleTooltipDTOToJSONTyped(
   return {
     mstId: value["mstId"],
     standort: value["standort"],
+    stadtbezirk: value["stadtbezirk"],
     stadtbezirknummer: value["stadtbezirknummer"],
     realisierungsdatum: value["realisierungsdatum"],
     abbaudatum: value["abbaudatum"],

@@ -27,7 +27,11 @@ export interface ZaehlstelleTooltipDTO {
   /**
    *
    */
-  stadtbezirknummer?: number;
+  stadtbezirk: string;
+  /**
+   *
+   */
+  stadtbezirknummer: number;
   /**
    *
    */
@@ -51,6 +55,13 @@ export function instanceOfZaehlstelleTooltipDTO(
   if (
     !("zaehlstellennnummer" in value) ||
     value["zaehlstellennnummer"] === undefined
+  )
+    return false;
+  if (!("stadtbezirk" in value) || value["stadtbezirk"] === undefined)
+    return false;
+  if (
+    !("stadtbezirknummer" in value) ||
+    value["stadtbezirknummer"] === undefined
   )
     return false;
   if (!("anzahlZaehlungen" in value) || value["anzahlZaehlungen"] === undefined)
@@ -80,8 +91,8 @@ export function ZaehlstelleTooltipDTOFromJSONTyped(
   }
   return {
     zaehlstellennnummer: json["zaehlstellennnummer"],
-    stadtbezirknummer:
-      json["stadtbezirknummer"] == null ? undefined : json["stadtbezirknummer"],
+    stadtbezirk: json["stadtbezirk"],
+    stadtbezirknummer: json["stadtbezirknummer"],
     anzahlZaehlungen: json["anzahlZaehlungen"],
     datumLetzteZaehlung: json["datumLetzteZaehlung"],
     kreuzungsname: json["kreuzungsname"],
@@ -102,6 +113,7 @@ export function ZaehlstelleTooltipDTOToJSONTyped(
 
   return {
     zaehlstellennnummer: value["zaehlstellennnummer"],
+    stadtbezirk: value["stadtbezirk"],
     stadtbezirknummer: value["stadtbezirknummer"],
     anzahlZaehlungen: value["anzahlZaehlungen"],
     datumLetzteZaehlung: value["datumLetzteZaehlung"],

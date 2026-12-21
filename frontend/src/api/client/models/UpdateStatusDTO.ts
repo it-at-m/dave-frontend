@@ -12,7 +12,15 @@
  * Do not edit the class manually.
  */
 
+import type { Status } from "./Status";
+
 import { mapValues } from "../runtime";
+import {
+  StatusFromJSON,
+  StatusFromJSONTyped,
+  StatusToJSON,
+  StatusToJSONTyped,
+} from "./Status";
 
 /**
  *
@@ -27,7 +35,7 @@ export interface UpdateStatusDTO {
   /**
    *
    */
-  status?: string;
+  status?: Status;
   /**
    *
    */
@@ -56,7 +64,7 @@ export function UpdateStatusDTOFromJSONTyped(
   }
   return {
     zaehlungId: json["zaehlungId"] == null ? undefined : json["zaehlungId"],
-    status: json["status"] == null ? undefined : json["status"],
+    status: json["status"] == null ? undefined : StatusFromJSON(json["status"]),
     dienstleisterkennung:
       json["dienstleisterkennung"] == null
         ? undefined
@@ -78,7 +86,7 @@ export function UpdateStatusDTOToJSONTyped(
 
   return {
     zaehlungId: value["zaehlungId"],
-    status: value["status"],
+    status: StatusToJSON(value["status"]),
     dienstleisterkennung: value["dienstleisterkennung"],
   };
 }
