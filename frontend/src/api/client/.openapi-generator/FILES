@@ -94,6 +94,7 @@ models/CollectionModelEntityModelZaehlstelleEntity.ts
 models/CollectionModelEntityModelZeitintervall.ts
 models/CollectionModelObject.ts
 models/CollectionModelObjectEmbedded.ts
+models/Completion.ts
 models/ConfigurationDTO.ts
 models/CsvDTO.ts
 models/CustomSuggestRequestBody.ts
@@ -150,7 +151,6 @@ models/Heading4Asset.ts
 models/Heading5Asset.ts
 models/Himmelsrichtung.ts
 models/Hochrechnung.ts
-models/Hochrechnungsfaktor.ts
 models/HochrechnungsfaktorCopy.ts
 models/HochrechnungsfaktorDTO.ts
 models/HochrechnungsfaktorRequestBody.ts
