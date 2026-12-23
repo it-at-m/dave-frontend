@@ -17,7 +17,7 @@ import type { ExternalLaengsverkehrDTO } from "./ExternalLaengsverkehrDTO";
 import type { ExternalQuerungsverkehrDTO } from "./ExternalQuerungsverkehrDTO";
 import type { ExternalVerkehrsbeziehungDTO } from "./ExternalVerkehrsbeziehungDTO";
 import type { Fahrzeug } from "./Fahrzeug";
-import type { GeoPoint } from "./GeoPoint";
+import type { GeoPointDTOAdapter } from "./GeoPointDTOAdapter";
 import type { Quelle } from "./Quelle";
 import type { Status } from "./Status";
 import type { Wetter } from "./Wetter";
@@ -62,11 +62,11 @@ import {
   FahrzeugToJSONTyped,
 } from "./Fahrzeug";
 import {
-  GeoPointFromJSON,
-  GeoPointFromJSONTyped,
-  GeoPointToJSON,
-  GeoPointToJSONTyped,
-} from "./GeoPoint";
+  GeoPointDTOAdapterFromJSON,
+  GeoPointDTOAdapterFromJSONTyped,
+  GeoPointDTOAdapterToJSON,
+  GeoPointDTOAdapterToJSONTyped,
+} from "./GeoPointDTOAdapter";
 import {
   QuelleFromJSON,
   QuelleFromJSONTyped,
@@ -119,7 +119,7 @@ export interface ExternalZaehlungDTO {
   /**
    *
    */
-  punkt?: GeoPoint;
+  punkt?: GeoPointDTOAdapter;
   /**
    *
    */
@@ -203,7 +203,7 @@ export interface ExternalZaehlungDTO {
   /**
    *
    */
-  zaehlstellePunkt?: GeoPoint;
+  zaehlstellePunkt?: GeoPointDTOAdapter;
   /**
    *
    */
@@ -254,7 +254,10 @@ export function ExternalZaehlungDTOFromJSONTyped(
     datum: json["datum"] == null ? undefined : parseDate(json["datum"]),
     zaehlart:
       json["zaehlart"] == null ? undefined : ZaehlartFromJSON(json["zaehlart"]),
-    punkt: json["punkt"] == null ? undefined : GeoPointFromJSON(json["punkt"]),
+    punkt:
+      json["punkt"] == null
+        ? undefined
+        : GeoPointDTOAdapterFromJSON(json["punkt"]),
     projektNummer:
       json["projektNummer"] == null ? undefined : json["projektNummer"],
     projektName: json["projektName"] == null ? undefined : json["projektName"],
@@ -312,7 +315,7 @@ export function ExternalZaehlungDTOFromJSONTyped(
     zaehlstellePunkt:
       json["zaehlstellePunkt"] == null
         ? undefined
-        : GeoPointFromJSON(json["zaehlstellePunkt"]),
+        : GeoPointDTOAdapterFromJSON(json["zaehlstellePunkt"]),
     zaehlstelleKommentar:
       json["zaehlstelleKommentar"] == null
         ? undefined
@@ -342,7 +345,7 @@ export function ExternalZaehlungDTOToJSONTyped(
     datum:
       value["datum"] == null ? value["datum"] : serializeDate(value["datum"]),
     zaehlart: ZaehlartToJSON(value["zaehlart"]),
-    punkt: GeoPointToJSON(value["punkt"]),
+    punkt: GeoPointDTOAdapterToJSON(value["punkt"]),
     projektNummer: value["projektNummer"],
     projektName: value["projektName"],
     kreuzungsname: value["kreuzungsname"],
@@ -384,7 +387,7 @@ export function ExternalZaehlungDTOToJSONTyped(
           ),
     zaehlstelleNummer: value["zaehlstelleNummer"],
     zaehlstelleStadtbezirkNummer: value["zaehlstelleStadtbezirkNummer"],
-    zaehlstellePunkt: GeoPointToJSON(value["zaehlstellePunkt"]),
+    zaehlstellePunkt: GeoPointDTOAdapterToJSON(value["zaehlstellePunkt"]),
     zaehlstelleKommentar: value["zaehlstelleKommentar"],
     unreadMessagesDienstleister: value["unreadMessagesDienstleister"],
     dienstleisterkennung: value["dienstleisterkennung"],

@@ -38,6 +38,10 @@ export interface EntityModelCustomSuggest {
   /**
    *
    */
+  id?: string;
+  /**
+   *
+   */
   name?: string;
   /**
    *
@@ -76,6 +80,7 @@ export function EntityModelCustomSuggestFromJSONTyped(
     return json;
   }
   return {
+    id: json["id"] == null ? undefined : json["id"],
     name: json["name"] == null ? undefined : json["name"],
     fkid: json["fkid"] == null ? undefined : json["fkid"],
     suggest:
@@ -102,6 +107,7 @@ export function EntityModelCustomSuggestToJSONTyped(
   }
 
   return {
+    id: value["id"],
     name: value["name"],
     fkid: value["fkid"],
     suggest: CompletionToJSON(value["suggest"]),

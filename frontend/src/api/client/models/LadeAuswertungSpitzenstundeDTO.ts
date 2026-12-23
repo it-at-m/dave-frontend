@@ -117,14 +117,6 @@ export interface LadeAuswertungSpitzenstundeDTO {
   /**
    *
    */
-  schwerverkehr: number;
-  /**
-   *
-   */
-  gueterverkehr: number;
-  /**
-   *
-   */
   gesamt: number;
   /**
    *
@@ -134,6 +126,14 @@ export interface LadeAuswertungSpitzenstundeDTO {
    *
    */
   anteilGueterverkehrAnKfzProzent: number;
+  /**
+   *
+   */
+  schwerverkehr: number;
+  /**
+   *
+   */
+  gueterverkehr: number;
 }
 
 /**
@@ -159,10 +159,6 @@ export function instanceOfLadeAuswertungSpitzenstundeDTO(
   if (!("pkwEinheiten" in value) || value["pkwEinheiten"] === undefined)
     return false;
   if (!("kfz" in value) || value["kfz"] === undefined) return false;
-  if (!("schwerverkehr" in value) || value["schwerverkehr"] === undefined)
-    return false;
-  if (!("gueterverkehr" in value) || value["gueterverkehr"] === undefined)
-    return false;
   if (!("gesamt" in value) || value["gesamt"] === undefined) return false;
   if (
     !("anteilSchwerverkehrAnKfzProzent" in value) ||
@@ -173,6 +169,10 @@ export function instanceOfLadeAuswertungSpitzenstundeDTO(
     !("anteilGueterverkehrAnKfzProzent" in value) ||
     value["anteilGueterverkehrAnKfzProzent"] === undefined
   )
+    return false;
+  if (!("schwerverkehr" in value) || value["schwerverkehr"] === undefined)
+    return false;
+  if (!("gueterverkehr" in value) || value["gueterverkehr"] === undefined)
     return false;
   return true;
 }
@@ -221,11 +221,11 @@ export function LadeAuswertungSpitzenstundeDTOFromJSONTyped(
         ? undefined
         : json["zaehlsituationErweitert"],
     kfz: json["kfz"],
-    schwerverkehr: json["schwerverkehr"],
-    gueterverkehr: json["gueterverkehr"],
     gesamt: json["gesamt"],
     anteilSchwerverkehrAnKfzProzent: json["anteilSchwerverkehrAnKfzProzent"],
     anteilGueterverkehrAnKfzProzent: json["anteilGueterverkehrAnKfzProzent"],
+    schwerverkehr: json["schwerverkehr"],
+    gueterverkehr: json["gueterverkehr"],
   };
 }
 
@@ -267,10 +267,10 @@ export function LadeAuswertungSpitzenstundeDTOToJSONTyped(
     zaehlsituation: value["zaehlsituation"],
     zaehlsituationErweitert: value["zaehlsituationErweitert"],
     kfz: value["kfz"],
-    schwerverkehr: value["schwerverkehr"],
-    gueterverkehr: value["gueterverkehr"],
     gesamt: value["gesamt"],
     anteilSchwerverkehrAnKfzProzent: value["anteilSchwerverkehrAnKfzProzent"],
     anteilGueterverkehrAnKfzProzent: value["anteilGueterverkehrAnKfzProzent"],
+    schwerverkehr: value["schwerverkehr"],
+    gueterverkehr: value["gueterverkehr"],
   };
 }
